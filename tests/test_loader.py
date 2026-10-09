@@ -6,7 +6,7 @@ from p12_eval.loader import GoldenError, load_goldens
 def test_loader_rejects_bad_line_with_location(tmp_path):
     p = tmp_path / "bad.jsonl"
     p.write_text(
-        '{"id": "ok", "input": {}, "steps": [], "outcome": {}, "provenance": {}}\nnot json\n'
+        '{"id": "ok", "input": {}, "steps": [], "outcome": {}}\nnot json\n'
     )
     with pytest.raises(GoldenError) as e:
         load_goldens(str(p))

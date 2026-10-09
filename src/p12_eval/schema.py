@@ -15,7 +15,7 @@ class Trajectory:
     input: dict[str, Any]
     steps: list[dict[str, Any]]
     outcome: dict[str, Any]
-    provenance: dict[str, Any]
+    provenance: dict[str, Any] = field(default_factory=dict)
     schema_version: int = SCHEMA_VERSION
 
     def to_jsonl(self) -> str:
@@ -29,6 +29,6 @@ class Trajectory:
             input=data["input"],
             steps=data["steps"],
             outcome=data["outcome"],
-            provenance=data["provenance"],
+            provenance=data.get("provenance", {}),
             schema_version=data.get("schema_version", SCHEMA_VERSION),
         )
