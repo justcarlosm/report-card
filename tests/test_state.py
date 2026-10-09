@@ -1,12 +1,11 @@
-import json
-
 from p12_eval.state import record_run
 
 
-def test_state_appends_runs(tmp_path):
-    p = tmp_path / "eval-state.json"
-    record_run(str(p), passed=5, failed=1)
-    record_run(str(p), passed=5, failed=0)
-    state = json.loads(p.read_text())
-    assert state["runs"][-1]["failed"] == 0
-    assert len(state["runs"]) == 2
+def test_record_run_appends_history(tmp_path):
+    p = str(tmp_path / "eval-state.json")
+    record_run(p, passed=19, failed=1, failures=[{"id": "x", "classification": "REGRESSION"}])
+    record_run(p, passed=20, failed=0, failures=[])
+    import json
+    d = json.loads(open(p).read())
+    assert d["runs"][-1]["failed"] == 0
+    assert len(d["runs"]) == 2
