@@ -1,0 +1,16 @@
+from p12_eval.schema import Trajectory, SCHEMA_VERSION
+
+
+def test_trajectory_jsonl_round_trip():
+    t = Trajectory(
+        id="hermes-agent-12345-lint-1",
+        input={"repo": "hermes-agent", "workflow": "lint.yml", "run_id": "12345"},
+        steps=[{"kind": "ci_step", "name": "lint", "exit_code": 1, "log_tail": "error: no-unused-vars at src/x.ts:12"}],
+        outcome={"verdict": "fail", "signal": "exit_code != 0"},
+        provenance={"harvested_from": "gh run view 12345 --log", "harvested_at": "2026-10-07"},
+    )
+    line = t.to_jsonl()
+    t2 = Trajectory.from_jsonl(line)
+    assert t2.id == t.id
+    assert t2.outcome == t.outcome
+    assert t2.schema_version == SCHEMA_VERSION
