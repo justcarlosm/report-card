@@ -1,0 +1,9 @@
+[project]
+name = "p12-eval"
+version = "0.1.0"
+description = "Agent eval and regression platform (v0): golden trajectories, objective replay, CI gate"
+requires-python = ">=3.12"
+[dependency-groups]
+dev = ["pytest>=8"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
