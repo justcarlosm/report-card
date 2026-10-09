@@ -35,7 +35,7 @@ def _t_steps(steps, outcome):
 
 def test_evaluate_exit_code_signal_matches_nonzero():
     r = evaluate(_t({"verdict": "fail", "signal": "exit_code != 0"}))
-    assert r == {"pass": True, "reason": "signal-present"}
+    assert r == {"pass": True, "reason": "exit-nonzero-match"}
 
 
 def test_evaluate_pass_verdict_green_when_clean():
