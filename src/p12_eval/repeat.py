@@ -54,3 +54,8 @@ def cost_per_pass(costs: dict[str, list[float]], passes: dict[str, list[bool]], 
         slot["spent"] += sum(cs)
         slot["flips"] += sum(1 for p in ps if p)
     return {c: (round(v["spent"] / v["flips"], 2) if v["flips"] else None) for c, v in totals.items()}
+
+
+def meets_floors(summary: dict, floors: dict[str, float], k: int) -> bool:
+    key = f"pass_pow_{k}"
+    return all(v.get(key, 0.0) >= floors.get(cls, 0.0) for cls, v in summary.items())

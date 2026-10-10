@@ -43,3 +43,16 @@ def test_summarize_includes_task_count():
     from p12_eval import repeat
     s = repeat.summarize({"a": [True]}, {"a": "x"}, k=1)
     assert s["x"]["tasks"] == 1
+
+
+def test_gate_fails_below_class_floor():
+    from p12_eval import repeat
+    summary = {"action": {"tasks": 4, "pass_at_3": 0.9, "pass_pow_3": 0.5}}
+    floors = {"action": 0.7}
+    assert repeat.meets_floors(summary, floors, k=3) is False
+
+
+def test_gate_passes_at_floor():
+    from p12_eval import repeat
+    summary = {"action": {"tasks": 4, "pass_at_3": 0.9, "pass_pow_3": 0.7}}
+    assert repeat.meets_floors(summary, {"action": 0.7}, k=3) is True
