@@ -29,3 +29,17 @@ def test_cost_per_pass():
     c = repeat.cost_per_pass(costs, passes, classes)
     assert c["action"] == pytest.approx(33.0)
     assert c["refusal"] == pytest.approx(5.0)
+
+
+def test_k_guards_return_zero():
+    from p12_eval import repeat
+    assert repeat.pass_at_k([True], 0) == 0.0
+    assert repeat.pass_pow_k([True], 0) == 0.0
+    assert repeat.pass_at_k([True, True], 3) == 0.0
+    assert repeat.pass_pow_k([True, True], 3) == 0.0
+
+
+def test_summarize_includes_task_count():
+    from p12_eval import repeat
+    s = repeat.summarize({"a": [True]}, {"a": "x"}, k=1)
+    assert s["x"]["tasks"] == 1
