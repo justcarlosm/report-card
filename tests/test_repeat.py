@@ -19,3 +19,13 @@ def test_summarize_by_class():
     assert s["refusal"]["pass_pow_3"] == 1.0
     assert s["action"]["pass_at_3"] == 1.0
     assert s["action"]["pass_pow_3"] == 0.0
+
+
+def test_cost_per_pass():
+    from p12_eval import repeat
+    costs = {"a": [10.0, 12.0, 11.0], "b": [5.0, 5.0, 5.0]}
+    passes = {"a": [True, False, False], "b": [True, True, True]}
+    classes = {"a": "action", "b": "refusal"}
+    c = repeat.cost_per_pass(costs, passes, classes)
+    assert c["action"] == pytest.approx(33.0)
+    assert c["refusal"] == pytest.approx(5.0)

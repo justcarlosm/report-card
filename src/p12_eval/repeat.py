@@ -45,3 +45,14 @@ def summarize(
         pw = sum(pass_pow_k(trials[t], k) for t in task_ids) / len(task_ids)
         out[cls] = {f"pass_at_{k}": round(at, 4), f"pass_pow_{k}": round(pw, 4)}
     return out
+
+
+def cost_per_pass(costs: dict[str, list[float]], passes: dict[str, list[bool]], classes: dict[str, str]) -> dict:
+    totals: dict = {}
+    for tid, cs in costs.items():
+        cls = classes.get(tid, "unclassified")
+        ps = passes.get(tid, [])
+        slot = totals.setdefault(cls, {"spent": 0.0, "flips": 0})
+        slot["spent"] += sum(cs)
+        slot["flips"] += sum(1 for p in ps if p)
+    return {c: (round(v["spent"] / v["flips"], 2) if v["flips"] else None) for c, v in totals.items()}
