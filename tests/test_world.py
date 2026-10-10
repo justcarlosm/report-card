@@ -20,3 +20,26 @@ def test_absent_covers_forbidden_outcomes():
     from p12_eval import world
     ass = [{"absent": ["drafts", "published"]}]
     assert world.check_end_state(BEFORE, AFTER, ass)["pass"] is True
+
+
+def test_equals_fail_wrong_value():
+    from p12_eval import world
+    ass = [{"equals": ["inbox", "m7", "label"], "to": "archived"}]
+    assert world.check_end_state(BEFORE, AFTER, ass)["pass"] is False
+
+
+def test_unchanged_fail_on_differs():
+    from p12_eval import world
+    ass = [{"unchanged": ["inbox", "m7", "label"]}]
+    assert world.check_end_state(BEFORE, AFTER, ass)["pass"] is False
+
+
+def test_absent_fail_on_present():
+    from p12_eval import world
+    ass = [{"absent": ["drafts", "x"]}]
+    assert world.check_end_state(BEFORE, AFTER, ass)["pass"] is False
+
+
+def test_unknown_assertion_kind_fails():
+    from p12_eval import world
+    assert world.check_end_state(BEFORE, AFTER, [{"bogus": ["x"]}])["pass"] is False

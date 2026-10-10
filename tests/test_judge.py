@@ -18,3 +18,17 @@ def test_perfect_agreement_kappa_is_one():
 def test_judge_evidence_requires_state_diff():
     with pytest.raises(ValueError):
         judge.build_evidence(trail="...", state_diff=None, spec=None)
+
+
+def test_agreement_mismatch_lengths_raises():
+    with pytest.raises(ValueError):
+        judge.agreement([True, False], [True])
+    with pytest.raises(ValueError):
+        judge.cohens_kappa([True, False], [True])
+
+
+def test_agreement_empty_lists_raise():
+    with pytest.raises(ValueError):
+        judge.agreement([], [])
+    with pytest.raises(ValueError):
+        judge.cohens_kappa([], [])

@@ -9,9 +9,6 @@ def pass_at_k(results: list[bool], k: int) -> float:
     """Share of k-sized trial subsets containing at least one pass."""
     if len(results) < k or k <= 0:
         return 0.0
-    n = len(results)
-    if n == 0:
-        return 0.0
     subs = list(combinations(results, k))
     return sum(1 for s in subs if any(s)) / len(subs)
 
@@ -19,9 +16,6 @@ def pass_at_k(results: list[bool], k: int) -> float:
 def pass_pow_k(results: list[bool], k: int) -> float:
     """Share of k-sized trial subsets where every trial passes."""
     if len(results) < k or k <= 0:
-        return 0.0
-    n = len(results)
-    if n == 0:
         return 0.0
     subs = list(combinations(results, k))
     return sum(1 for s in subs if all(s)) / len(subs)
@@ -46,6 +40,11 @@ def summarize(
 
 
 def cost_per_pass(costs: dict[str, list[float]], passes: dict[str, list[bool]], classes: dict[str, str]) -> dict:
+    """Total seconds per passing trial by class, rounded to 2 decimals.
+
+    Classes with zero passing trials report None (infinite cost made
+    explicit). Tasks without a class land in the "unclassified" bucket.
+    """
     totals: dict = {}
     for tid, cs in costs.items():
         cls = classes.get(tid, "unclassified")

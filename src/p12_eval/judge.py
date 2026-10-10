@@ -14,12 +14,14 @@ def build_evidence(*, trail: str, state_diff: str | None, spec: dict[str, Any] |
 
 
 def agreement(code: list[bool], model: list[bool]) -> float:
-    assert len(code) == len(model) and code
+    if len(code) != len(model) or not code:
+        raise ValueError("judge needs equal non-empty lists")
     return sum(1 for c, m in zip(code, model) if c == m) / len(code)
 
 
 def cohens_kappa(code: list[bool], model: list[bool]) -> float:
-    assert len(code) == len(model) and code
+    if len(code) != len(model) or not code:
+        raise ValueError("judge needs equal non-empty lists")
     n = len(code)
     po = sum(1 for c, m in zip(code, model) if c == m) / n
     p_code = sum(1 for c in code if c) / n

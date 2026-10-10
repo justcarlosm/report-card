@@ -7,7 +7,7 @@ from typing import Any
 _MISSING = object()
 
 
-def _get(snap: dict, path: list[str]):
+def _get(snap: dict, path: list[str]) -> Any:
     cur = snap
     for p in path:
         if not isinstance(cur, dict) or p not in cur:
