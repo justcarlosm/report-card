@@ -7,7 +7,8 @@ def _steps(*kinds):
 
 def test_clean_run_passes():
     from p12_eval import grade
-    assert grade.grade_run(_steps("intake", "classify", "locate", "fix", "verify"), P4_SPEC, flipped=True)["pass"] is True
+    r = grade.grade_run(_steps("intake", "classify", "locate", "fix", "verify"), P4_SPEC, flipped=True)
+    assert r == {"pass": True, "reason": "rubric-pass"}
 
 
 def test_missing_stage_fails():
@@ -19,7 +20,9 @@ def test_missing_stage_fails():
 
 def test_no_flip_fails():
     from p12_eval import grade
-    assert grade.grade_run(_steps("intake", "classify", "locate", "verify"), P4_SPEC, flipped=False)["pass"] is False
+    r = grade.grade_run(_steps("intake", "classify", "locate", "verify"), P4_SPEC, flipped=False)
+    assert r["pass"] is False
+    assert r["reason"] == "no-flip"
 
 
 def test_over_budget_fails():
@@ -32,4 +35,17 @@ def test_over_budget_fails():
 def test_error_kind_fails():
     from p12_eval import grade
     r = grade.grade_run(_steps("intake", "classify", "error"), P4_SPEC, flipped=True)
+    assert r["pass"] is False
+    assert r["reason"] == "error-kind"
+
+
+def test_error_beats_missing_stage():
+    from p12_eval import grade
+    r = grade.grade_run([{"kind": "intake"}, {"kind": "error"}], P4_SPEC, flipped=True)
+    assert r["reason"] == "error-kind"
+
+
+def test_null_run_fails():
+    from p12_eval import grade
+    r = grade.grade_run([{"kind": "intake"}], P4_SPEC, flipped=False)
     assert r["pass"] is False
