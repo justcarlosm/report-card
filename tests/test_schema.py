@@ -17,7 +17,6 @@ def test_trajectory_jsonl_round_trip():
 
 
 def test_v2_fields_default_to_empty():
-    from p12_eval.schema import Trajectory
     t = Trajectory.from_jsonl('{"id": "x", "input": {}, "steps": [], "outcome": {}}')
     assert t.breakage_class == ""
     assert t.trial == 1
@@ -25,7 +24,6 @@ def test_v2_fields_default_to_empty():
     assert t.cost == {}
 
 def test_v2_fields_round_trip():
-    from p12_eval.schema import Trajectory
     t = Trajectory(id="x", input={}, steps=[], outcome={}, breakage_class="missing-import", trial=2, evidence={"sha": "abc"}, cost={"seconds": 12.5})
     t2 = Trajectory.from_jsonl(t.to_jsonl())
     assert t2.breakage_class == "missing-import"

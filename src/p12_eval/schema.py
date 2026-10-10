@@ -1,4 +1,4 @@
-"""Golden trajectory schema v1: JSONL-serializable CI failure trajectory."""
+"""Golden trajectory schema v2 (backward compatible with v1 lines)."""
 
 from __future__ import annotations
 
