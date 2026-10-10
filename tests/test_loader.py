@@ -22,3 +22,9 @@ def test_loader_loads_valid_file(tmp_path):
     )
     goldens = load_goldens(str(p))
     assert [g.id for g in goldens] == ["a", "b"]
+
+
+def test_golden_set_lookup():
+    from p12_eval import loader
+    assert loader.golden_set("hermes-agent-37856821721-ci-1", {"hermes-agent-37856821721-ci-1": "test"}) == "test"
+    assert loader.golden_set("unknown-id", {}) == "dev"

@@ -25,3 +25,8 @@ def load_goldens(path: str) -> list[Trajectory]:
             except Exception as e:
                 raise GoldenError(f"{path} line {n}: {e}") from e
     return goldens
+
+
+def golden_set(golden_id: str, sets: dict[str, str]) -> str:
+    """Set membership for one golden. Unknown ids default to dev (never reported)."""
+    return sets.get(golden_id, "dev")
