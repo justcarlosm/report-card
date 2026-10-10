@@ -49,3 +49,12 @@ def test_null_run_fails():
     from p12_eval import grade
     r = grade.grade_run([{"kind": "intake"}], P4_SPEC, flipped=False)
     assert r["pass"] is False
+
+
+def test_noncode_flip_feeds_rubric():
+    from p12_eval import grade, world
+    before = {"drafts": {}}
+    after = {"drafts": {"x": {"title": "T"}}}
+    flip = world.check_end_state(before, after, [{"changed": ["drafts", "x"]}])["pass"]
+    steps = [{"kind": "intake"}, {"kind": "classify"}, {"kind": "locate"}, {"kind": "verify"}]
+    assert grade.grade_run(steps, P4_SPEC, flipped=flip)["pass"] is True
