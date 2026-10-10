@@ -6,7 +6,7 @@ import os
 from datetime import datetime, timezone
 
 
-def record_run(path: str, *, passed: int, failed: int, failures: list) -> dict:
+def record_run(path: str, *, passed: int, failed: int, failures: list, attribution: dict | None = None) -> dict:
     state: dict = {"runs": [], "failureHistory": []}
     if os.path.exists(path):
         with open(path) as f:
@@ -19,6 +19,10 @@ def record_run(path: str, *, passed: int, failed: int, failures: list) -> dict:
                           "failed": failed, "failures": failures})
     open_ids = {f["id"] for r in state["runs"][-10:] for f in r.get("failures", [])}
     state["failureHistory"] = sorted(open_ids)
+    totals = dict(state.get("attribution") or {})
+    for k, v in (attribution or {}).items():
+        totals[k] = totals.get(k, 0) + v
+    state["attribution"] = totals
     with open(path, "w") as f:
         json.dump(state, f, indent=2)
     return state
