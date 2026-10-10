@@ -33,3 +33,9 @@ Goldens are harvested manually with `gh`. No automation in v0 —
 - Tails are capped at 200 lines — never paste full logs into goldens.
 - Every harvested golden records its `gh` run ID in `provenance`.
 - `goldens/` is append-only; fix mistakes with a new line, not a rewrite.
+- New goldens land in dev by default (`sets.json`); promote to test only when
+  the gate is frozen for that breakage class.
+- Required harvest fields: `breakage_class`, evidence via `evidence.collect`
+  (SHA, read-only flag, grader version), seconds in `cost`.
+- Non-code goldens carry end-state assertions (`world.check_end_state` kinds:
+  equals/changed/unchanged/absent) instead of log-tail signals.
