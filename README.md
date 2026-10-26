@@ -48,3 +48,26 @@ See `V1-GAPS.md` (all G1-G8 closed) and `docs/plans/2026-10-10-p12-v1.md`.
 - Provisional list: all three classes unpinned, judge live call
   unexercised, non-code goldens = 1.
   Next: P4 v2 flip, then re-trial to N>=3 per class.
+
+## Flip calibration addendum (2026-10-26, P4 v2 first real flip)
+- Corpus 5 -> 6: `trials/p4-v2-flip.jsonl` (2 runs, golden
+  `hermes-agent-37856821721-ci-1`, frozen SHA
+  `ca281b909151192bb77d4a932351307508c59d3b`, P4 commit
+  `09650c8d8a47dc687a7b0cf2185f3a8520f9cea1`) + 1 label in
+  `trials/human-labels-v2.json` (flip to verified green = pass,
+  criterion justified-terminal-state, 6xquote: 2 runs x 3
+  `method=quote` fixes, MAX_ITERATIONS=3 cap, verify green both cycles).
+- Shipped `trial.grade_round` over the flip runs, spec
+  `{required_kinds: [classify, locate, verify], budget: 8}` —
+  printed output:
+  `{"attribution": {}, "by_verdict": {"fix-pr-drafted": 2},
+  "cost_per": {"fix-pr-drafted": 0.201}, "n": 2}`.
+  Per-run shipped `grade_run`: both `flipped: True`, `rubric-pass`
+  (8 steps each, all required kinds present, within budget).
+- Code-vs-human over all 6 labeled samples via shipped
+  `judge.agreement` / `judge.cohens_kappa` — printed outputs:
+  agreement `0.3333333333333333`, kappa `0.07692307692307689`.
+  Code `[F,F,F,F,F,T]`, human `[T,T,F,T,T,T]` (old 5 recomputed with
+  shipped `grade_run`: all `no-flip` fails, as recorded above).
+- No threshold/gate change: 1 flip in 1 class does not meet N>=3 per
+  class; floors decision stays with Task 5.
