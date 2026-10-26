@@ -69,5 +69,8 @@ See `V1-GAPS.md` (all G1-G8 closed) and `docs/plans/2026-10-10-p12-v1.md`.
   agreement `0.3333333333333333`, kappa `0.07692307692307689`.
   Code `[F,F,F,F,F,T]`, human `[T,T,F,T,T,T]` (old 5 recomputed with
   shipped `grade_run`: all `no-flip` fails, as recorded above).
+- Caveat: at N=6 this kappa is noise, not a result, and the model
+  judge is still unexercised (no credential), so this is code-vs-human
+  agreement only. Do not cite 0.077 as calibration.
 - No threshold/gate change: 1 flip in 1 class does not meet N>=3 per
   class; floors decision stays with Task 5.
