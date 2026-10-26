@@ -20,6 +20,7 @@ class Trajectory:
     trial: int = 1
     evidence: dict[str, Any] = field(default_factory=dict)
     cost: dict[str, Any] = field(default_factory=dict)
+    world: dict[str, Any] = field(default_factory=dict)
     schema_version: int = SCHEMA_VERSION
 
     def to_jsonl(self) -> str:
@@ -38,5 +39,6 @@ class Trajectory:
             trial=data.get("trial", 1),
             evidence=data.get("evidence", {}),
             cost=data.get("cost", {}),
+            world=data.get("world", {}),
             schema_version=data.get("schema_version", SCHEMA_VERSION),
         )

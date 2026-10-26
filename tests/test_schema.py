@@ -30,3 +30,15 @@ def test_v2_fields_round_trip():
     assert t2.trial == 2
     assert t2.evidence == {"sha": "abc"}
     assert t2.cost == {"seconds": 12.5}
+
+
+def test_world_round_trip():
+    world = {"before": {"files": {}}, "after": {"files": {}}, "assertions": ["x"]}
+    t = Trajectory(id="w", input={}, steps=[], outcome={}, world=world)
+    t2 = Trajectory.from_jsonl(t.to_jsonl())
+    assert t2.world == world
+
+
+def test_world_defaults_to_empty():
+    t = Trajectory.from_jsonl('{"id": "x", "input": {}, "steps": [], "outcome": {}}')
+    assert t.world == {}
