@@ -23,3 +23,16 @@ See `V1-GAPS.md` (all G1-G8 closed) and `docs/plans/2026-10-10-p12-v1.md`.
 - [x] `pytest tests/` fully green including the gate
 - [x] Gate proven to catch a regression (mutation check, Task 8 step 3)
 - [x] `eval-state.json` has at least one recorded run
+
+## Trial round 1 numbers (2026-10-26, live P4, N=3)
+- Corpus: `trials/trial4-runs.jsonl` (archived from scratch; see `trials/README.md`)
+- by_verdict: fix-skipped=1 (ruff-F821-selfref), diagnosed=2 (lint, test-failure)
+- attribution: `{verify: 3}` — no run reached verify; cost_per ~0.0s each
+- Human labels (3 trial-4 + 2 P4 trajectories, `trials/human-labels-trial4.json`):
+  code-vs-human agreement 0.2, Cohen's kappa 0.0. Code grader fails all 5
+  (`no-flip`: nothing reached `fix-pr-drafted`); human passes 4/5 on
+  justified-terminal-state grounds. They measure different things — recorded as fact.
+- Judge status: env-gated (`P12_JUDGE_MODEL`), live call NOT yet exercised
+  (no model credential in this env). Unblock: set `P12_JUDGE_MODEL` to a model
+  from a different family than the agent and re-run
+  `uv run --group dev pytest tests/test_judge_live.py -q`.
