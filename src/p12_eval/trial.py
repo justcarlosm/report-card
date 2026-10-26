@@ -12,7 +12,7 @@ from p12_eval.world import check_end_state
 
 
 def dedupe_last(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Dedupe run rows by id, last occurrence wins; order follows last-seen.
+    """Dedupe run rows by id, last occurrence wins; order follows first-seen.
 
     Rows without an id are kept as-is (nothing to dedupe against).
     """

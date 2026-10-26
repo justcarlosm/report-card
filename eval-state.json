@@ -11,9 +11,43 @@
       "passed": 11,
       "failed": 0,
       "failures": []
+    },
+    {
+      "at": "2026-10-26T00:43:49.853937+00:00",
+      "passed": 0,
+      "failed": 3,
+      "failures": [
+        {
+          "id": "p4-p12t4-selfref-2026-10-26T00:43:35.319936+00:00",
+          "verdict": "fix-skipped",
+          "seconds": 0.02,
+          "reason": "unsourced-import-line",
+          "breakage_class": "ruff-F821-selfref"
+        },
+        {
+          "id": "p4-p12t4-lint-2026-10-26T00:43:35.320248+00:00",
+          "verdict": "diagnosed",
+          "seconds": 0.0,
+          "reason": "diagnose-stop:DIAGNOSE",
+          "breakage_class": "lint"
+        },
+        {
+          "id": "p4-p12t4-testfail-2026-10-26T00:43:35.320447+00:00",
+          "verdict": "diagnosed",
+          "seconds": 0.0,
+          "reason": "diagnose-stop:DIAGNOSE",
+          "breakage_class": "test-failure"
+        }
+      ]
     }
   ],
-  "failureHistory": [],
-  "lastRun": "2026-10-10T18:44:46.322371+00:00",
-  "attribution": {}
+  "failureHistory": [
+    "p4-p12t4-lint-2026-10-26T00:43:35.320248+00:00",
+    "p4-p12t4-selfref-2026-10-26T00:43:35.319936+00:00",
+    "p4-p12t4-testfail-2026-10-26T00:43:35.320447+00:00"
+  ],
+  "lastRun": "2026-10-26T00:43:49.853937+00:00",
+  "attribution": {
+    "verify": 3
+  }
 }
