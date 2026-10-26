@@ -36,3 +36,15 @@ See `V1-GAPS.md` (all G1-G8 closed) and `docs/plans/2026-10-10-p12-v1.md`.
   (no model credential in this env). Unblock: set `P12_JUDGE_MODEL` to a model
   from a different family than the agent and re-run
   `uv run --group dev pytest tests/test_judge_live.py -q`.
+- Floors decision (Task 6, measured 2026-10-26): per-class trial N after
+  last-wins dedupe is ruff-F821-selfref=1, lint=1, test-failure=1 —
+  no class reaches the >=3 bar, and all 3 runs are skips
+  (fix-skipped=1, diagnosed stops=2; attribution `{verify: 3}`, nothing
+  reached verify). No floors pinnable: `goldens/thresholds.json` stays
+  `{"unclassified": 0.95}` provisional, and `meets_floors` (shipped in
+  `repeat.py`) stays unwired — pinning from all-skips would enshrine
+  zero, and wiring without pinnable floors changes gate semantics for
+  no gain.
+- Provisional list: all three classes unpinned, judge live call
+  unexercised, non-code goldens = 1.
+  Next: P4 v2 flip, then re-trial to N>=3 per class.
