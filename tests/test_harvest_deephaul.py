@@ -77,15 +77,18 @@ def test_fallback_exit_code_scoped_to_step_blob():
     assert traj.steps[0]["exit_code"] is None
 
 
-def test_signal_mined_from_full_blob_beyond_tail():
-    """Pin fix: error-count summary above the 200-line tail window still signals."""
+def test_signal_comes_from_stored_tail_when_summary_scrolls_by():
+    """Pin contract: signal is a verbatim substring of the stored tail, even
+    when the error-count summary scrolled above the tail window."""
+    from p12_eval.evaluate import evaluate
     from p12_eval.harvest_deephaul import harvest_run
 
     head = "test\tRun uv run pytest -q\t2026-10-28T21:25:19Z !!!!!!!!!!!!!!! Interrupted: 33 errors during collection !!!!!!!!!!!!!!!"
     filler = [f"test\tRun uv run pytest -q\t2026-10-28T21:25:19Z filler output line {i}" for i in range(250)]
     tail = "test\tRun uv run pytest -q\t2026-10-28T21:25:20Z ##[error]Process completed with exit code 2."
     traj = harvest_run("\n".join([head, *filler, tail]), repo=REPO, run_id=RUN_ID)
-    assert "33 errors" in traj.outcome["signal"]
+    assert traj.outcome["signal"] in traj.steps[0]["log_tail"]
+    assert evaluate(traj)["pass"] is True
 
 
 def test_multiword_job_name_step_is_found():
@@ -102,3 +105,13 @@ def test_multiword_job_name_step_is_found():
     assert len(failed) == 1
     assert failed[0][0] == "uv run pytest -q"
     assert failed[0][2] == 1
+
+
+def test_harvested_fixture_evaluates_green():
+    """Contract: goldens are green at harvest — signal is a verbatim tail substring."""
+    from p12_eval.evaluate import evaluate
+    from p12_eval.harvest_deephaul import harvest_run
+
+    traj = harvest_run(_load_fixture(), repo=REPO, run_id=RUN_ID)
+    assert traj.outcome["signal"] in traj.steps[0]["log_tail"]
+    assert evaluate(traj)["pass"] is True

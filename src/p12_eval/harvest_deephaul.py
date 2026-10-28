@@ -33,6 +33,27 @@ def classify_step(step_name: str, step_log: str, exit_code: int | None) -> str:
     return "infra"
 
 
+def _signal_from_tail(tail: str) -> str:
+    """Pick the outcome signal from within the stored tail text.
+
+    ``evaluate`` requires the signal to be an exact substring of a stored
+    ``log_tail``, so the signal must be selected from the tail itself —
+    never synthesized from the full (untruncated) blob. Prefer the most
+    informative line; fall back to the last meaningful tail line.
+    """
+
+    lines = [line for line in tail.splitlines() if line.strip()]
+    if not lines:
+        return "ci failure"
+    for line in reversed(lines):
+        if re.search(r"\d+ errors? during collection", line):
+            return line.strip()
+    for line in reversed(lines):
+        if re.search(r"F\d{3}", line):
+            return line.strip()
+    return lines[-1].strip()[-200:]
+
+
 def _failed_steps(log_text: str) -> list[tuple[str, str, int | None]]:
     by_step: dict[tuple[str, str], list[str]] = {}
     for line in log_text.splitlines():
@@ -71,7 +92,6 @@ def harvest_run(log_text: str, repo: str, run_id: int, workflow: str = "ci") -> 
                 break
     steps: list[dict] = []
     classes: list[str] = []
-    signal = "ci failure"
     for name, blob, code in failed:
         cls = classify_step(name, blob, code)
         classes.append(cls)
@@ -85,18 +105,8 @@ def harvest_run(log_text: str, repo: str, run_id: int, workflow: str = "ci") -> 
             }
         )
     breakage = classes[0] if classes else "infra"
-    blobs = [blob for _, blob, _ in failed]
-    full = blobs[0] if blobs else ""
     body = steps[0]["log_tail"] if steps else ""
-    m = re.search(r"(\d+) errors? during collection", full)
-    if m:
-        signal = f"pytest collection: {m.group(1)} errors (Settings ValidationError: missing env)"
-    elif re.search(r"F\d{3}", body):
-        f = re.search(r"(F\d{3}[^\n]{0,80})", body)
-        signal = f.group(1).strip() if f else "ruff failure"
-    elif steps:
-        last = [l for l in body.splitlines() if l.strip()][-1] if body.strip() else "ci failure"
-        signal = last[-200:]
+    signal = _signal_from_tail(body) if steps else "ci failure"
     harvested_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return Trajectory(
         id=f"{repo.split('/')[-1]}-{run_id}-{workflow}-1",
