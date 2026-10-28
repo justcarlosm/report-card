@@ -56,6 +56,21 @@
   Calibration work (prompting the human criterion into the judge
   evidence) is open, not done here.
 - Caveat: at N=6 this kappa is noise, not a result, same as the
-  code-vs-human note above. Unblock (now the standard live command):
+  code-vs-human note above. The standard live command:
 
   `P12_JUDGE_MODEL=openai/gpt-6-luna P12_JUDGE_API_KEY=<key> P12_JUDGE_BASE_URL=https://openrouter.ai/api/v1 uv run --group dev pytest tests/test_judge_live.py -q`
+- Jev score comparison 2026-10-28 (`trials/judge_agreement_typesafe.py`,
+  model `jev-1.13.0` direct API, archived in
+  `trials/jev-agreement-2026-10-28.json`): scores 0.94 / 0.96 / 0.23 /
+  0.94 / 0.92 / 1.89 (confidence 0.66-0.94). At the >= 1.0
+  threshold the bools are `[F,F,F,F,F,T]`, identical to Luna and code,
+  so agreement/kappa match the Luna numbers exactly. The >= 1.0
+  threshold hypothesis is refuted at bool level.
+- But the continuous scores separate three clean groups: 0.23
+  (human-fail), 0.92-0.96 (human-pass justified stops, high
+  confidence), 1.89 (verified flip). The signal the bool rubric
+  destroys survives in the score. Fitting a threshold between 0.23
+  and 0.92 on N=6 would be overfitting; the next step is more
+  samples, not a new cutoff. No winner declared: Luna stays the
+  wired bool judge (cheap, working), Jev score stays the
+  experimental second signal.
