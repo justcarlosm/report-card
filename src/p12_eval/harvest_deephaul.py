@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from p12_eval.harvest import tail_lines
 from p12_eval.schema import Trajectory
 
-_FAILED_STEP_RE = re.compile(r"^(\S+)\tRun (.+?)\t(.*)$")
+_FAILED_STEP_RE = re.compile(r"^([^\t]+)\tRun (.+?)\t(.*)$")
 _EXIT_RE = re.compile(r"Process completed with exit code (\d+)")
 
 
@@ -23,26 +23,24 @@ def classify_step(step_name: str, step_log: str, exit_code: int | None) -> str:
     """Classify one failed CI step. Extend with new branches, not rewrites."""
     blob = f"{step_name}\n{step_log}"
     if re.search(r"\bF\d{3}\b|\bruff\b.*(error|failed)|All checks failed", blob, re.IGNORECASE) and (
-        "ruff" in step_name.lower() or re.search(r"\bF\d{3}\b", step_log)
+        "ruff" in step_name.lower() or re.search(r"\bruff\b", step_log, re.IGNORECASE)
     ):
         return "lint"
     if re.search(r"ValidationError.*Settings|DATABASE_URL|JWT_SECRET|errors during collection", step_log):
         return "infra"
     if re.search(r"FAILED|AssertionError|test.*failed", step_log, re.IGNORECASE):
         return "test-failure"
-    if exit_code:
-        return "infra"
     return "infra"
 
 
 def _failed_steps(log_text: str) -> list[tuple[str, str, int | None]]:
-    by_step: dict[str, list[str]] = {}
+    by_step: dict[tuple[str, str], list[str]] = {}
     for line in log_text.splitlines():
         m = _FAILED_STEP_RE.match(line)
         if m:
-            by_step.setdefault(m.group(2).strip(), []).append(line)
+            by_step.setdefault((m.group(1).strip(), m.group(2).strip()), []).append(line)
     failed: list[tuple[str, str, int | None]] = []
-    for name, lines in by_step.items():
+    for (_job, name), lines in by_step.items():
         blob = "\n".join(lines)
         if "##[error]" not in blob:
             continue
@@ -55,15 +53,20 @@ def _failed_steps(log_text: str) -> list[tuple[str, str, int | None]]:
 
 
 def harvest_run(log_text: str, repo: str, run_id: int, workflow: str = "ci") -> Trajectory:
-    """Convert one failed ``gh run view --log`` output into a Trajectory."""
+    """Convert one failed ``gh run view --log`` output into a Trajectory.
+
+    ``repo`` is the ``owner/name`` slug used for the trajectory id and provenance.
+    Empty or unparseable input yields verdict fail with zero steps (fail-by-default, never crashes).
+    """
     failed = _failed_steps(log_text)
     if not failed:
-        # Fall back to the pytest step if no ##[error] marker parsed.
+        # Fixture-scoped fallback: this repo's failing step is `uv run pytest -q`;
+        # generalize here (not in _failed_steps) if other repos need it.
         for name in ("uv run pytest -q",):
             key = f"Run {name}"
             blob = "\n".join(l for l in log_text.splitlines() if key in l)
             if blob:
-                m = _EXIT_RE.search(log_text)
+                m = _EXIT_RE.search(blob)
                 failed = [(name, blob, int(m.group(1)) if m else None)]
                 break
     steps: list[dict] = []
@@ -82,8 +85,10 @@ def harvest_run(log_text: str, repo: str, run_id: int, workflow: str = "ci") -> 
             }
         )
     breakage = classes[0] if classes else "infra"
+    blobs = [blob for _, blob, _ in failed]
+    full = blobs[0] if blobs else ""
     body = steps[0]["log_tail"] if steps else ""
-    m = re.search(r"(\d+) errors? during collection", body)
+    m = re.search(r"(\d+) errors? during collection", full)
     if m:
         signal = f"pytest collection: {m.group(1)} errors (Settings ValidationError: missing env)"
     elif re.search(r"F\d{3}", body):
