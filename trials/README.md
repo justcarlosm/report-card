@@ -38,9 +38,24 @@
   (~$0.10/$0.50 per 1M, human-verified on OpenRouter) fits
   per-trial judging, (c) OpenRouter is already the cost-tracking
   surface.
-- CONFIRMED model id; only the credential is still missing. The live
-  run (`tests/test_judge_live.py`, one real call on the first
-  archived trial-4 run, shape-only asserts) stays blocked until then.
-  Unblock:
+- CONFIRMED model id; credential supplied 2026-10-28.
+  Live run (`tests/test_judge_live.py`, one real call on the first
+  archived trial-4 run, shape-only asserts): PASS, real verdict
+  `{'pass': False, 'reason': 'The required verify step is missing
+  from the trajectory.'}.
+- Agreement run 2026-10-28 (`trials/judge_agreement.py`, judge over all
+  6 human-labeled samples, code labels from the recorded grader
+  facts): model `[F,F,F,F,F,T]`, code `[F,F,F,F,F,T]`,
+  human `[T,T,F,T,T,T]`. model-vs-code agreement 1.0, kappa 1.0;
+  model-vs-human agreement 0.333, kappa 0.077 (== the recorded
+  code-vs-human numbers, as expected when model == code).
+- Finding: the wired judge reproduces the code grader exactly. It
+  measures the same required-kinds/budget rubric, not the human
+  justified-terminal-state criterion, so the second column is
+  currently a duplicate of the first, not an independent signal.
+  Calibration work (prompting the human criterion into the judge
+  evidence) is open, not done here.
+- Caveat: at N=6 this kappa is noise, not a result, same as the
+  code-vs-human note above. Unblock (now the standard live command):
 
   `P12_JUDGE_MODEL=openai/gpt-6-luna P12_JUDGE_API_KEY=<key> P12_JUDGE_BASE_URL=https://openrouter.ai/api/v1 uv run --group dev pytest tests/test_judge_live.py -q`
