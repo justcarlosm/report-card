@@ -39,6 +39,12 @@
           "breakage_class": "test-failure"
         }
       ]
+    },
+    {
+      "at": "2026-10-28T22:16:54.972484+00:00",
+      "passed": 24,
+      "failed": 0,
+      "failures": []
     }
   ],
   "failureHistory": [
@@ -46,8 +52,9 @@
     "p4-p12t4-selfref-2026-10-26T00:43:35.319936+00:00",
     "p4-p12t4-testfail-2026-10-26T00:43:35.320447+00:00"
   ],
-  "lastRun": "2026-10-26T00:43:49.853937+00:00",
+  "lastRun": "2026-10-28T22:16:54.972484+00:00",
   "attribution": {
-    "verify": 3
+    "verify": 3,
+    "infra": 1
   }
 }
