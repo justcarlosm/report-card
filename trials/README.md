@@ -19,3 +19,26 @@
   terminal state — pass iff the run stopped where the evidence justified
   stopping (correct refusal of an unsourced fix, or DIAGNOSE backed by
   confirmed locate), regardless of the code grader's `no-flip` fail.
+
+## B3 — model judge wiring (PROVISIONAL choice, live run still blocked)
+
+- Wiring: `model_judge` in `src/p12_eval/judge.py` now POSTs to an
+  OpenAI-compatible `/chat/completions` endpoint via stdlib only
+  (`urllib`, `json`; zero runtime deps preserved). Env:
+  `P12_JUDGE_MODEL` (required), `P12_JUDGE_API_KEY` (required for a
+  live call), `P12_JUDGE_BASE_URL` (default
+  `https://api.openai.com/v1`). Returns `{pass: bool, reason: str}`;
+  any ambiguity (non-JSON, missing keys, HTTP error) raises
+  `RuntimeError` — never fakes a verdict. Timeout 60s, no retries.
+- Provisional judge choice: an OpenAI-family model via OpenRouter
+  (OpenAI-compatible endpoint), because (a) it is a different family
+  from the rule-based P4 loop and from the Claude-family harness that
+  authored the code grader, keeping the second column independent,
+  (b) mini-class cost fits per-trial judging, (c) OpenRouter is
+  already the cost-tracking surface.
+- PROVISIONAL pending human confirmation of the exact model id and
+  credential. The live run (`tests/test_judge_live.py`, one real call
+  on the first archived trial-4 run, shape-only asserts) stays
+  blocked until then. Unblock:
+
+  `P12_JUDGE_MODEL=<id> P12_JUDGE_API_KEY=<key> P12_JUDGE_BASE_URL=https://openrouter.ai/api/v1 uv run --group dev pytest tests/test_judge_live.py -q`
