@@ -71,6 +71,11 @@
   confidence), 1.89 (verified flip). The signal the bool rubric
   destroys survives in the score. Fitting a threshold between 0.23
   and 0.92 on N=6 would be overfitting; the next step is more
-  samples, not a new cutoff. No winner declared: Luna stays the
-  wired bool judge (cheap, working), Jev score stays the
-  experimental second signal.
+  samples, not a new cutoff.
+- Judge decision 2026-10-28 (human-lean confirmed): Jev score is the
+  judge direction, used as score-plus-confidence, never as a bool
+  gate until a threshold pins on N>=3 per class (same discipline as
+  floors). Luna stays wired as the cheap spare, not run by default.
+  Rationale: Luna duplicates the code grader (zero information);
+  Jev scores separate unsound / justified / verified with high
+  confidence (signal worth calibrating).
