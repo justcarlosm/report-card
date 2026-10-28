@@ -10,6 +10,7 @@ from typing import Any
 
 _OPENAI_BASE_URL = "https://api.openai.com/v1"
 _TIMEOUT_S = 60
+_MAX_BODY_BYTES = 65536
 
 
 def build_evidence(*, trail: str, state_diff: str | None, spec: dict[str, Any] | None) -> dict[str, Any]:
@@ -41,6 +42,7 @@ def model_judge(evidence: dict[str, Any]) -> dict[str, Any]:
 
     OpenAI-compatible chat-completions POST via stdlib urllib only.
     P12_JUDGE_BASE_URL overrides the endpoint base (default OpenAI);
+    it must use https:// (cleartext http would leak the API key).
     P12_JUDGE_API_KEY is required for the live call. Any ambiguity in
     the response raises RuntimeError -- never fakes a verdict.
     """
@@ -51,6 +53,8 @@ def model_judge(evidence: dict[str, Any]) -> dict[str, Any]:
     if not api_key:
         raise RuntimeError("P12_JUDGE_API_KEY missing: set it to run the live judge call")
     base_url = os.environ.get("P12_JUDGE_BASE_URL", _OPENAI_BASE_URL).rstrip("/")
+    if not base_url.startswith("https://"):
+        raise RuntimeError("P12_JUDGE_BASE_URL must use https:// (refusing cleartext http)")
 
     prompt = (
         "You are grading an agent run. Given the trajectory trail, the "
@@ -77,11 +81,13 @@ def model_judge(evidence: dict[str, Any]) -> dict[str, Any]:
     )
     try:
         with urllib.request.urlopen(req, timeout=_TIMEOUT_S) as resp:
-            raw = resp.read()
+            raw = resp.read(_MAX_BODY_BYTES + 1)
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"judge call failed: HTTP {e.code} {e.reason}") from e
     except urllib.error.URLError as e:
         raise RuntimeError(f"judge call failed: {e.reason}") from e
+    if len(raw) > _MAX_BODY_BYTES:
+        raise RuntimeError("judge call failed: response too large")
     try:
         outer = json.loads(raw)
         content = outer["choices"][0]["message"]["content"]
