@@ -6,6 +6,8 @@ Code labels are the recorded facts from trials/README.md (code grader
 fails all no-flip runs; the v2 flip run is rubric-pass).
 
 Run from the repo root with judge env set; prints JSON to stdout.
+Model id is argv[1] (overrides P12_JUDGE_MODEL); optional argv[2]
+overrides P12_JUDGE_BASE_URL. The model id is echoed in the output.
 """
 
 import json
@@ -60,6 +62,11 @@ def load_runs():
 
 
 def main():
+    if len(sys.argv) > 1:
+        os.environ["P12_JUDGE_MODEL"] = sys.argv[1]
+    if len(sys.argv) > 2:
+        os.environ["P12_JUDGE_BASE_URL"] = sys.argv[2]
+    model_id = os.environ.get("P12_JUDGE_MODEL", "")
     labels = []
     for f in LABEL_FILES:
         with open(os.path.join(HERE, f), encoding="utf-8") as fh:
@@ -90,6 +97,7 @@ def main():
     print(
         json.dumps(
             {
+                "judge_model": model_id,
                 "n": len(out),
                 "samples": [
                     {
