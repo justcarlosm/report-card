@@ -5,7 +5,10 @@ Each role calls a DIFFERENT model family via OpenRouter chat completions
 call); endpoint defaults to https://openrouter.ai/api/v1 and must use
 https:// (cleartext http would leak the key). Request/response conventions
 mirror src/p12_eval/judge.py: 60s timeout, capped reads, RuntimeError on
-any ambiguity, key never appears in errors.
+any ambiguity, key never appears in errors. The body read additionally
+has a 120s wall-clock deadline (slow-drip bodies fail loudly instead of
+hanging); per-role start/done lines go to stderr so stdout stays pure
+JSON for pasting.
 
 Default model map (three families):
   reviewer    openai/gpt-6-luna
@@ -45,6 +48,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -53,6 +57,8 @@ from typing import Any
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 REPORTS_DIR = "/home/cmr/dev/ai-eng/p5-review-desk/reports"
 _TIMEOUT_S = 60
+_READ_DEADLINE_S = 120
+_READ_CHUNK_BYTES = 16384
 _MAX_BODY_BYTES = 65536
 
 DEFAULT_MODELS = {
@@ -173,6 +179,48 @@ def get_diff(repo: str, base: str, head: str) -> tuple[str, str]:
     return diff, commits
 
 
+def _read_with_deadline(resp: Any, limit: int, deadline_s: float) -> bytes:
+    """Read up to limit bytes with a wall-clock budget around the whole read.
+
+    The 60s urllib timeout bounds connection setup, not total read time: a
+    chunked body that drips slowly forever would hang resp.read() without
+    end (seen on a keyed run stuck in ssl recv). The reader loop runs in a
+    daemon thread so even a single blocking read() cannot exceed the
+    deadline; on expiry this raises RuntimeError naming the timeout.
+    """
+    outcome: dict[str, Any] = {}
+
+    def _target() -> None:
+        try:
+            buf = bytearray()
+            while len(buf) < limit:
+                chunk = resp.read(min(_READ_CHUNK_BYTES, limit - len(buf)))
+                if not chunk:
+                    break
+                buf.extend(chunk)
+            outcome["data"] = bytes(buf)
+        except Exception as e:  # transport errors surface via outcome
+            outcome["error"] = e
+
+    t = threading.Thread(target=_target, daemon=True)
+    t.start()
+    t.join(deadline_s)
+    if t.is_alive():
+        raise RuntimeError(
+            f"desk call failed: response read timed out after {deadline_s:g}s"
+        )
+    err = outcome.get("error")
+    if err is not None:
+        if isinstance(err, urllib.error.HTTPError):
+            raise RuntimeError(
+                f"desk call failed: HTTP {err.code} {err.reason}"
+            ) from err
+        if isinstance(err, urllib.error.URLError):
+            raise RuntimeError(f"desk call failed: {err.reason}") from err
+        raise err
+    return outcome.get("data", b"")
+
+
 def chat_complete(model: str, prompt: str) -> str:
     """One OpenRouter chat-completions call. Returns assistant content text.
 
@@ -204,7 +252,7 @@ def chat_complete(model: str, prompt: str) -> str:
     )
     try:
         with urllib.request.urlopen(req, timeout=_TIMEOUT_S) as resp:
-            raw = resp.read(_MAX_BODY_BYTES + 1)
+            raw = _read_with_deadline(resp, _MAX_BODY_BYTES + 1, _READ_DEADLINE_S)
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"desk call failed: HTTP {e.code} {e.reason}") from e
     except urllib.error.URLError as e:
@@ -247,13 +295,23 @@ def parse_role_response(text: str) -> dict[str, Any]:
 
 
 def run_role(role: str, model: str, diff: str, commits: str = "") -> dict[str, Any]:
-    """Call one role's model and parse its verdict. Raises on any ambiguity."""
+    """Call one role's model and parse its verdict. Raises on any ambiguity.
+
+    Progress goes to stderr (role + model on start and done); stdout stays
+    clean for the final JSON summary.
+    """
     prompt = build_role_prompt(role, diff, commits)
+    print(f"p5_desk_run: starting role {role} [{model}] ...", file=sys.stderr)
     start = time.monotonic()
     try:
         parsed = parse_role_response(chat_complete(model, prompt))
     finally:
         latency = time.monotonic() - start
+    print(
+        f"p5_desk_run: done role {role} [{model}] "
+        f"vote={parsed['vote']} {latency:.1f}s",
+        file=sys.stderr,
+    )
     return {
         "role": role,
         "model": model,

@@ -363,3 +363,43 @@ def test_get_diff_returns_text_on_real_change(tmp_path):
     diff, commits = desk.get_diff(str(repo), "HEAD~1", "HEAD")
     assert "two" in diff
     assert "two" in commits
+
+
+# --- read deadline + progress (hung keyed run) ---
+
+
+def test_chat_complete_slow_drip_read_deadline(monkeypatch):
+    """A body that drips forever must fail loudly, not hang."""
+    import time as _time
+
+    monkeypatch.setenv("P12_JUDGE_API_KEY", FAKE_KEY)
+    monkeypatch.setattr(desk, "_READ_DEADLINE_S", 0.2, raising=False)
+
+    class _SlowDripResp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def read(self, n=-1):
+            # models the stuck ssl recv: drips, never finishes
+            _time.sleep(60)
+            return b"x" * (n if n and n > 0 else 1)
+
+    monkeypatch.setattr(
+        urllib.request, "urlopen", lambda req, timeout=None: _SlowDripResp()
+    )
+    with pytest.raises(RuntimeError, match="timed out"):
+        desk.chat_complete("some/model", "hi")
+
+
+def test_run_role_progress_to_stderr_stdout_clean(monkeypatch, capsys):
+    monkeypatch.setenv("P12_JUDGE_API_KEY", FAKE_KEY)
+    _stub_urlopen(monkeypatch, _ok_response())
+    out = desk.run_role("reviewer", "openai/gpt-6-luna", "diff text")
+    assert out["role"] == "reviewer"
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "reviewer" in captured.err
+    assert "openai/gpt-6-luna" in captured.err
