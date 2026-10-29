@@ -3,6 +3,65 @@ Golden trajectories, objective replay, regression gate, judge second column,
 rubric grading, attribution counts, repeat-trial reliability, cost per flip,
 dev/test split, per-class gates.
 
+## Why it exists
+
+Roadmap stage 10, the whole stage — the one real gap in the 2026-09-29
+diagnostic. Agent loops outside code stall without a cheap reward function;
+gbrain's 39k tests cover our code, not agent output quality. P12 is that
+reward function: golden *trajectories* (not just correct answers),
+LLM-as-judge calibration, prompt-diff regression gates. The build order is
+deliberate: P4's CI logs seed the corpus (input → trajectory → outcome
+triples with objective green/red), P2/P4/P5 trajectories are the graded
+subjects, and the judge column extends grading to fuzzy output once
+calibrated. Seed: ~30% (`testing` skill tiered runs, `test-state.json`
+trend history).
+
+## How to use
+
+```bash
+uv run --group dev pytest -q        # full suite incl. the gate, must be green
+```
+
+```python
+from p12_eval.grade import grade_run
+
+grade_run(steps, spec={"required_kinds": ["classify", "locate", "verify"], "budget": 8},
+          flipped=True)
+# -> {"pass": True/False, "reason": ...}
+
+from p12_eval.trial import grade_round   # corpus-level: by_verdict, cost_per, attribution
+from p12_eval.repeat import meets_floors  # per-class floor check (provisional thresholds)
+```
+
+Live judge calls are env-gated: set `P12_JUDGE_MODEL` to a model from a
+different family than the agent under test, then
+`uv run --group dev pytest tests/test_judge_live.py -q`. Without the key,
+judge tests skip and code-correctness grading still works.
+
+## Layout
+
+- `src/p12_eval/` — `schema`, `loader`, `harvest`, `evaluate`, `grade`,
+  `world` (end-state assertions), `judge` (+ `judge_typesafe`), `repeat`
+  (pass@k/pass^k, cost per flip), `attribute` (first-wrong-step),
+  `trial` (round grading), `state` (`eval-state.json` trend history)
+- `goldens/` — append-only golden trajectories; `sets.json` (dev/test
+  split), `thresholds.json` (per-class floors, provisional)
+- `trials/` — trial corpora (`trial4-runs.jsonl`, `p4-v2-flip.jsonl`),
+  human labels, agreement scripts, and the P5 desk runner
+  (`trials/p5_desk_run.py`, see P5)
+- `eval-state.json` — trend history (git-tracked)
+- `docs/plans/2026-10-10-p12-v1.md` — v1 plan; `V1-GAPS.md` (G1–G8 closed),
+  `HARVEST.md` (golden harvesting)
+
+## Relation to siblings
+
+P12 grades everyone: P2 trajectories (flip + citation gate), P4
+trajectories (red-to-green flip or justified terminal state), P5 desk
+output (human-agreement overlap). Direction is one-way: agents emit
+trajectories, P12 scores them. The one exception is `trials/p5_desk_run.py`,
+which lives here but executes P5's SPEC — it moves to P5 when the
+LangGraph build lands.
+
 ## v1 shipped
 - Judge second column with agreement + kappa (`src/p12_eval/judge.py`); model call env-gated via `P12_JUDGE_MODEL`
 - Rubric grading (`grade.py`) + null-run; code and non-code end-state assertions (`world.py`: equals/changed/unchanged/absent)
@@ -74,3 +133,9 @@ See `V1-GAPS.md` (all G1-G8 closed) and `docs/plans/2026-10-10-p12-v1.md`.
   agreement only. Do not cite 0.077 as calibration.
 - No threshold/gate change: 1 flip in 1 class does not meet N>=3 per
   class; floors decision stays with Task 5.
+
+## Harness notes
+
+- Run tests via `uv run --group dev pytest` (bare `pytest` lacks the module).
+- `goldens/` is append-only, so duplicate ids exist and the loader double-counts; consumers must dedupe last-wins.
+- `Trajectory` retains the `world` field (`src/p12_eval/schema.py`).

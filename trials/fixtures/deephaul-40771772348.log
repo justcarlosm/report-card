@@ -1,0 +1,1071 @@
+test	Set up job	﻿2026-10-28T21:25:08.7623640Z Current runner version: '2.338.0'
+test	Set up job	2026-10-28T21:25:08.7662248Z ##[group]Runner Image Provisioner
+test	Set up job	2026-10-28T21:25:08.7663692Z Hosted Compute Agent
+test	Set up job	2026-10-28T21:25:08.7664696Z Version: 20261021.618
+test	Set up job	2026-10-28T21:25:08.7665958Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+test	Set up job	2026-10-28T21:25:08.7667222Z Build Date: 2026-10-21T00:45:21Z
+test	Set up job	2026-10-28T21:25:08.7668386Z Worker ID: {4357bf60-6fa0-4b46-b51d-ce91480cfea3}
+test	Set up job	2026-10-28T21:25:08.7669594Z Region: eastus
+test	Set up job	2026-10-28T21:25:08.7670935Z Cloud: Azure
+test	Set up job	2026-10-28T21:25:08.7672038Z ##[endgroup]
+test	Set up job	2026-10-28T21:25:08.7674486Z ##[group]Operating System
+test	Set up job	2026-10-28T21:25:08.7675603Z Ubuntu
+test	Set up job	2026-10-28T21:25:08.7676526Z 26.04.1
+test	Set up job	2026-10-28T21:25:08.7677350Z LTS
+test	Set up job	2026-10-28T21:25:08.7678351Z ##[endgroup]
+test	Set up job	2026-10-28T21:25:08.7679275Z ##[group]Runner Image
+test	Set up job	2026-10-28T21:25:08.7680725Z Image: ubuntu-26.04
+test	Set up job	2026-10-28T21:25:08.7681792Z Version: 20261025.179.1
+test	Set up job	2026-10-28T21:25:08.7683676Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261025.179/images/ubuntu/Ubuntu2604-Readme.md
+test	Set up job	2026-10-28T21:25:08.7686860Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261025.179
+test	Set up job	2026-10-28T21:25:08.7688632Z ##[endgroup]
+test	Set up job	2026-10-28T21:25:08.7691081Z ##[group]GITHUB_TOKEN Permissions
+test	Set up job	2026-10-28T21:25:08.7693734Z Contents: read
+test	Set up job	2026-10-28T21:25:08.7694815Z Metadata: read
+test	Set up job	2026-10-28T21:25:08.7695842Z Packages: read
+test	Set up job	2026-10-28T21:25:08.7696806Z ##[endgroup]
+test	Set up job	2026-10-28T21:25:08.7700121Z Secret source: Actions
+test	Set up job	2026-10-28T21:25:08.7701823Z Cache mode: write
+test	Set up job	2026-10-28T21:25:08.7703124Z Prepare workflow directory
+test	Set up job	2026-10-28T21:25:08.8204552Z Prepare all required actions
+test	Set up job	2026-10-28T21:25:08.8279179Z Getting action download info
+test	Set up job	2026-10-28T21:25:09.0232867Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+test	Set up job	2026-10-28T21:25:09.1284705Z Download action repository 'astral-sh/setup-uv@v5' (SHA:d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86)
+test	Set up job	2026-10-28T21:25:09.4161991Z Complete job name: test
+test	Run actions/checkout@v4	﻿2026-10-28T21:25:09.5058368Z ##[group]Run actions/checkout@v4
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5059291Z with:
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5059973Z   repository: justcarlosm/deephaul
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5063665Z   token: ***
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5064106Z   ssh-strict: true
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5064549Z   ssh-user: git
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5065006Z   persist-credentials: true
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5065504Z   clean: true
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5065958Z   sparse-checkout-cone-mode: true
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5066601Z   fetch-depth: 1
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5067293Z   fetch-tags: false
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5067758Z   show-progress: true
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5068207Z   lfs: false
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5068624Z   submodules: false
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5069072Z   set-safe-directory: true
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5069582Z   allow-unsafe-pr-checkout: false
+test	Run actions/checkout@v4	2026-10-28T21:25:09.5070786Z ##[endgroup]
+test	Run actions/checkout@v4	2026-10-28T21:25:09.7995035Z Syncing repository: justcarlosm/deephaul
+test	Run actions/checkout@v4	2026-10-28T21:25:09.7997571Z ##[group]Getting Git version info
+test	Run actions/checkout@v4	2026-10-28T21:25:09.7998696Z Working directory is '/home/runner/work/deephaul/deephaul'
+test	Run actions/checkout@v4	2026-10-28T21:25:09.8002352Z [command]/usr/bin/git version
+test	Run actions/checkout@v4	2026-10-28T21:25:09.8017212Z git version 2.56.0
+test	Run actions/checkout@v4	2026-10-28T21:25:09.8070400Z ##[endgroup]
+test	Run actions/checkout@v4	2026-10-28T21:25:09.8077294Z Temporarily overriding HOME='/home/runner/work/_temp/0f6256bd-6ef4-4c0a-9d5a-5f5b4f5acce9' before making global git config changes
+test	Run actions/checkout@v4	2026-10-28T21:25:09.8080622Z Adding repository directory to the temporary git global config as a safe directory
+test	Run actions/checkout@v4	2026-10-28T21:25:09.8083427Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/deephaul/deephaul
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9449213Z Deleting the contents of '/home/runner/work/deephaul/deephaul'
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9453360Z ##[group]Initializing the repository
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9457773Z [command]/usr/bin/git init /home/runner/work/deephaul/deephaul
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9459335Z hint: Using 'master' as the name for the initial branch. This default branch name
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9461343Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9463618Z hint: to use in all of your new repositories, which will suppress this warning,
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9464862Z hint: call:
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9465536Z hint:
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9466369Z hint: 	git config --global init.defaultBranch <name>
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9467404Z hint:
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9468374Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9470142Z hint: 'development'. The just-created branch can be renamed via this command:
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9471368Z hint:
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9472018Z hint: 	git branch -m <name>
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9472765Z hint:
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9473761Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9475372Z Initialized empty Git repository in /home/runner/work/deephaul/deephaul/.git/
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9477919Z [command]/usr/bin/git remote add origin https://github.com/justcarlosm/deephaul
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9483391Z ##[endgroup]
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9484948Z ##[group]Disabling automatic garbage collection
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9486089Z [command]/usr/bin/git config --local gc.auto 0
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9488428Z ##[endgroup]
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9489584Z ##[group]Setting up auth
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9491007Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9494620Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9679855Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Run actions/checkout@v4	2026-10-28T21:25:09.9719567Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Run actions/checkout@v4	2026-10-28T21:25:10.0135754Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Run actions/checkout@v4	2026-10-28T21:25:10.0191064Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Run actions/checkout@v4	2026-10-28T21:25:10.0493848Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test	Run actions/checkout@v4	2026-10-28T21:25:10.0548125Z ##[endgroup]
+test	Run actions/checkout@v4	2026-10-28T21:25:10.0549346Z ##[group]Fetching the repository
+test	Run actions/checkout@v4	2026-10-28T21:25:10.0552338Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5d504f554b06a43625a2f5658dab4180b2c91df7:refs/remotes/origin/main
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6596951Z From https://github.com/justcarlosm/deephaul
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6599335Z  * [new ref]         5d504f554b06a43625a2f5658dab4180b2c91df7 -> origin/main
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6604569Z ##[endgroup]
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6609426Z ##[group]Determining the checkout info
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6612190Z ##[endgroup]
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6613687Z [command]/usr/bin/git sparse-checkout disable
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6681646Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6718321Z ##[group]Checking out the ref
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6724392Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6894502Z Switched to a new branch 'main'
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6908102Z branch 'main' set up to track 'origin/main'.
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6913947Z ##[endgroup]
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6961901Z [command]/usr/bin/git log -1 --format=%H
+test	Run actions/checkout@v4	2026-10-28T21:25:10.6989941Z 5d504f554b06a43625a2f5658dab4180b2c91df7
+test	Run astral-sh/setup-uv@v5	﻿2026-10-28T21:25:10.7416740Z ##[group]Run astral-sh/setup-uv@v5
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:10.7418082Z with:
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:10.7419024Z   python-version: 3.11
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:10.7429360Z   github-token: ***
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:10.7430755Z   enable-cache: auto
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:10.7432170Z   cache-dependency-glob: **/uv.lock
+test	Run astral-sh/setup-uv@v5	**/requirements*.txt
+test	Run astral-sh/setup-uv@v5	
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:10.7433704Z   prune-cache: true
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:10.7435030Z   ignore-nothing-to-cache: false
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:10.7436262Z   ignore-empty-workdir: false
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:10.7437376Z ##[endgroup]
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:11.0214358Z (node:2112) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:11.0251156Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:11.2605737Z Downloading uv from "https://github.com/astral-sh/uv/releases/download/0.13.6/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:11.5338836Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/daac9250-d3c8-482e-8dca-48af56a9a538 -f /home/runner/work/_temp/378a76fd-1d48-415c-bf0a-caee2dbafd32
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:11.8195772Z Added /home/runner/.local/bin to the path
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:11.8200788Z Added /opt/hostedtoolcache/uv/0.13.6/x86_64 to the path
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:11.8202264Z Set UV_PYTHON to 3.11
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:11.8203295Z Activating python venv...
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:14.0719584Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:14.0721165Z Successfully installed uv version 0.13.6
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:14.0722473Z Searching files using cache dependency glob: **/uv.lock,**/requirements*.txt
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:14.1104904Z /home/runner/work/deephaul/deephaul/uv.lock
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:14.1179985Z Found 1 files to hash.
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:14.1287029Z Trying to restore uv cache from GitHub Actions cache with key: setup-uv-1-x86_64-unknown-linux-gnu-3.11-ad48b7d12d08721f0a620925664cc10a69acdec7448865c3905150a9eef7ff24
+test	Run astral-sh/setup-uv@v5	2026-10-28T21:25:14.1760079Z No GitHub Actions cache found for key: setup-uv-1-x86_64-unknown-linux-gnu-3.11-ad48b7d12d08721f0a620925664cc10a69acdec7448865c3905150a9eef7ff24
+test	Run uv sync --extra dev	﻿2026-10-28T21:25:14.1944799Z ##[group]Run uv sync --extra dev
+test	Run uv sync --extra dev	2026-10-28T21:25:14.1945191Z [36;1muv sync --extra dev[0m
+test	Run uv sync --extra dev	2026-10-28T21:25:14.1981852Z shell: /usr/bin/bash -e {0}
+test	Run uv sync --extra dev	2026-10-28T21:25:14.1982200Z env:
+test	Run uv sync --extra dev	2026-10-28T21:25:14.1982407Z   UV_PYTHON: 3.11
+test	Run uv sync --extra dev	2026-10-28T21:25:14.1982716Z   VIRTUAL_ENV: /home/runner/work/deephaul/deephaul/.venv
+test	Run uv sync --extra dev	2026-10-28T21:25:14.1983098Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test	Run uv sync --extra dev	2026-10-28T21:25:14.1983420Z ##[endgroup]
+test	Run uv sync --extra dev	2026-10-28T21:25:14.3381830Z Resolved 56 packages in 1ms
+test	Run uv sync --extra dev	2026-10-28T21:25:14.4565882Z Downloading cryptography (4.5MiB)
+test	Run uv sync --extra dev	2026-10-28T21:25:14.4566795Z Downloading uvloop (3.6MiB)
+test	Run uv sync --extra dev	2026-10-28T21:25:14.4568531Z Downloading pydantic-core (2.0MiB)
+test	Run uv sync --extra dev	2026-10-28T21:25:14.4571958Z Downloading hypothesis (1.1MiB)
+test	Run uv sync --extra dev	2026-10-28T21:25:14.4573311Z Downloading ruff (10.9MiB)
+test	Run uv sync --extra dev	2026-10-28T21:25:14.4574993Z Downloading asyncpg (2.8MiB)
+test	Run uv sync --extra dev	2026-10-28T21:25:14.4583180Z Downloading sqlalchemy (3.2MiB)
+test	Run uv sync --extra dev	2026-10-28T21:25:14.4592475Z Downloading pygments (1.2MiB)
+test	Run uv sync --extra dev	2026-10-28T21:25:14.7208995Z  Downloaded hypothesis
+test	Run uv sync --extra dev	2026-10-28T21:25:14.7210365Z  Downloaded pygments
+test	Run uv sync --extra dev	2026-10-28T21:25:14.7681664Z  Downloaded pydantic-core
+test	Run uv sync --extra dev	2026-10-28T21:25:14.7710618Z  Downloaded asyncpg
+test	Run uv sync --extra dev	2026-10-28T21:25:14.7883435Z  Downloaded uvloop
+test	Run uv sync --extra dev	2026-10-28T21:25:14.7888478Z  Downloaded sqlalchemy
+test	Run uv sync --extra dev	2026-10-28T21:25:14.7888970Z  Downloaded cryptography
+test	Run uv sync --extra dev	2026-10-28T21:25:14.8248356Z  Downloaded ruff
+test	Run uv sync --extra dev	2026-10-28T21:25:14.8251715Z Prepared 53 packages in 485ms
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9218815Z Installed 53 packages in 97ms
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9220321Z  + aiosqlite==0.22.1
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9220977Z  + alembic==1.18.5
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9221618Z  + annotated-doc==0.0.5
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9222254Z  + annotated-types==0.8.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9222827Z  + anyio==4.14.2
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9223346Z  + asyncpg==0.31.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9223874Z  + bcrypt==5.0.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9224394Z  + certifi==2026.7.22
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9224937Z  + cffi==2.1.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9225477Z  + click==8.4.2
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9225995Z  + coverage==7.15.2
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9226579Z  + cryptography==50.0.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9227145Z  + dnspython==2.8.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9227668Z  + ecdsa==0.19.2
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9228211Z  + email-validator==2.3.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9228782Z  + fastapi==0.141.1
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9229919Z  + greenlet==3.5.4
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9230492Z  + h11==0.16.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9231012Z  + httpcore==1.0.9
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9231547Z  + httptools==0.8.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9232059Z  + httpx==0.28.1
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9232579Z  + hypothesis==6.164.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9233105Z  + idna==3.18
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9233606Z  + iniconfig==2.3.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9234115Z  + jinja2==3.1.6
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9234599Z  + mako==1.3.12
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9235125Z  + markupsafe==3.0.3
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9235691Z  + packaging==26.2
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9236217Z  + pluggy==1.6.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9236752Z  + pyasn1==0.6.4
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9237324Z  + pycparser==3.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9238706Z  + pydantic==2.13.4
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9239322Z  + pydantic-core==2.46.4
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9240234Z  + pydantic-settings==2.14.2
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9245736Z  + pygments==2.20.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9250343Z  + pytest==9.1.1
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9250963Z  + pytest-asyncio==1.4.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9252403Z  + pytest-cov==7.1.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9253080Z  + python-dotenv==1.2.2
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9253718Z  + python-jose==3.5.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9254416Z  + pyyaml==6.0.3
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9255046Z  + rsa==4.9.1
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9255645Z  + ruff==0.16.1
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9256253Z  + six==1.17.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9258540Z  + sortedcontainers==2.4.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9259144Z  + sqlalchemy==2.0.51
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9259960Z  + starlette==1.3.1
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9260569Z  + typing-extensions==4.16.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9261177Z  + typing-inspection==0.4.2
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9261757Z  + uvicorn==0.52.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9262281Z  + uvloop==0.22.1
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9262796Z  + watchfiles==1.2.0
+test	Run uv sync --extra dev	2026-10-28T21:25:14.9263316Z  + websockets==17.0.1
+test	Run uv run ruff check .	﻿2026-10-28T21:25:14.9350649Z ##[group]Run uv run ruff check .
+test	Run uv run ruff check .	2026-10-28T21:25:14.9351019Z [36;1muv run ruff check .[0m
+test	Run uv run ruff check .	2026-10-28T21:25:14.9383379Z shell: /usr/bin/bash -e {0}
+test	Run uv run ruff check .	2026-10-28T21:25:14.9383705Z env:
+test	Run uv run ruff check .	2026-10-28T21:25:14.9383915Z   UV_PYTHON: 3.11
+test	Run uv run ruff check .	2026-10-28T21:25:14.9384200Z   VIRTUAL_ENV: /home/runner/work/deephaul/deephaul/.venv
+test	Run uv run ruff check .	2026-10-28T21:25:14.9384595Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test	Run uv run ruff check .	2026-10-28T21:25:14.9384905Z ##[endgroup]
+test	Run uv run ruff check .	2026-10-28T21:25:14.9916827Z All checks passed!
+test	Run uv run pytest -q	﻿2026-10-28T21:25:14.9975590Z ##[group]Run uv run pytest -q
+test	Run uv run pytest -q	2026-10-28T21:25:14.9975930Z [36;1muv run pytest -q[0m
+test	Run uv run pytest -q	2026-10-28T21:25:15.0007496Z shell: /usr/bin/bash -e {0}
+test	Run uv run pytest -q	2026-10-28T21:25:15.0007767Z env:
+test	Run uv run pytest -q	2026-10-28T21:25:15.0007964Z   UV_PYTHON: 3.11
+test	Run uv run pytest -q	2026-10-28T21:25:15.0008248Z   VIRTUAL_ENV: /home/runner/work/deephaul/deephaul/.venv
+test	Run uv run pytest -q	2026-10-28T21:25:15.0008623Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test	Run uv run pytest -q	2026-10-28T21:25:15.0008930Z ##[endgroup]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8220020Z ============================= test session starts ==============================
+test	Run uv run pytest -q	2026-10-28T21:25:19.8221175Z platform linux -- Python 3.11.18, pytest-9.1.1, pluggy-1.6.0
+test	Run uv run pytest -q	2026-10-28T21:25:19.8222014Z rootdir: /home/runner/work/deephaul/deephaul
+test	Run uv run pytest -q	2026-10-28T21:25:19.8222740Z configfile: pyproject.toml
+test	Run uv run pytest -q	2026-10-28T21:25:19.8223292Z testpaths: tests
+test	Run uv run pytest -q	2026-10-28T21:25:19.8223993Z plugins: hypothesis-6.164.0, anyio-4.14.2, cov-7.1.0, asyncio-1.4.0
+test	Run uv run pytest -q	2026-10-28T21:25:19.8225295Z asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+test	Run uv run pytest -q	2026-10-28T21:25:19.8226513Z collected 208 items / 33 errors
+test	Run uv run pytest -q	2026-10-28T21:25:19.8226929Z 
+test	Run uv run pytest -q	2026-10-28T21:25:19.8227290Z ==================================== ERRORS ====================================
+test	Run uv run pytest -q	2026-10-28T21:25:19.8228229Z _______________ ERROR collecting tests/integration/test_agent.py _______________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8229154Z tests/integration/test_agent.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8230096Z     from src.api.deps import get_db
+test	Run uv run pytest -q	2026-10-28T21:25:19.8230792Z src/api/deps.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8231412Z     from src.database import async_session
+test	Run uv run pytest -q	2026-10-28T21:25:19.8232063Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8233006Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8233550Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8234321Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8235472Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8236828Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8237825Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8247229Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8248355Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8249222Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8250167Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8251239Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8252428Z ____________ ERROR collecting tests/integration/test_agent_auth.py _____________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8253484Z tests/integration/test_agent_auth.py:16: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8270344Z     from seed.sectors import seed_sectors
+test	Run uv run pytest -q	2026-10-28T21:25:19.8287129Z seed/sectors.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8287799Z     from src.database import Base, async_session, engine
+test	Run uv run pytest -q	2026-10-28T21:25:19.8288424Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8288901Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8289332Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8290199Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8291156Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8292126Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8292839Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8293359Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8294177Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8294869Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8295369Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8296165Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8297385Z ____________ ERROR collecting tests/integration/test_agent_cost.py _____________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8298140Z tests/integration/test_agent_cost.py:13: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8298728Z     from seed.sectors import seed_sectors
+test	Run uv run pytest -q	2026-10-28T21:25:19.8299229Z seed/sectors.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8300029Z     from src.database import Base, async_session, engine
+test	Run uv run pytest -q	2026-10-28T21:25:19.8300780Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8301265Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8301694Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8302303Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8303250Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8304203Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8304898Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8305407Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8306224Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8306893Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8307385Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8308165Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8309009Z ___________ ERROR collecting tests/integration/test_agent_status.py ____________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8309952Z tests/integration/test_agent_status.py:15: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8310564Z     from seed.sectors import seed_sectors
+test	Run uv run pytest -q	2026-10-28T21:25:19.8311306Z seed/sectors.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8311846Z     from src.database import Base, async_session, engine
+test	Run uv run pytest -q	2026-10-28T21:25:19.8312395Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8312858Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8313262Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8313867Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8314774Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8315713Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8316410Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8316941Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8317848Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8318549Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8319067Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8320103Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8321231Z ___________ ERROR collecting tests/integration/test_agent_submit.py ____________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8325847Z tests/integration/test_agent_submit.py:13: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8326511Z     from seed.sectors import seed_sectors
+test	Run uv run pytest -q	2026-10-28T21:25:19.8327048Z seed/sectors.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8327579Z     from src.database import Base, async_session, engine
+test	Run uv run pytest -q	2026-10-28T21:25:19.8328148Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8328605Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8329042Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8329973Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8330937Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8331895Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8332626Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8333152Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8333981Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8334676Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8335474Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8336287Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8337146Z _______________ ERROR collecting tests/integration/test_auth.py ________________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8337873Z tests/integration/test_auth.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8338430Z     from src.api.deps import get_db
+test	Run uv run pytest -q	2026-10-28T21:25:19.8338927Z src/api/deps.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8339405Z     from src.database import async_session
+test	Run uv run pytest -q	2026-10-28T21:25:19.8340149Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8340624Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8341058Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8341663Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8342691Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8343686Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8344426Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8344961Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8345773Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8346451Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8346957Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8347750Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8348596Z ______________ ERROR collecting tests/integration/test_combat.py _______________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8349533Z tests/integration/test_combat.py:13: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8350315Z     from src.api.deps import get_db
+test	Run uv run pytest -q	2026-10-28T21:25:19.8350810Z src/api/deps.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8351295Z     from src.database import async_session
+test	Run uv run pytest -q	2026-10-28T21:25:19.8351950Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8358070Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8358659Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8359291Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8360546Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8361534Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8362257Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8362816Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8363673Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8364358Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8364867Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8365667Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8366522Z ________________ ERROR collecting tests/integration/test_map.py ________________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8367271Z tests/integration/test_map.py:10: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8367829Z     from seed.sectors import seed_sectors
+test	Run uv run pytest -q	2026-10-28T21:25:19.8368340Z seed/sectors.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8368872Z     from src.database import Base, async_session, engine
+test	Run uv run pytest -q	2026-10-28T21:25:19.8369443Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8370128Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8370558Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8371161Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8372095Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8373209Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8375844Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8376433Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8377616Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8378316Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8378835Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8379924Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8380827Z ______________ ERROR collecting tests/integration/test_orders.py _______________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8381550Z tests/integration/test_orders.py:11: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8382109Z     from src.api.deps import get_db
+test	Run uv run pytest -q	2026-10-28T21:25:19.8382598Z src/api/deps.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8383162Z     from src.database import async_session
+test	Run uv run pytest -q	2026-10-28T21:25:19.8383687Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8384146Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8384571Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8385195Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8386168Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8387142Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8387856Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8388389Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8389210Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8390111Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8390638Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8391448Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8392512Z ___________ ERROR collecting tests/integration/test_orders_trade.py ____________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8393269Z tests/integration/test_orders_trade.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8393868Z     from seed.sectors import seed_sectors
+test	Run uv run pytest -q	2026-10-28T21:25:19.8394387Z seed/sectors.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8394917Z     from src.database import Base, async_session, engine
+test	Run uv run pytest -q	2026-10-28T21:25:19.8395484Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8395939Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8396359Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8396955Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8397896Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8398857Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8399561Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8400306Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8401125Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8401813Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8402332Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8403159Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8404018Z _______________ ERROR collecting tests/integration/test_pages.py _______________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8404746Z tests/integration/test_pages.py:7: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8405290Z     from src.api.deps import get_db
+test	Run uv run pytest -q	2026-10-28T21:25:19.8405783Z src/api/deps.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8406266Z     from src.database import async_session
+test	Run uv run pytest -q	2026-10-28T21:25:19.8406783Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8407239Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8407666Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8408292Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8409384Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8410541Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8411467Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8412009Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8412839Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8413523Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8414043Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8414851Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8415691Z ______________ ERROR collecting tests/integration/test_player.py _______________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8416408Z tests/integration/test_player.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8416944Z     from src.api.deps import get_db
+test	Run uv run pytest -q	2026-10-28T21:25:19.8417421Z src/api/deps.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8417901Z     from src.database import async_session
+test	Run uv run pytest -q	2026-10-28T21:25:19.8418397Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8418833Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8419263Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8420043Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8420996Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8421943Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8422663Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8423190Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8424015Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8424714Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8425443Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8426282Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8427154Z ______________ ERROR collecting tests/integration/test_results.py ______________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8427899Z tests/integration/test_results.py:14: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8428466Z     from src.api.deps import get_db
+test	Run uv run pytest -q	2026-10-28T21:25:19.8428965Z src/api/deps.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8429453Z     from src.database import async_session
+test	Run uv run pytest -q	2026-10-28T21:25:19.8430188Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8430661Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8431089Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8431690Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8432608Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8433562Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8434268Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8434869Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8435676Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8436356Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8436868Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8437664Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8438525Z _____________ ERROR collecting tests/integration/test_services.py ______________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8439281Z tests/integration/test_services.py:18: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8440062Z     from seed.stations import seed_stations
+test	Run uv run pytest -q	2026-10-28T21:25:19.8440586Z seed/stations.py:11: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8441052Z     from src.models.sector import Sector
+test	Run uv run pytest -q	2026-10-28T21:25:19.8441557Z src/models/__init__.py:3: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8442078Z     from src.models.combat import CombatLog
+test	Run uv run pytest -q	2026-10-28T21:25:19.8442678Z src/models/combat.py:8: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8443187Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8443662Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8444124Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8444750Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8445350Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8446237Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8447177Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8447910Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8448435Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8449253Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8450178Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8450716Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8451533Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8452403Z _______________ ERROR collecting tests/integration/test_ship.py ________________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8453156Z tests/integration/test_ship.py:11: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8453700Z     from src.api.deps import get_db
+test	Run uv run pytest -q	2026-10-28T21:25:19.8454195Z src/api/deps.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8454677Z     from src.database import async_session
+test	Run uv run pytest -q	2026-10-28T21:25:19.8455176Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8455639Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8456061Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8456673Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8457606Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8458858Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8459568Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8460315Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8461128Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8462235Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8491832Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8494458Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8495402Z _____________ ERROR collecting tests/integration/test_shipyard.py ______________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8496162Z tests/integration/test_shipyard.py:16: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8496747Z     from seed.stations import seed_stations
+test	Run uv run pytest -q	2026-10-28T21:25:19.8497280Z seed/stations.py:11: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8497781Z     from src.models.sector import Sector
+test	Run uv run pytest -q	2026-10-28T21:25:19.8498325Z src/models/__init__.py:3: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8498857Z     from src.models.combat import CombatLog
+test	Run uv run pytest -q	2026-10-28T21:25:19.8499391Z src/models/combat.py:8: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8500211Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8500714Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8501184Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8501624Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8502242Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8503187Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8504148Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8504867Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8505389Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8506215Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8506926Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8507443Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8508269Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8509149Z __________ ERROR collecting tests/property/test_economy_invariants.py __________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8510504Z tests/property/test_economy_invariants.py:21: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8511138Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8511622Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8512082Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8512508Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8513116Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8514065Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8515022Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8515735Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8516266Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8517208Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8517905Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8518494Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8519340Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8520439Z ____________ ERROR collecting tests/property/test_module_economy.py ____________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8521198Z tests/property/test_module_economy.py:14: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8521807Z     from src.models.modules import ShipModule
+test	Run uv run pytest -q	2026-10-28T21:25:19.8522336Z src/models/__init__.py:3: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8522850Z     from src.models.combat import CombatLog
+test	Run uv run pytest -q	2026-10-28T21:25:19.8523370Z src/models/combat.py:8: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8523866Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8524545Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8525021Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8525450Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8526066Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8527011Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8527989Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8528715Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8529249Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8530353Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8531050Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8531574Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8532400Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8533318Z ____________ ERROR collecting tests/schemas/test_service_schemas.py ____________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8534088Z tests/schemas/test_service_schemas.py:8: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8534673Z     from src.api.services import (
+test	Run uv run pytest -q	2026-10-28T21:25:19.8535163Z src/api/services.py:15: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8535733Z     from src.api.deps import get_current_player, get_db
+test	Run uv run pytest -q	2026-10-28T21:25:19.8536313Z src/api/deps.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8536798Z     from src.database import async_session
+test	Run uv run pytest -q	2026-10-28T21:25:19.8537331Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8537788Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8538220Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8538848Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8540018Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8540998Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8541742Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8542282Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8543194Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8543879Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8544616Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8545415Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8546275Z ______________ ERROR collecting tests/unit/test_agent_handlers.py ______________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8547021Z tests/unit/test_agent_handlers.py:13: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8547657Z     from src.api.agent import _authenticate, agent_status
+test	Run uv run pytest -q	2026-10-28T21:25:19.8548249Z src/api/agent.py:10: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8548732Z     from src.api.deps import get_db
+test	Run uv run pytest -q	2026-10-28T21:25:19.8549235Z src/api/deps.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8549940Z     from src.database import async_session
+test	Run uv run pytest -q	2026-10-28T21:25:19.8550488Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8550970Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8551394Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8552003Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8552951Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8553920Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8554647Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8555175Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8556030Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8556726Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8557242Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8558082Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8561132Z _________________ ERROR collecting tests/unit/test_economy.py __________________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8561930Z tests/unit/test_economy.py:16: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8562481Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8562981Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8563471Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8563909Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8564531Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8565496Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8566502Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8567261Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8567805Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8568650Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8569364Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8570135Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8570963Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8571838Z ________________ ERROR collecting tests/unit/test_inventory.py _________________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8572657Z tests/unit/test_inventory.py:8: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8573242Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8573752Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8574215Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8574653Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8575249Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8576375Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8577388Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8578181Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8578735Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8579785Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8580531Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8581589Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8582462Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8583363Z __________________ ERROR collecting tests/unit/test_models.py __________________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8584067Z tests/unit/test_models.py:17: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8584602Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8585098Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8585562Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8585996Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8586612Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8587590Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8588586Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8589316Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8590077Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8590920Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8591638Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8592184Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8593040Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8593946Z ____________ ERROR collecting tests/unit/test_module_durability.py _____________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8594737Z tests/unit/test_module_durability.py:14: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8595366Z     from src.models.modules import ShipModule
+test	Run uv run pytest -q	2026-10-28T21:25:19.8596145Z src/models/__init__.py:3: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8596701Z     from src.models.combat import CombatLog
+test	Run uv run pytest -q	2026-10-28T21:25:19.8597247Z src/models/combat.py:8: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8597760Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8598260Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8598750Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8599184Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8600015Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8601035Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8602067Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8602824Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8603372Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8604236Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8604952Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8605467Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8606277Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8607112Z _________________ ERROR collecting tests/unit/test_modules.py __________________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8607805Z tests/unit/test_modules.py:17: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8608325Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8608782Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8609246Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8609844Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8610485Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8611480Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8612493Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8613246Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8613790Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8614646Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8615359Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8616094Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8616921Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8617790Z _________________ ERROR collecting tests/unit/test_pirates.py __________________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8618509Z tests/unit/test_pirates.py:7: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8619119Z     from seed.pirates import PIRATES_INITIAL, seed_pirates
+test	Run uv run pytest -q	2026-10-28T21:25:19.8619923Z seed/pirates.py:15: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8620514Z     from src.database import Base, async_session, engine
+test	Run uv run pytest -q	2026-10-28T21:25:19.8621094Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8621577Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8622017Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8622652Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8623623Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8624659Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8625398Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8625935Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8626851Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8627557Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8628081Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8628921Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8629985Z ______________ ERROR collecting tests/unit/test_repair_service.py ______________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8630983Z tests/unit/test_repair_service.py:14: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8631575Z     from src.services.repair import (
+test	Run uv run pytest -q	2026-10-28T21:25:19.8632094Z src/services/repair.py:9: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8632627Z     from src.models.modules import ShipModule
+test	Run uv run pytest -q	2026-10-28T21:25:19.8633201Z src/models/__init__.py:3: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8633744Z     from src.models.combat import CombatLog
+test	Run uv run pytest -q	2026-10-28T21:25:19.8634304Z src/models/combat.py:8: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8634814Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8635291Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8635784Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8636228Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8636863Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8637856Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8638880Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8639602Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8640311Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8641125Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8641978Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8642518Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8643444Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8644327Z ___________________ ERROR collecting tests/unit/test_seed.py ___________________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8645022Z tests/unit/test_seed.py:10: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8645642Z     from seed.sectors import get_all_sector_data, seed_sectors
+test	Run uv run pytest -q	2026-10-28T21:25:19.8646285Z seed/sectors.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8646826Z     from src.database import Base, async_session, engine
+test	Run uv run pytest -q	2026-10-28T21:25:19.8647421Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8647900Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8648330Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8648960Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8650131Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8651367Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8652111Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8652653Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8653481Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8654176Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8654699Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8655606Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8656510Z ____________ ERROR collecting tests/unit/test_services_handlers.py _____________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8657281Z tests/unit/test_services_handlers.py:11: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8657895Z     from seed.stations import seed_stations
+test	Run uv run pytest -q	2026-10-28T21:25:19.8658441Z seed/stations.py:11: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8658956Z     from src.models.sector import Sector
+test	Run uv run pytest -q	2026-10-28T21:25:19.8659501Z src/models/__init__.py:3: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8660235Z     from src.models.combat import CombatLog
+test	Run uv run pytest -q	2026-10-28T21:25:19.8660797Z src/models/combat.py:8: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8661305Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8661805Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8662272Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8662711Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8663330Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8664317Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8665539Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8666276Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8666812Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8667660Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8668381Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8668914Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8669932Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8670857Z _________________ ERROR collecting tests/unit/test_stations.py _________________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8671580Z tests/unit/test_stations.py:15: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8672133Z     from seed.stations import seed_stations
+test	Run uv run pytest -q	2026-10-28T21:25:19.8672673Z seed/stations.py:11: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8673176Z     from src.models.sector import Sector
+test	Run uv run pytest -q	2026-10-28T21:25:19.8673794Z src/models/__init__.py:3: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8674312Z     from src.models.combat import CombatLog
+test	Run uv run pytest -q	2026-10-28T21:25:19.8674851Z src/models/combat.py:8: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8675359Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8675862Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8676402Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8676814Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8677410Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8678309Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8679192Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8680043Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8680588Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8681437Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8682081Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8682551Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8683285Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8684063Z __________________ ERROR collecting tests/unit/test_trade.py ___________________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8684893Z tests/unit/test_trade.py:18: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8685371Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8685812Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8686241Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8686634Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8687188Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8688039Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8688915Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8689577Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8690263Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8691014Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8691644Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8692117Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8692864Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8693647Z ___________ ERROR collecting tests/unit/test_turn_processor_move.py ____________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8694338Z tests/unit/test_turn_processor_move.py:8: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8694964Z     from src.services.turn_processor import process_move_orders
+test	Run uv run pytest -q	2026-10-28T21:25:19.8695564Z src/services/turn_processor.py:15: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8696072Z     from src.models.player import Player
+test	Run uv run pytest -q	2026-10-28T21:25:19.8696545Z src/models/__init__.py:3: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8697212Z     from src.models.combat import CombatLog
+test	Run uv run pytest -q	2026-10-28T21:25:19.8697699Z src/models/combat.py:8: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8698152Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8698601Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8699020Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8699409Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8700180Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8701038Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8701929Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8702590Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8703079Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8703822Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8704447Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8704928Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8705700Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8706627Z ___________ ERROR collecting tests/unit/test_turn_processor_trade.py ___________
+test	Run uv run pytest -q	2026-10-28T21:25:19.8707476Z tests/unit/test_turn_processor_trade.py:10: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8708103Z     from src.database import Base
+test	Run uv run pytest -q	2026-10-28T21:25:19.8708614Z src/database.py:12: in <module>
+test	Run uv run pytest -q	2026-10-28T21:25:19.8709089Z     settings = Settings()
+test	Run uv run pytest -q	2026-10-28T21:25:19.8709528Z                ^^^^^^^^^^
+test	Run uv run pytest -q	2026-10-28T21:25:19.8710367Z .venv/lib/python3.11/site-packages/pydantic_settings/main.py:247: in __init__
+test	Run uv run pytest -q	2026-10-28T21:25:19.8711326Z     super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+test	Run uv run pytest -q	2026-10-28T21:25:19.8712317Z E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8713062Z E   DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8713606Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8714458Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8715164Z E   JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8715687Z E     Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8716736Z E       For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8717542Z =========================== short test summary info ============================
+test	Run uv run pytest -q	2026-10-28T21:25:19.8718600Z ERROR tests/integration/test_agent.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8719565Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8720295Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8721109Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8721802Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8722297Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8723105Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8724260Z ERROR tests/integration/test_agent_auth.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8725246Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8725756Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8726568Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8727244Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8727740Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8728529Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8729940Z ERROR tests/integration/test_agent_cost.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8730957Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8731483Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8732541Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8733227Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8733722Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8734529Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8735671Z ERROR tests/integration/test_agent_status.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8736629Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8737132Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8737927Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8738609Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8739094Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8740096Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8741283Z ERROR tests/integration/test_agent_submit.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8742380Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8742962Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8743800Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8744480Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8744980Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8745773Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8746879Z ERROR tests/integration/test_auth.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8747810Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8748329Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8749135Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8750030Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8750544Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8751343Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8752460Z ERROR tests/integration/test_combat.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8753598Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8754124Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8754925Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8755601Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8756098Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8756885Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8757978Z ERROR tests/integration/test_map.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8758901Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8759425Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8760451Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8761151Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8761647Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8762453Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8763582Z ERROR tests/integration/test_orders.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8764520Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8765023Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8765804Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8766467Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8766952Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8767943Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8769118Z ERROR tests/integration/test_orders_trade.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8770317Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8770827Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8771629Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8772304Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8772802Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8773591Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8774694Z ERROR tests/integration/test_pages.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8775635Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8776143Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8776953Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8777626Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8778135Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8778932Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8780242Z ERROR tests/integration/test_player.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8781197Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8781705Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8782518Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8783196Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8783739Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8784542Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8785701Z ERROR tests/integration/test_results.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8786649Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8787164Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8787982Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8788847Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8789350Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8790509Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8791645Z ERROR tests/integration/test_services.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8792609Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8793109Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8793899Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8794577Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8795085Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8795885Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8796986Z ERROR tests/integration/test_ship.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8797911Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8798412Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8799211Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8800082Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8800592Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8801428Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8802560Z ERROR tests/integration/test_shipyard.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8803508Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8804221Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8805035Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8805727Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8806219Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8807048Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8808237Z ERROR tests/property/test_economy_invariants.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8809232Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8810059Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8810876Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8811574Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8812076Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8812902Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8814073Z ERROR tests/property/test_module_economy.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8815037Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8815530Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8816312Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8816973Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8817446Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8818236Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8819364Z ERROR tests/schemas/test_service_schemas.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8820518Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8821015Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8821826Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8822525Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8823039Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8823854Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8824998Z ERROR tests/unit/test_agent_handlers.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8826232Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8826747Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8827572Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8828266Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8828767Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8829578Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8830883Z ERROR tests/unit/test_economy.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8831781Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8832284Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8833082Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8833763Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8834286Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8835090Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8836223Z ERROR tests/unit/test_inventory.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8837123Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8837666Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8838505Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8839185Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8839888Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8840885Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8841971Z ERROR tests/unit/test_models.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.8842951Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.8843473Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.8844306Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.8844990Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.8845500Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9016046Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9017487Z ERROR tests/unit/test_module_durability.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.9018587Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.9019146Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9020308Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9021067Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.9021597Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9022478Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9023685Z ERROR tests/unit/test_modules.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.9024667Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.9025206Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9026069Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9026832Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.9027355Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9028208Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9029365Z ERROR tests/unit/test_pirates.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.9030611Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.9031148Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9031999Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9033091Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.9033619Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9034443Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9035576Z ERROR tests/unit/test_repair_service.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.9036509Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.9037021Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9037833Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9038525Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.9039043Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9040071Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9041168Z ERROR tests/unit/test_seed.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.9042087Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.9042620Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9043528Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9044226Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.9044739Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9045546Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9046732Z ERROR tests/unit/test_services_handlers.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.9047687Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.9048447Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9049256Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9050194Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.9050715Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9051541Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9052642Z ERROR tests/unit/test_stations.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.9053541Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.9054051Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9054844Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9055528Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.9056029Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9056848Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9057936Z ERROR tests/unit/test_trade.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.9058823Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.9059340Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9060373Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9061072Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.9061561Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9062356Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9063492Z ERROR tests/unit/test_turn_processor_move.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.9064468Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.9064988Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9065783Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9066469Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.9066959Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9067758Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9068924Z ERROR tests/unit/test_turn_processor_trade.py - pydantic_core._pydantic_core.ValidationError: 2 validation errors for Settings
+test	Run uv run pytest -q	2026-10-28T21:25:19.9070320Z DATABASE_URL
+test	Run uv run pytest -q	2026-10-28T21:25:19.9070844Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9071716Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9072409Z JWT_SECRET
+test	Run uv run pytest -q	2026-10-28T21:25:19.9072903Z   Field required [type=missing, input_value={}, input_type=dict]
+test	Run uv run pytest -q	2026-10-28T21:25:19.9073700Z     For further information visit https://errors.pydantic.dev/2.13/v/missing
+test	Run uv run pytest -q	2026-10-28T21:25:19.9074535Z !!!!!!!!!!!!!!!!!!! Interrupted: 33 errors during collection !!!!!!!!!!!!!!!!!!!
+test	Run uv run pytest -q	2026-10-28T21:25:19.9075423Z ============================== 33 errors in 3.79s ==============================
+test	Run uv run pytest -q	2026-10-28T21:25:20.0510201Z ##[error]Process completed with exit code 2.
+test	Post Run actions/checkout@v4	﻿2026-10-28T21:25:20.0734198Z Post job cleanup.
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.1787021Z [command]/usr/bin/git version
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.1850457Z git version 2.56.0
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.1919050Z Temporarily overriding HOME='/home/runner/work/_temp/53f5e76d-9440-4497-a696-0b6a5fabf57f' before making global git config changes
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.1930408Z Adding repository directory to the temporary git global config as a safe directory
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.1934530Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/deephaul/deephaul
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.2002101Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.2056357Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.2600830Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.2631322Z http.https://github.com/.extraheader
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.2730964Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.2791288Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.3584624Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Run actions/checkout@v4	2026-10-28T21:25:20.3658533Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Complete job	﻿2026-10-28T21:25:20.4355438Z Cleaning up orphan processes
+test	Complete job	2026-10-28T21:25:20.4714483Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, astral-sh/setup-uv@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
