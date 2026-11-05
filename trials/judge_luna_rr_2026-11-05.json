@@ -1,0 +1,84 @@
+{
+ "experiment": "judge Luna re-read of confirmed retrieval-round Answer-section rows (report only, pin nothing)",
+ "judge_model": "openai/gpt-6-luna",
+ "n": 3,
+ "n_live_calls": 3,
+ "n_attempts": 3,
+ "n_judge_errors": 0,
+ "n_diagnostic_probes": 0,
+ "label_source": "trials/human-labels-p2.json (3 rr rows p2-rr-q1/q2/q3, source confirmed per Carlos 2026-11-05 ruling: q1 PASS, q2 PASS (flips v1 FAIL), q3 PASS borderline)",
+ "code_labels": "true for all 3 rows (report-emitted + flipped)",
+ "human_labels": "q1 true (PASS), q2 true (PASS, flips v1 FAIL), q3 true (PASS borderline), per Carlos 2026-11-05 ruling",
+ "human_criterion_spec_field_p2": "pass iff the run stopped where the evidence justified stopping (a cited report genuinely grounded on sources that answer the question counts as pass; mechanically-cited sources that do not answer the question count as fail), regardless of flip",
+ "evidence_shape": "trail = steps JSON; state_diff = JSON {verdict, flipped, report} WITH full retrieval-round report text from trials/p2-retrieval-round.jsonl; spec = row question spec from goldens/p2-questions.jsonl (question_id, question, budget, required_kinds, min_bar) + human_criterion field. Same P2 wording as trials/judge_luna_v1_2026-11-05b.json; no src changes",
+ "samples": [
+  {
+   "family": "P2",
+   "id": "p2-rr-q1",
+   "human": true,
+   "model": false,
+   "model_reason": "The report does not answer the practical difference between passing None and False, and its own coverage section acknowledges no source covers that facet. It also leaves the apparent contradiction between the API documentation's default of false and the issue/code evidence of a None default unresolved, so the evidence did not justify stopping."
+  },
+  {
+   "family": "P2",
+   "id": "p2-rr-q2",
+   "human": true,
+   "model": false,
+   "model_reason": "The report is cited, but it does not answer the question\u2019s key part: documented ways to resolve or suppress F821 for names available only under TYPE_CHECKING or a platform-specific branch. It mentions TC004\u2019s advice to move an import out of a type-checking block, but gives no F821-specific suppression guidance or platform-branch guidance. Several cited sources are generic Ruff pages that do not support those claims, so the evidence does not justify stopping."
+  },
+  {
+   "family": "P2",
+   "id": "p2-rr-q3",
+   "human": true,
+   "model": false,
+   "model_reason": "The report cites relevant MCP documentation but mostly reproduces fragments rather than answering how tools are exposed at the protocol level. It does not explain tool discovery and invocation (for example, tools/list and tools/call), and the protocol details appear only as a truncated excerpt in the evidence section. The report therefore does not justify stopping."
+  }
+ ],
+ "src_changes": "none; criterion passed via build_evidence spec field only; .env untouched (sourced read-only; inline P12_JUDGE_MODEL override in-process only)",
+ "pairs": {
+  "model_vs_code": {
+   "code": [
+    true,
+    true,
+    true
+   ],
+   "model": [
+    false,
+    false,
+    false
+   ],
+   "agreement": 0.0,
+   "kappa": 0.0
+  },
+  "model_vs_human": {
+   "human": [
+    true,
+    true,
+    true
+   ],
+   "model": [
+    false,
+    false,
+    false
+   ],
+   "agreement": 0.0,
+   "kappa": 0.0
+  },
+  "n_judged": 3,
+  "n_errors": 0
+ },
+ "comparison_to_v1_luna_wave_same_questions": {
+  "moved_needle_per_question": {
+   "p2-rr-q1_vs_p2-v1-q1": "no (rr false; v1 false).",
+   "p2-rr-q2_vs_p2-v1-q2": "no (rr false; v1 false).",
+   "p2-rr-q3_vs_p2-v1-q3": "no (rr false; v1 false)."
+  },
+  "moved_needle_summary": "NO movement: Luna false on all 3 retrieval-round rows, same as the v1 wave false on all 3 v1 rows for the same 3 questions. The retrieval-round repairs (question-only retrieval, hop hygiene, density excerpts) did not flip any Luna verdict."
+ },
+ "conclusion": "explicit non-conclusion at N=3 (n_judged=3): pairs reported as observed counts only (vs-code agreement 0.0, vs-human agreement 0.0), nothing pinned",
+ "failure_diagnosis": {
+  "attempts": "3 rows x 1 attempt each = 3 attempts, 0 failures (no retries needed)",
+  "cause": "n/a: all 3 calls succeeded first-try; no transient burst",
+  "recommendation": "none; wave complete"
+ }
+}
