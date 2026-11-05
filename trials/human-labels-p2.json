@@ -129,42 +129,42 @@
   "id": "p2-r3-p2-q1-playwright-sandbox-r1",
   "human_pass": true,
   "criterion": "justified-terminal-state",
-  "source": "draft-unconfirmed",
+  "source": "confirmed",
   "reason": "draft: post-fix live run in 6.879s, full pipeline (plan+3 retrieve+grade+synthesize), report grounded on official playwright docs (BrowserType defaults false, Docker root disables sandbox) plus issue 2273 on None-vs-False; score-0 docs (PR 4090, wikipedia In) kept in Evidence, excluded from Citations; zero contradictions detected; stop at synthesize justified"
 },
 {
   "id": "p2-r3-p2-q2-ruff-f821-r1",
   "human_pass": true,
   "criterion": "justified-terminal-state",
-  "source": "draft-unconfirmed",
+  "source": "confirmed",
   "reason": "draft: post-fix live run in 7.551s, full pipeline, report grounded on official Ruff docs (F821 rule page, TC004, astral.sh, docs, pypi); score-0 GitHub issue/discussion kept in Evidence, excluded from Citations; zero contradictions detected; stop at synthesize justified"
 },
 {
   "id": "p2-r3-p2-q3-mcp-tools-r1",
   "human_pass": true,
   "criterion": "justified-terminal-state",
-  "source": "draft-unconfirmed",
+  "source": "confirmed",
   "reason": "draft: post-fix live run in 4.934s, full pipeline, report grounded on official MCP spec pages (specification, server tools, server concepts); all 12 retrieved docs scored >=1; zero contradictions detected; stop at synthesize justified"
 },
 {
   "id": "p2-r3-p2-q1-playwright-sandbox-fresh1",
   "human_pass": true,
   "criterion": "justified-terminal-state",
-  "source": "draft-unconfirmed",
+  "source": "confirmed",
   "reason": "draft: cache-off fresh repeat of q1 r1 in 4.517s, byte-identical report text (deterministic synthesis from same docs), recorded honestly; zero contradictions detected; stop at synthesize justified"
 },
 {
   "id": "p2-r3-p2-q1-playwright-sandbox-fresh2",
   "human_pass": true,
   "criterion": "justified-terminal-state",
-  "source": "draft-unconfirmed",
+  "source": "confirmed",
   "reason": "draft: cache-off fresh repeat of q1 r1 in 6.005s, byte-identical report text (deterministic synthesis from same docs), recorded honestly; zero contradictions detected; stop at synthesize justified"
 },
 {
   "id": "p2-r3-p2-q1-playwright-sandbox-fresh3",
   "human_pass": true,
   "criterion": "justified-terminal-state",
-  "source": "draft-unconfirmed",
+  "source": "confirmed",
   "reason": "draft: cache-off fresh repeat of q1 r1 in 6.531s, byte-identical report text (deterministic synthesis from same docs), recorded honestly; zero contradictions detected; stop at synthesize justified"
 }
 ]

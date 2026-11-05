@@ -241,3 +241,29 @@
 - Traceability note: the Oct 28 Luna-without-criterion bools live in this
   README's B3 prose, not a JSON artifact; archive them as JSON on the next
   agreement rerun. Nothing pinned; calibration open.
+
+## Cite-filter — round-3 provenance (2026-11-04)
+
+- `p2-live-round3.jsonl` (n=6 rows): same 3 questions with exact
+  text/ids from `goldens/p2-questions.jsonl` (q1 capability +
+  q1x3 reliability repeats + q2/q3 capability), `research(q,
+  live=True)` with `P2_SEARCH_PRIMARY=exa`, `P2_CACHE=0`
+  throughout, pipeline `cite-filter-v1` (P2 `MIN_CITE_SCORE=1`,
+  citations-only flip). Ids `p2-r3-<qid>-r1`, q1 extras
+  `p2-r3-<q1id>-fresh1..3`. Provenance
+  `{mode: live-fresh-cacheoff, pipeline: cite-filter-v1,
+  search_primary: exa}`.
+- Freshness timings (all >1s, none flagged): q1-r1 6.879s, q2-r1
+  7.551s, q3-r1 4.934s, q1-fresh1 4.517s, q1-fresh2 6.005s,
+  q1-fresh3 6.531s. Grade: n=6, by_verdict `{report-emitted: 6}`,
+  cost_per 6.07s, attribution `{}`, 6/6 rubric-pass. Report
+  lengths 4241-4827 chars/row, every row >= 200 asserted pre-write.
+- Byte-identical q1 repeats note: the 4 q1 reports are 4510 chars
+  each, byte-identical text (deterministic synthesis from the same
+  retrieved docs across fresh runs) — recorded honestly, not a
+  cache leak (seconds prove fresh retrieval each time).
+- Junk-count comparison (from archives, independently verified):
+  round-2 total 10 vs round-3 total 0; honest-consequence rows none.
+- Labels: 6 round-3 rows CONFIRMED PASS per Carlos 2026-11-04
+  ruling (as drafted, reasons unchanged); 18 older labels
+  byte-untouched.

@@ -239,6 +239,32 @@ See `V1-GAPS.md` (all G1-G8 closed) and `docs/plans/2026-10-10-p12-v1.md`.
   capability (only selfref pinned at 0.95); P5 feed blocked (no
   LangGraph build yet).
 
+## Cite-filter round 3 (2026-11-04): junk citations eliminated, all 6 confirmed
+
+- Round-3 corpus `trials/p2-live-round3.jsonl` (n=6 rows = q1/q2/q3
+  capability + 3 q1 reliability repeats, Exa primary, `P2_CACHE=0`,
+  provenance `{mode: live-fresh-cacheoff, pipeline: cite-filter-v1}`):
+  `grade_round` n=6, by_verdict `{report-emitted: 6}`, cost_per
+  6.07s, attribution `{}` (6/6 rubric-pass). Per-run seconds proving
+  freshness: q1-r1 6.879, q2-r1 7.551, q3-r1 4.934, q1-fresh1 4.517,
+  q1-fresh2 6.005, q1-fresh3 6.531 (none under 1s, no cache-leak
+  flags). Report lengths 4241-4827 chars/row (q1 4510 x4
+  byte-identical repeats, q2 4241, q3 4827); every row >= 200
+  asserted pre-write (`ccaaee2`).
+- Junk-cited totals (cited ids with grade score 0, computed from
+  archives, independently verified): round-2 total 10 (q1-r1 2,
+  q2-r1 2, q3-r1 0, q1-fresh1/2/3 2 each) vs round-3 total 0 (all
+  six rows 0; score-0 docs still retrieved and kept in Evidence,
+  excluded from Citations).
+- Honest-consequence rows: none (all six round-3 rows flip True; no
+  carrying doc scored 0 forced a flip loss).
+- Final ruling (Carlos 2026-11-04, authoritative): all 6 round-3
+  drafts CONFIRMED PASS as drafted (`human-labels-p2.json` now 24/24
+  `confirmed`).
+- Known caveat (recorded, not fixed): reports remain evidence lists
+  without synthesis prose; Sonia's q3 complaint stands unaddressed
+  by this round (citation fix only).
+
 ## Harness notes
 
 - Run tests via `uv run --group dev pytest` (bare `pytest` lacks the module).
