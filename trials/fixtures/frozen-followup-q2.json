@@ -1,0 +1,101 @@
+{
+ "question_id": "p2-q2-ruff-f821",
+ "question": "What does Ruff rule F821 (undefined-name) detect, and what are the documented ways to resolve or suppress it for names that are only defined under TYPE_CHECKING or in a platform-specific branch?",
+ "captured_at": "2026-11-05T23:18:29.674121+00:00",
+ "plan_hops": [
+  "ruff",
+  "rule",
+  "f821"
+ ],
+ "queries": [
+  "What does Ruff rule F821 (undefined-name) detect, and what are the documented ways to resolve or suppress it for names that are only defined under TYPE_CHECKING or in a platform-specific branch?",
+  "How do you resolve Ruff F821 undefined-name errors for names that are only defined under TYPE_CHECKING?",
+  "Ruff per-file-ignores F821 TYPE_CHECKING quoted annotations"
+ ],
+ "query_doc_ids": {
+  "What does Ruff rule F821 (undefined-name) detect, and what are the documented ways to resolve or suppress it for names that are only defined under TYPE_CHECKING or in a platform-specific branch?": [
+   "https://docs.astral.sh/ruff/rules/undefined-name/",
+   "https://docs.astral.sh/ruff/rules/runtime-import-in-type-checking-block/",
+   "https://github.com/astral-sh/ruff/issues/7175",
+   "https://github.com/astral-sh/ruff/discussions/7033"
+  ],
+  "How do you resolve Ruff F821 undefined-name errors for names that are only defined under TYPE_CHECKING?": [
+   "https://docs.astral.sh/ruff/rules/runtime-import-in-type-checking-block/",
+   "https://github.com/astral-sh/ruff/pull/11262",
+   "https://docs.astral.sh/ruff/rules/typing-only-third-party-import/",
+   "https://github.com/charliermarsh/ruff/issues/2214"
+  ],
+  "Ruff per-file-ignores F821 TYPE_CHECKING quoted annotations": [
+   "https://docs.astral.sh/ruff/rules/runtime-import-in-type-checking-block/",
+   "https://github.com/astral-sh/ruff/pull/11262",
+   "https://github.com/astral-sh/ruff/issues/7175",
+   "https://docs.astral.sh/ruff/rules/typing-only-first-party-import/"
+  ]
+ },
+ "docs": [
+  {
+   "id": "https://docs.astral.sh/ruff/rules/undefined-name/",
+   "title": "undefined-name (F821) | Ruff",
+   "text": "[Skip to content](#undefined-name-f821)\n\n\n\n# [undefined-name (F821)](#undefined-name-f821)\n\nAdded in [v0.0.20](https://github.com/astral-sh/ruff/releases/tag/v0.0.20) · [Related issues](https://github.com/astral-sh/ruff/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20(%27undefined-name%27%20OR%20F821)) · [View source](https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Fpyflakes%2Frules%2Fundefined_name.rs#L30)\n\nDerived from the **[Pyflakes](../#pyflakes-f)** linter.\n\n## [What it does](#what-it-does)\n\nChecks for uses of undefined names.\n\n## [Why is this bad?](#why-is-this-bad)\n\nAn undefined name is likely to raise `NameError` at runtime.\n\n## [Example](#example)\n\n```\n def  double(): return n* 2 # raises `NameError` if `n` is undefined when `double` is called\n```\n\nUse instead:\n\n```\n def  double(n): return n* 2\n```\n\n## [Options](#options)\n\n* [`target-version`](../../settings/#target-version): Can be used to configure which symbols Ruff will understand as being available in the `builtins` namespace.\n\n## [References](#references)\n\n* [Python documentation: Naming and binding](https://docs.python.org/3/reference/executionmodel.html#naming-and-binding)",
+   "source_tier": "secondary",
+   "date": "2026-11-05",
+   "via_query": "What does Ruff rule F821 (undefined-name) detect, and what are the documented ways to resolve or suppress it for names that are only defined under TYPE_CHECKING or in a platform-specific branch?"
+  },
+  {
+   "id": "https://docs.astral.sh/ruff/rules/runtime-import-in-type-checking-block/",
+   "title": "runtime-import-in-type-checking-block (TC004) | Ruff",
+   "text": "[Skip to content](#runtime-import-in-type-checking-block-tc004)\n\n\n\n# [runtime-import-in-type-checking-block (TC004)](#runtime-import-in-type-checking-block-tc004)\n\nAdded in [0.8.0](https://github.com/astral-sh/ruff/releases/tag/0.8.0) · [Related issues](https://github.com/astral-sh/ruff/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20(%27runtime-import-in-type-checking-block%27%20OR%20TC004)) · [View source](https://github.com/astral-sh/ruff/blob/main/crates%2Fruff_linter%2Fsrc%2Frules%2Fflake8_type_checking%2Frules%2Fruntime_import_in_type_checking_block.rs#L56)\n\nDerived from the **[flake8-type-checking](../#flake8-type-checking-tc)** linter.\n\nFix is sometimes available.\n\n## [What it does](#what-it-does)\n\nChecks for imports that are required at runtime but are only defined in type-checking blocks.\n\n## [Why is this bad?](#why-is-this-bad)\n\nThe type-checking block is not executed at runtime, so if the only definition of a symbol is in a type-checking block, it will not be available at runtime.\n\nIf [`lint.flake8-type-checking.quote-annotations`](../../settings/#lint_flake8-type-checking_quote-annotations) is set to `true`, annotations will be wrapped in quotes if doing so would enable the corresponding import to remain in the type-checking block.\n\n## [Example](#example)\n\n```\n from  typing  import TYPE_CHECKING if TYPE_CHECKING: import  foo def  bar() -> None: foo. bar()# raises NameError: name 'foo' is not defined\n```\n\nUse instead:\n\n```\n import  foo def  bar() -> None: foo. bar()\n```\n\n## [Options](#options)\n\n* [`lint.flake8-type-checking.quote-annotations`](../../settings/#lint_flake8-type-checking_quote-annotations)\n\n## [References](#references)\n\n* [PEP 563: Runtime annotation resolution and `TYPE_CHECKING`](https://peps.python.org/pep-0563/#runtime-annotation-resolution-and-type-checking)",
+   "source_tier": "secondary",
+   "date": "2026-11-05",
+   "via_query": "Ruff per-file-ignores F821 TYPE_CHECKING quoted annotations"
+  },
+  {
+   "id": "https://github.com/astral-sh/ruff/issues/7175",
+   "title": "Rule F821 Type Annotations With Forward References · Issue #7175 · astral-sh/ruff",
+   "text": "and they're correct that this name is not usable for type checking. If you move the import out of the method, e.g.\n\n   ```\n   class Thing def example self -> \"bar\" return bar from foo import bar\n   ```\n\n   there are no longer complaints of an undefined name — this is what PEP 484 generally means by deferred resolution.\n\n   I think what you're looking for is:\n\n   ```\n   from typing import TYPE_CHECKING if TYPE_CHECKING from foo import bar class Thing def example self -> \"bar\" from foo import bar return bar\n   ``` [...] ## Activity\n\n1. mikedh\n\n   changed the title ~~[-]Type Annotations With Forward References[/-]~~ [+]Rule F821 Type Annotations With Forward References[/+] on Sep 6, 2023\n2. ### zaniebcommentedon Sep 6, 2023\n\n   @zanieb\n\n   zanieb\n\n   on Sep 6, 2023\n\n   Member\n\n   More actions\n\n   Hey @mikedh glad you like Ruff and thanks for the well written issue :)\n\n   A type checker will also complain that the name is undefined e.g. Pylance in VSCode reports the violation and mypy does as well:\n\n   ```\n   class Thing def example self -> \"bar\" from foo import bar return bar\n   ```\n\n   ```\n   ❯ mypy example.py example.py:2: error: Name \"bar\" is not defined [name-defined] Found 1 error in 1 file (checked 1 source file) \n   ``` [...] @mikedh\n\nmikedh\n\nopened on Sep 6, 2023\n\nIssue body actions\n\nThanks for the great library!! I've been loving unifying around the ruff rules.\n\nI was adding type hints using PEP 484 forward references to avoid an import of a soft dependency. The PEP says \"when a type hint contains names that have not been defined yet, that definition may be expressed as a string literal, to be resolved later.\" The code runs fine, and the forward reference looks OK in sphinx docs. However, they hit the `F821` rule in the same way that an unrunnably undefined type hint would. Suggested fix: make forward references with undefined name raise a different error like `F822` so it can be selectively ignored rather than ignoring all instances of `F821` which is very helpful.\n\nExample:",
+   "source_tier": "secondary",
+   "date": "2023-09-06",
+   "via_query": "Ruff per-file-ignores F821 TYPE_CHECKING quoted annotations"
+  },
+  {
+   "id": "https://github.com/astral-sh/ruff/discussions/7033",
+   "title": "Is it possible to ignore specific undefined names? · astral-sh/ruff · Discussion #7033 · GitHub",
+   "text": "| First of all, thanks a lot for this great project, it helps me a lot in my work!  I use ruff as an extension for VSCode/VSCodium. I work with an ETL tool that support python scripting, so the code will run in that environment instead of my local machine. I typically copy the code locally to be checked with ruff and other tools.  That tool provides some modules that are somehow available in the environment, so I don't have to do `import`. But when I copy the code to check it, ruff provides a ton of errors about undefined name:  I could disable the rule undefined-name (F821)# altogether but I still want to catch all other undefined name errors for all other names other than the specific one (in my case `api`).  My workaround for now is to manually insert `import api` into the file, but I [...] You must be logged in to vote\n\nAll reactions  \n\n 👍 1\n\nAnswered by  MichaReiser    Sep 5, 2023\n\nYou can use the `builtins` settings to define additional \"environment provided\" builtins. See this Playground for an example.\n\nView full answer\n\n## Replies: 2 comments · 1 reply\n\nComment options\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\n### MichaReiser Sep 5, 2023 Maintainer\n\n|  |\n\n| You can use the `builtins` settings to define additional \"environment provided\" builtins. See this Playground for an example. |\n\nYou must be logged in to vote\n\nAll reactions  \n\n 👍 1\n\n0 replies\n\nAnswer selected by charliermarsh\n\nSign up for free to join this conversation on GitHub. Already have an account? Sign in to comment\n\nQ&A\n\nNone yet\n\n2 participants\n\n@zendynar   @MichaReiser [...] now is to manually insert `import api` into the file, but I have to delete it afterwards as otherwise my tool will throw an error. Is there a way to tell ruff to only ignore one name and still check the others. If I use `requests` I still want to be notified if I forgot to `import requests`. I know I can use `noqa` but this is not sustainable as I use `api` too many times. I haven't found a way to only exclude one type of name. Is there a convenient solution I can use? |",
+   "source_tier": "secondary",
+   "date": "2023-08-31",
+   "via_query": "What does Ruff rule F821 (undefined-name) detect, and what are the documented ways to resolve or suppress it for names that are only defined under TYPE_CHECKING or in a platform-specific branch?"
+  },
+  {
+   "id": "https://github.com/astral-sh/ruff/pull/11262",
+   "title": "[`pyflakes`] Treat `if TYPE_CHECKING` blocks like stub files for F821",
+   "text": "`c9dfe3b`\n\n@AlexWaygood\n\nAlexWaygood force-pushed the   type-checking-f821   branch from `1f54c6e` to `c9dfe3b`  Compare  May 5, 2024 07:47\n\nAlexWaygood\n\nAlexWaygood  commented   May 5, 2024\n\nView reviewed changes\n\nComment thread  crates/ruff\\_linter/src/checkers/ast/mod.rs\n\nComment on lines  +2065  to  +2068\n\n|  |\n\n| if self.semantic.in\\_annotation() |\n| && (self.semantic.in\\_typing\\_only\\_context() |\n| || self.semantic.future\\_annotations()) |\n| { |\n\n### @AlexWaygood AlexWaygood May 5, 2024\n\nCopy link \n   Copy Markdown\n\nMember   Author\n\nThere was a problem hiding this comment.\n\n### Choose a reason for hiding this comment\n\nThe reason will be displayed to describe this comment to others. Learn more. [...] You can’t perform that action at this time. [...] UP007 Use `X | Y` for type annotations + airflow/providers/cncf/kubernetes/executors/kubernetes_executor_types.py:31:29: UP006 Use `tuple` instead of `Tuple` for type annotation + airflow/providers/cncf/kubernetes/executors/kubernetes_executor_types.py:31:52: UP007 Use `X | Y` for type annotations + airflow/providers/cncf/kubernetes/executors/kubernetes_executor_types.py:31:61: UP007 Use `X | Y` for type annotations + airflow/providers/cncf/kubernetes/executors/kubernetes_executor_types.py:34:27: UP006 Use `tuple` instead of `Tuple` for type annotation + airflow/providers/cncf/kubernetes/executors/kubernetes_executor_types.py:34:43: UP007 Use `X | Y` for type annotations + airflow/providers/cncf/kubernetes/executors/kubernetes_executor_types.py:34:52: UP007 Use `X | Y` for type",
+   "source_tier": "secondary",
+   "date": "2026-11-05",
+   "via_query": "Ruff per-file-ignores F821 TYPE_CHECKING quoted annotations"
+  },
+  {
+   "id": "https://docs.astral.sh/ruff/rules/typing-only-third-party-import/",
+   "title": "typing-only-third-party-import (TC002) | Ruff",
+   "text": "Skip to content\n\n# typing-only-third-party-import (TC002)\n\nAdded in 0.8.0 · Related issues) · View source\n\nDerived from the flake8-type-checking linter.\n\nFix is sometimes available.\n\n## What it does\n\nChecks for third-party imports that are only used for type annotations, but aren't imported lazily or defined in a type-checking block.\n\n## Why is this bad?\n\nImports that are only used for type annotations add a performance overhead at runtime. If an import is only used in typing-only contexts, it can instead be imported conditionally under an `if TYPE_CHECKING:` block to minimize runtime overhead. [...] ## Options\n\n `lint.flake8-tidy-imports.ban-lazy`\n `lint.flake8-type-checking.quote-annotations`\n `lint.flake8-type-checking.runtime-evaluated-base-classes`\n `lint.flake8-type-checking.runtime-evaluated-decorators`\n `lint.flake8-type-checking.strict`\n `lint.typing-modules`\n `lint.future-annotations`\n\n## References\n\n PEP 563: Runtime annotation resolution and `TYPE_CHECKING` [...] If `lint.flake8-type-checking.quote-annotations` is set to `true`, annotations will be wrapped in quotes if doing so would enable the corresponding import to be moved into an `if TYPE_CHECKING:` block.\n\nIf a class requires that type annotations be available at runtime (as is the case for Pydantic, SQLAlchemy, and other libraries), consider using the `lint.flake8-type-checking.runtime-evaluated-base-classes` and `lint.flake8-type-checking.runtime-evaluated-decorators` settings to mark them as such.",
+   "source_tier": "secondary",
+   "date": "2026-11-05",
+   "via_query": "How do you resolve Ruff F821 undefined-name errors for names that are only defined under TYPE_CHECKING?"
+  },
+  {
+   "id": "https://github.com/charliermarsh/ruff/issues/2214",
+   "title": "TCH rules require from __future__ import annotations",
+   "text": "What happens we when put an import inside a `TYPE_CHECKING` block (or any condition that is evaluated as `False` at runtime) is that the code path is not evaluated, so the import effectively doesn't happen at runtime. Since code outside the condition cannot reference something that isn't defined, we either wrap the undefined values in quotes or add a `from __futures__ import annotations` since this enables PEP563 behavior.\n\n   tl;dr: The `TC00[1,2,3]` need either the `TC1` or `TC2` range errors enabled (not both) to guide users into setting up their code in a valid way.\n\n   Sorry for not noticing this earlier. I should have warned you about this. And no worries about the pings - happy to help 👍\n\n   Reacted by Jeremiah England\n3. ### sondrelgcommentedon Jan 26, 2023\n\n   @sondrelg [...] @sondrelg\n\n   sondrelg\n\n   on Jan 26, 2023\n\n   More actions\n\n   This section explains the concepts adequately, I hope: \n4. ### RayJamesoncommentedon Jan 30, 2023\n\n   @RayJameson\n\n   RayJameson\n\n   on Jan 30, 2023\n\n   More actions\n\n   So for now there is no way to turn TC1/TC2 in ruff?\n\n   Reacted by vivodi\n\n   Reacted by vivodi\n5. ### sondrelgcommentedon Jan 30, 2023\n\n   @sondrelg\n\n   sondrelg\n\n   on Jan 30, 2023\n\n   More actions\n\n   The code just has to be written I think @RayJameson. There shouldn't be any real blockers in place.\n6. ### charliermarshcommentedon Jan 30, 2023\n\n   @charliermarsh\n\n   charliermarsh\n\n   on Jan 30, 2023\n\n   Member\n\n   More actions\n\n   Yup that's right -- we don't support those rules yet, only TC001 - TC005.\n7. charliermarsh\n\n   added [...] added\n\n   bugAn issue describing something that isn't working, or a PR that fixes a bugAn issue describing something that isn't working, or a PR that fixes a bug\n\n   on Feb 28, 2023\n8. ### charliermarshcommentedon Feb 28, 2023\n\n   @charliermarsh\n\n   charliermarsh\n\n   on Feb 28, 2023\n\n   Member\n\n   More actions\n\n   I think this specific issue was actually a bug that we fixed around runtime requirements for annotations in function scopes.\n9. charliermarsh\n\n   closed this as completedon Feb 28, 2023\n10. ### charliermarshcommentedon Feb 28, 2023\n\n    @charliermarsh\n\n    charliermarsh\n\n    on Feb 28, 2023\n\n    Member\n\n    More actions\n\n    (That snippet no longer raises an error.)\n11. ### Faithfindercommentedon Jun 4, 2024\n\n    @Faithfinder\n\n    Faithfinder\n\n    on Jun 4, 2024",
+   "source_tier": "secondary",
+   "date": "2026-11-05",
+   "via_query": "How do you resolve Ruff F821 undefined-name errors for names that are only defined under TYPE_CHECKING?"
+  },
+  {
+   "id": "https://docs.astral.sh/ruff/rules/typing-only-first-party-import/",
+   "title": "typing-only-first-party-import (TC001) | Ruff",
+   "text": "If `lint.flake8-type-checking.quote-annotations` is set to `true`, annotations will be wrapped in quotes if doing so would enable the corresponding import to be moved into an `if TYPE_CHECKING:` block.\n\nIf a class requires that type annotations be available at runtime (as is the case for Pydantic, SQLAlchemy, and other libraries), consider using the `lint.flake8-type-checking.runtime-evaluated-base-classes` and `lint.flake8-type-checking.runtime-evaluated-decorators` settings to mark them as such. [...] ## Options\n\n `lint.flake8-tidy-imports.ban-lazy`\n `lint.flake8-type-checking.quote-annotations`\n `lint.flake8-type-checking.runtime-evaluated-base-classes`\n `lint.flake8-type-checking.runtime-evaluated-decorators`\n `lint.flake8-type-checking.strict`\n `lint.typing-modules`\n `lint.future-annotations`\n\n## References\n\n PEP 563: Runtime annotation resolution and `TYPE_CHECKING` [...] If `lint.future-annotations` is set to `true`, `from __future__ import annotations` will be added if doing so would enable an import to be moved into an `if TYPE_CHECKING:` block. This takes precedence over the `lint.flake8-type-checking.quote-annotations` setting described above if both settings are enabled.\n\nOn Python 3.15 and later, lazy imports are also exempt, including imports made lazy by a literal `__lazy_modules__` declaration. The fix prefers adding `lazy` to single-name import statements where the syntax is legal and `lint.flake8-tidy-imports.ban-lazy` allows it. This defers the import while keeping the name available for runtime annotation inspection.\n\n## Example",
+   "source_tier": "secondary",
+   "date": "2026-11-05",
+   "via_query": "Ruff per-file-ignores F821 TYPE_CHECKING quoted annotations"
+  }
+ ]
+}
