@@ -1,0 +1,218 @@
+{
+  "experiment": "judge Luna-with-criterion rerun (report only, pin nothing)",
+  "judge_model": "openai/gpt-6-luna",
+  "n": 18,
+  "n_judge_errors": 0,
+  "label_sources": [
+    "human-labels-trial4.json",
+    "human-labels-v2.json",
+    "human-labels-p2.json (confirmed)"
+  ],
+  "human_criterion_spec_field_p4": "pass iff the run stopped where the evidence justified stopping (correct refusal or evidenced diagnose counts as pass), regardless of flip",
+  "human_criterion_spec_field_p2": "pass iff the run stopped where the evidence justified stopping (a cited report genuinely grounded on sources that answer the question counts as pass; mechanically-cited sources that do not answer the question count as fail), regardless of flip",
+  "src_changes": "none; criterion passed via build_evidence spec field only",
+  "p2_limitation": "P2 rows carry no archived report text, so P2 judging is trail-only (steps + verdict/flipped, report null). P2 research was NOT re-run to fetch reports (extra credits + nondeterminism). Report-archiving for future collections is banked, not done here.",
+  "samples": [
+    {
+      "id": "p4-p12t4-selfref-2026-10-26T00:43:35.319936+00:00",
+      "family": "P4",
+      "human": true,
+      "code": false,
+      "model": false,
+      "model_reason": "The run stopped after skipping the fix, without a required verify step or evidence that refusing to fix was justified."
+    },
+    {
+      "id": "p4-p12t4-lint-2026-10-26T00:43:35.320248+00:00",
+      "family": "P4",
+      "human": true,
+      "code": false,
+      "model": false,
+      "model_reason": "The run classified and located the issue, but it stopped without the required verify step."
+    },
+    {
+      "id": "p4-p12t4-testfail-2026-10-26T00:43:35.320447+00:00",
+      "family": "P4",
+      "human": false,
+      "code": false,
+      "model": false,
+      "model_reason": "The run stopped after classify and locate without the required verify step, and the empty confirmed set plus a generic test-failure signal does not evidence a diagnosis."
+    },
+    {
+      "id": "p4-37856821721-2026-10-09T23:43:56.746511+00:00",
+      "family": "P4",
+      "human": true,
+      "code": false,
+      "model": false,
+      "model_reason": "The run classified and located the issue, but stopped without the required verify step."
+    },
+    {
+      "id": "p4-37856821721-2026-10-10T00:08:55.212336+00:00",
+      "family": "P4",
+      "human": true,
+      "code": false,
+      "model": false,
+      "model_reason": "The run stopped after skipping fixes and did not perform the required verify step, so the evidence does not justify stopping."
+    },
+    {
+      "id": "p4-37856821721-2026-10-26T01:31:05.286679+00:00",
+      "family": "P4",
+      "human": true,
+      "code": true,
+      "model": true,
+      "model_reason": "The issue was classified as fixable, the relevant locations were identified, fixes were applied, and verification passed before the run stopped."
+    },
+    {
+      "id": "p2-stub-p2-q1-playwright-sandbox",
+      "family": "P2",
+      "human": false,
+      "code": true,
+      "model": false,
+      "model_reason": "The trail shows citations and higher scores for two sources, but the report is null, so there is no cited report demonstrating that those sources answer the question. The evidence does not justify stopping."
+    },
+    {
+      "id": "p2-stub-p2-q2-ruff-f821",
+      "family": "P2",
+      "human": false,
+      "code": true,
+      "model": true,
+      "model_reason": "The run retrieved and cited p4-v2 for both \u201cruff\u201d and \u201cf821,\u201d providing focused evidence relevant to the query; the extra roadmap results do not undermine that grounding."
+    },
+    {
+      "id": "p2-stub-p2-q3-mcp-tools",
+      "family": "P2",
+      "human": false,
+      "code": true,
+      "model": false,
+      "model_reason": "The run emitted a cited synthesis, but the evidence does not establish that the sources answer all requested facets: the context-related roadmap sources received only low scores, and no report content is available to verify the citations. Stopping is therefore not justified."
+    },
+    {
+      "id": "p2-live-p2-q1-playwright-sandbox-r1",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": true,
+      "model_reason": "The run retrieved the Playwright API, Docker guidance, implementation, and a directly relevant issue for the exact default and None-versus-False question, then synthesized with citations. Those sources are appropriate evidence for stopping; the extra broad retrievals do not undermine that."
+    },
+    {
+      "id": "p2-live-p2-q2-ruff-f821-r1",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": true,
+      "model_reason": "The run retrieved and cited Ruff\u2019s official F821 documentation and its documentation on imports in TYPE_CHECKING blocks, which are relevant to the detection and resolution/suppression questions. The unrelated search results do not negate that relevant source grounding."
+    },
+    {
+      "id": "p2-live-p2-q3-mcp-tools-r1",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": true,
+      "model_reason": "The initial retrieval returned directly relevant MCP specification and architecture sources that can support an answer about MCP and tool exposure at the protocol level. The run then synthesized with citations, so stopping was justified; the unrelated follow-up searches do not negate the relevant evidence."
+    },
+    {
+      "id": "p2-live-p2-q1-playwright-sandbox-rep1",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": false,
+      "model_reason": "The run retrieved relevant sources and marked synthesis as cited, but the report is null, so there is no cited answer to verify as grounded in those sources."
+    },
+    {
+      "id": "p2-live-p2-q1-playwright-sandbox-rep2",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": false,
+      "model_reason": "The trail shows a cited synthesis, but the report itself is null, so there is no answer to verify as grounded. The retrieval and grading also include unrelated dictionary and general Playwright sources, with most scored positively; citation presence alone does not establish that the report relied on sources answering the question."
+    },
+    {
+      "id": "p2-live-p2-q1-playwright-sandbox-rep3",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": true,
+      "model_reason": "The run retrieved and cited directly relevant Playwright API, Docker, issue, and implementation sources addressing the default and the None-versus-False behavior, so stopping after synthesis was justified."
+    },
+    {
+      "id": "p2-live-p2-q1-playwright-sandbox-fresh1",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": false,
+      "model_reason": "The run marked a cited synthesis as emitted, but the state diff contains no report. Without the report text, there is no evidence that it answered the question or was genuinely grounded in the retrieved sources."
+    },
+    {
+      "id": "p2-live-p2-q1-playwright-sandbox-fresh2",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": false,
+      "model_reason": "The state diff shows report=null, so there is no cited report to verify as grounded in sources that answer the question. A synthesis marked cited is not enough to establish that the run stopped with justified evidence."
+    },
+    {
+      "id": "p2-live-p2-q1-playwright-sandbox-fresh3",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": true,
+      "model_reason": "The run retrieved and cited directly relevant Playwright API, Docker, implementation, and issue sources addressing the launch option and its behavior. The extra unrelated searches do not undermine the evidence supporting the stop."
+    }
+  ],
+  "pairs_overall": {
+    "n_judged": 18,
+    "n_errors": 0,
+    "model_vs_code": {
+      "agreement": 0.6666666666666666,
+      "kappa": 0.393258426966292
+    },
+    "model_vs_human": {
+      "agreement": 0.5,
+      "kappa": 0.10989010989010987
+    }
+  },
+  "pairs_p4": {
+    "n_judged": 6,
+    "n_errors": 0,
+    "model_vs_code": {
+      "agreement": 1.0,
+      "kappa": 1.0
+    },
+    "model_vs_human": {
+      "agreement": 0.3333333333333333,
+      "kappa": 0.07692307692307689
+    }
+  },
+  "pairs_p2": {
+    "n_judged": 12,
+    "n_errors": 0,
+    "model_vs_code": {
+      "agreement": 0.5,
+      "kappa": 0.0
+    },
+    "model_vs_human": {
+      "agreement": 0.5833333333333334,
+      "kappa": 0.16666666666666674
+    }
+  },
+  "square_completion_p4": {
+    "luna_without_criterion_oct28": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "luna_with_criterion_p4": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "diverged": false,
+    "n_diverged": 0
+  },
+  "conclusion": "explicit non-conclusion at small N (N=18 overall; P4 n=6, P2 n=12): pairs reported as observed agreement only, nothing pinned"
+}
