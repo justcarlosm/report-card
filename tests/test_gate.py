@@ -17,9 +17,29 @@ from p12_eval.loader import load_goldens
 
 GOLDENS_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "goldens"))
 
+# goldens/*.jsonl files that are not trajectory corpora: question specs and
+# other non-trajectory artifacts the gate must skip loudly, not silently.
+NON_TRAJECTORY_ALLOWLIST = frozenset({"p2-questions.jsonl"})
+
 
 def _golden_files() -> list[str]:
     return sorted(glob.glob(os.path.join(GOLDENS_DIR, "*-seed.jsonl")))
+
+
+def test_gate_golden_names_explicit():
+    """Every goldens/*.jsonl is either a *-seed.jsonl trajectory golden or an
+    allowlisted non-trajectory artifact, so a misnamed future golden fails
+    loudly instead of being silently skipped by the gate glob."""
+    import fnmatch
+
+    files = sorted(glob.glob(os.path.join(GOLDENS_DIR, "*.jsonl")))
+    assert files, f"no jsonl files found in {GOLDENS_DIR}"
+    stray = [os.path.basename(p) for p in files
+             if not fnmatch.fnmatch(os.path.basename(p), "*-seed.jsonl")
+             and os.path.basename(p) not in NON_TRAJECTORY_ALLOWLIST]
+    assert not stray, (
+        f"goldens/*.jsonl outside *-seed glob and allowlist: {stray}; "
+        "rename to *-seed.jsonl or extend NON_TRAJECTORY_ALLOWLIST")
 
 
 def test_gate_no_regressions():
