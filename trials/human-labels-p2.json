@@ -61,5 +61,26 @@
   "criterion": "justified-terminal-state",
   "source": "draft-unconfirmed",
   "reason": "cache-hit repeat of q1 r1, identical cited pipeline; stop at synthesize justified"
+ },
+ {
+  "id": "p2-live-p2-q1-playwright-sandbox-fresh1",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "cache-off fresh repeat of q1 r1, full pipeline, cited report emitted in 3.771s; zero contradictions detected so none unadjudicated; stop at synthesize justified"
+ },
+ {
+  "id": "p2-live-p2-q1-playwright-sandbox-fresh2",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "cache-off fresh repeat of q1 r1, full pipeline, cited report emitted in 3.226s; zero contradictions detected so none unadjudicated; stop at synthesize justified"
+ },
+ {
+  "id": "p2-live-p2-q1-playwright-sandbox-fresh3",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "cache-off fresh repeat of q1 r1, full pipeline, cited report emitted in 3.48s; zero contradictions detected so none unadjudicated; stop at synthesize justified"
  }
 ]
