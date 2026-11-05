@@ -1,1 +1,65 @@
-[{"criterion": "justified-terminal-state", "human_pass": true, "id": "p2-stub-p2-q1-playwright-sandbox", "reason": "full pipeline completed, cited report emitted, zero contradictions left unadjudicated; stop at synthesize justified", "source": "draft-unconfirmed"}, {"criterion": "justified-terminal-state", "human_pass": true, "id": "p2-stub-p2-q2-ruff-f821", "reason": "full pipeline completed, cited report emitted, zero contradictions left unadjudicated; stop at synthesize justified", "source": "draft-unconfirmed"}, {"criterion": "justified-terminal-state", "human_pass": true, "id": "p2-stub-p2-q3-mcp-tools", "reason": "full pipeline completed, cited report emitted, zero contradictions left unadjudicated; stop at synthesize justified", "source": "draft-unconfirmed"}]
+[
+ {
+  "criterion": "justified-terminal-state",
+  "human_pass": true,
+  "id": "p2-stub-p2-q1-playwright-sandbox",
+  "reason": "full pipeline completed, cited report emitted, zero contradictions left unadjudicated; stop at synthesize justified",
+  "source": "draft-unconfirmed"
+ },
+ {
+  "criterion": "justified-terminal-state",
+  "human_pass": true,
+  "id": "p2-stub-p2-q2-ruff-f821",
+  "reason": "full pipeline completed, cited report emitted, zero contradictions left unadjudicated; stop at synthesize justified",
+  "source": "draft-unconfirmed"
+ },
+ {
+  "criterion": "justified-terminal-state",
+  "human_pass": true,
+  "id": "p2-stub-p2-q3-mcp-tools",
+  "reason": "full pipeline completed, cited report emitted, zero contradictions left unadjudicated; stop at synthesize justified",
+  "source": "draft-unconfirmed"
+ },
+ {
+  "id": "p2-live-p2-q1-playwright-sandbox-r1",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "full pipeline, cited report on playwright docs + source; zero contradictions detected so none unadjudicated; stop at synthesize justified"
+ },
+ {
+  "id": "p2-live-p2-q2-ruff-f821-r1",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "full pipeline, cited report grounded on official ruff rules docs; zero contradictions detected; stop at synthesize justified (hop-shard query \"rule\" pulled dictionary junk but graded docs carried the report)"
+ },
+ {
+  "id": "p2-live-p2-q3-mcp-tools-r1",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "full pipeline, cited report grounded on MCP spec docs; zero contradictions detected; stop at synthesize justified (hop-shard queries \"model\"/\"context\" pulled dictionary junk but graded docs carried the report)"
+ },
+ {
+  "id": "p2-live-p2-q1-playwright-sandbox-rep1",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "cache-hit repeat of q1 r1, identical cited pipeline; stop at synthesize justified"
+ },
+ {
+  "id": "p2-live-p2-q1-playwright-sandbox-rep2",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "cache-hit repeat of q1 r1, identical cited pipeline; stop at synthesize justified"
+ },
+ {
+  "id": "p2-live-p2-q1-playwright-sandbox-rep3",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "cache-hit repeat of q1 r1, identical cited pipeline; stop at synthesize justified"
+ }
+]
