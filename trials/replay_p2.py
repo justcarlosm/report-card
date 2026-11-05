@@ -76,7 +76,7 @@ def replay_wave(fixture_path: str, row_id: str, pipeline: str) -> dict:
     docs (each carrying an archived via_query tag)}. Retrieval is NOT re-run:
     each fixture query becomes a retrieve step flagged frozen:true, with
     followup:false on the initial question and followup:true on the rest
-    (derived from position, never recomputed). via_query tags are restored
+    (derived by value comparison against the fixture question, never recomputed). via_query tags are restored
     as archived. Grade -> detect -> synthesize runs via the same imports;
     flipped is computed identically to replay_fixture.
     """

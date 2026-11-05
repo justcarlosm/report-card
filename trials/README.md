@@ -401,3 +401,43 @@
   kept for schema, reasons annotated). Consequence: the v1 Luna
   pairs (vs-human 0.333) are soft — the human basis is withdrawn,
   the file itself byte-untouched as an archived measurement.
+
+## Wave harness — follow-up capture + replay (2026-11-05, ungraded)
+
+- `trials/capture_followups.py` (durable harness, committed):
+  live capture through PUBLIC p2 functions only (intake →
+  plan_hops → retrieve(question, live=True) → for_question →
+  retrieve each fired follow-up, cap 2, follow-up-overwrite
+  tagging; gap-wave branch mirrored, not exercised — all 3
+  questions hit curated follow-ups). `P2_CACHE=0` forced
+  in-script, `P2_SEARCH_PRIMARY=exa`; P2 head
+  `bbfec23b02f3ae48cf52cc88d2fef80875a3d2e9` (clean,
+  read-only); `P2_EXTRACT=1` (enrichment on).
+- Fixtures `fixtures/frozen-followup-q{1,2,3}.json` (21 docs
+  total): q1 (`p2-q1-playwright-sandbox`) 5 docs / 2 queries
+  (initial + 1 curated follow-up re chromium_sandbox None vs
+  False); q2 (`p2-q2-ruff-f821`) 8 docs / 3 queries (initial +
+  2 curated follow-ups, TYPE_CHECKING + per-file-ignores); q3
+  (`p2-q3-mcp-tools`) 8 docs / 2 queries (initial + 1 curated
+  follow-up re tools/list + tools/call). Live searches used:
+  3 initial + 4 follow-up (cap 3+6); no retries, no partials.
+  Every doc has non-empty text + `via_query` set;
+  `query_doc_ids` covers all queries; zero single-word queries.
+- `replay_wave()` (`trials/replay_p2.py`, additive only —
+  `replay_fixture` byte-untouched): loads a wave fixture
+  (refuses `error`-marked), intake + plan_hops for the plan
+  step, one retrieve step per fixture query in order flagged
+  `frozen: true` with `followup` derived by value comparison
+  against the fixture question (`q != question`), `via_query`
+  tags restored as archived (never recomputed), then
+  grade→detect→synthesize via the same imports; `flipped`
+  computed identically. Row shape = old rows + `report` +
+  provenance `{mode: frozen-replay, fixture, pipeline}`.
+- Determinism (`tests/test_wave_replay.py`, 2 passed): same
+  wave fixture replayed twice in-process, rows identical
+  ignoring seconds/at. Full suite: 139 passed + 1 skipped.
+- Explicit NON-GRADING note: this round proves the rows
+  reproduce — no `grade_round`, no `record_run`, no rows
+  archived, eval-state untouched. Grading, ruling, and Luna on
+  the wave rows belong to the next round (ids `p2-ff-<qid>`,
+  pipeline `followup-frozen`).

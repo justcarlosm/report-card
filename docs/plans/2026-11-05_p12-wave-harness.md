@@ -12,7 +12,17 @@
 
 **Verify baseline first:** `uv run --group dev pytest -q` green before Task 1.
 
-**Execution status:** (appended at closeout with task → commit-hash record)
+**Execution status:**
+
+| Task | Commit | Result |
+|------|--------|--------|
+| Plan | `2674d1a` | Plan as written (this file). |
+| Task 1 (capture + fixtures) | `47b605a` | `capture_followups.py` + 3 fixtures (q1 5 docs/2 queries, q2 8/3, q3 8/2; 3+4 live searches, P2 `bbfec23`, P2_EXTRACT=1). |
+| Task 2 (replay_wave + determinism) | `dd15f50` | `replay_wave()` additive-only (`replay_fixture` untouched); `test_wave_replay.py` 2 passed. |
+| Task 3 (closeout) | (this commit) | README wave-harness section; docstring micro-fix (`replay_wave`: followup derived by value `q != question`, not position — doc-only, no behavior change); suite 139 passed + 1 skipped; P2 clean at `bbfec23`. |
+
+- Suite progression: baseline 137+1 → 139+1 (Task 2 added `test_wave_replay.py`, 2 tests; Task 3 adds none).
+- NO GRADING PERFORMED in this round: no `grade_round`, no `record_run`, no rows archived, eval-state untouched. Grade Round on the wave rows (ids `p2-ff-<qid>`, pipeline `followup-frozen`) belongs to the next round.
 
 ---
 
