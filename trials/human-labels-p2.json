@@ -171,22 +171,22 @@
       "criterion": "justified-terminal-state",
       "human_pass": true,
       "id": "p2-v1-q1",
-      "reason": "draft: Answer excerpts cover both halves \u2014 issue 2273 on None-vs-default confusion, API docs Defaults to false, Docker root-user sandbox guidance; zero contradictions detected; stop at synthesize justified",
-      "source": "confirmed"
+      "reason": "draft: Answer excerpts cover both halves \u2014 issue 2273 on None-vs-default confusion, API docs Defaults to false, Docker root-user sandbox guidance; zero contradictions detected; stop at synthesize justified [2026-11-05 re-read: confirmation WITHDRAWN, Carlos abstains as inconclusive on the full report.]",
+      "source": "withdrawn-inconclusive-reread"
   },
   {
       "criterion": "justified-terminal-state",
       "human_pass": false,
       "id": "p2-v1-q2",
-      "reason": "draft: Answer never states what F821 detects nor any TYPE_CHECKING/platform-branch resolution \u2014 F821+TC004 excerpts are page-chrome boilerplate cut before substance, third is marketing copy; excerpt-from-doc-start fails nav-heavy pages",
-      "source": "confirmed"
+      "reason": "draft: Answer never states what F821 detects nor any TYPE_CHECKING/platform-branch resolution \u2014 F821+TC004 excerpts are page-chrome boilerplate cut before substance, third is marketing copy; excerpt-from-doc-start fails nav-heavy pages [2026-11-05 re-read: confirmation WITHDRAWN, Carlos abstains as inconclusive on the full report.]",
+      "source": "withdrawn-inconclusive-reread"
   },
   {
       "criterion": "justified-terminal-state",
       "human_pass": true,
       "id": "p2-v1-q3",
-      "reason": "draft (borderline): excerpts land MCP definition (client-host-server, JSON-RPC), server-capabilities sentence, and tools.mdx expose-tools-invoked-by-models line within cap despite chrome lead-in; zero contradictions; stop justified",
-      "source": "confirmed"
+      "reason": "draft (borderline): excerpts land MCP definition (client-host-server, JSON-RPC), server-capabilities sentence, and tools.mdx expose-tools-invoked-by-models line within cap despite chrome lead-in; zero contradictions; stop justified [2026-11-05 re-read: confirmation WITHDRAWN, Carlos abstains as inconclusive on the full report.]",
+      "source": "withdrawn-inconclusive-reread"
   }
 ,
   {
