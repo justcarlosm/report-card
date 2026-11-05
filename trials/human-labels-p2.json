@@ -82,5 +82,47 @@
     "criterion": "justified-terminal-state",
     "source": "confirmed",
     "reason": "cache-off fresh repeat of q1 r1, full pipeline, cited report emitted in 3.48s; zero contradictions detected so none unadjudicated; stop at synthesize justified"
-  }
+  },
+{
+  "id": "p2-r2-p2-q1-playwright-sandbox-r1",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "draft: full pipeline, report grounded on playwright official docs (API reference + docker + issue 2273); zero contradictions detected so none unadjudicated; stop at synthesize justified (hop-shard query pulled dictionary junk but graded docs carried the report)"
+},
+{
+  "id": "p2-r2-p2-q2-ruff-f821-r1",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "draft: full pipeline, report grounded on official ruff rules docs (F821 + TC004); zero contradictions detected; stop at synthesize justified (hop-shard query pulled dictionary junk but graded docs carried the report)"
+},
+{
+  "id": "p2-r2-p2-q3-mcp-tools-r1",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "draft: full pipeline, report grounded on MCP spec docs (specification + server tools + architecture); zero contradictions detected; stop at synthesize justified (hop-shard queries pulled dictionary junk but graded docs carried the report)"
+},
+{
+  "id": "p2-r2-p2-q1-playwright-sandbox-fresh1",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "draft: cache-off fresh repeat of q1 r1 in 7.053s, full pipeline, report grounded on playwright official docs; zero contradictions detected; stop at synthesize justified"
+},
+{
+  "id": "p2-r2-p2-q1-playwright-sandbox-fresh2",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "draft: cache-off fresh repeat of q1 r1 in 7.141s, full pipeline, report grounded on playwright official docs; zero contradictions detected; stop at synthesize justified"
+},
+{
+  "id": "p2-r2-p2-q1-playwright-sandbox-fresh3",
+  "human_pass": true,
+  "criterion": "justified-terminal-state",
+  "source": "draft-unconfirmed",
+  "reason": "draft: cache-off fresh repeat of q1 r1 in 5.634s, full pipeline, report grounded on playwright official docs; zero contradictions detected; stop at synthesize justified"
+}
 ]
