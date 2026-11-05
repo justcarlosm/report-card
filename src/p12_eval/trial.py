@@ -40,7 +40,7 @@ def _seconds_of(run: dict[str, Any]) -> float:
 
 
 def _flipped(run: dict[str, Any]) -> bool:
-    """Flip signal: world end-state wins when present, else the verdict."""
+    """Flip signal: explicit bool wins, then world end-state when present, else the verdict."""
     if isinstance(run.get("flipped"), bool):
         return run["flipped"]
     world = run.get("world") or {}

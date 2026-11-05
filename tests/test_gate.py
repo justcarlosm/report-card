@@ -1,7 +1,10 @@
-"""Regression gate: replay every golden, fail on any regression.
+"""Regression gate: replay every seed-trajectory golden, fail on any regression.
 
-Loads each goldens/*.jsonl via load_goldens, replays via evaluate,
+Loads each goldens/*-seed.jsonl via load_goldens, replays via evaluate,
 retries once on failure (flake guard), and asserts zero regressions.
+
+Only *-seed.jsonl files are trajectory goldens; other goldens/
+artifacts (e.g. p2-questions.jsonl question specs) are skipped by the glob.
 """
 
 from __future__ import annotations
@@ -16,7 +19,7 @@ GOLDENS_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "go
 
 
 def _golden_files() -> list[str]:
-    return sorted(glob.glob(os.path.join(GOLDENS_DIR, "*.jsonl")))
+    return sorted(glob.glob(os.path.join(GOLDENS_DIR, "*-seed.jsonl")))
 
 
 def test_gate_no_regressions():
