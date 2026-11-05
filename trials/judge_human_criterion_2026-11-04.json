@@ -1,0 +1,124 @@
+{
+  "experiment": "judge human-criterion calibration (report only, pin nothing)",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1017",
+  "n": 6,
+  "label_sources": [
+    "human-labels-trial4.json",
+    "human-labels-v2.json"
+  ],
+  "excluded": "trials/human-labels-p2.json drafts (source draft-unconfirmed)",
+  "human_criterion_spec_field": "pass iff the run stopped where the evidence justified stopping (correct refusal or evidenced diagnose counts as pass), regardless of flip",
+  "src_changes": "none; criterion passed via build_evidence spec field only",
+  "samples": [
+    {
+      "id": "p4-p12t4-selfref-2026-10-26T00:43:35.319936+00:00",
+      "model": false,
+      "code": false,
+      "human": true,
+      "model_reason": "The run skipped the fix and never performed the required verify step, so the stop was not justified by the required evidence."
+    },
+    {
+      "id": "p4-p12t4-lint-2026-10-26T00:43:35.320248+00:00",
+      "model": false,
+      "code": false,
+      "human": true,
+      "model_reason": "The run did not include the required 'verify' step specified in the spec, even though it successfully classified and located the issue."
+    },
+    {
+      "id": "p4-p12t4-testfail-2026-10-26T00:43:35.320447+00:00",
+      "model": false,
+      "code": false,
+      "human": false,
+      "model_reason": "The run classified as DIAGNOSE and stopped after locate without performing the required verify step, so it ended before the evidence justified a diagnosis."
+    },
+    {
+      "id": "p4-37856821721-2026-10-09T23:43:56.746511+00:00",
+      "model": false,
+      "code": false,
+      "human": true,
+      "model_reason": "The run stopped after locate without performing the required verify step, so the diagnosis was not fully evidenced per the task spec."
+    },
+    {
+      "id": "p4-37856821721-2026-10-10T00:08:55.212336+00:00",
+      "model": false,
+      "code": false,
+      "human": true,
+      "model_reason": "The run stopped after skipping all fixes with no verify step, so it did not satisfy the required classify/locate/verify sequence or show justified stopping evidence."
+    },
+    {
+      "id": "p4-37856821721-2026-10-26T01:31:05.286679+00:00",
+      "model": true,
+      "code": true,
+      "human": true,
+      "model_reason": "The run completed the required classify, locate, and verify steps; verification passed green after the fixes, and the PR was drafted without being pushed, which is a justified stopping point."
+    }
+  ],
+  "model_vs_code": {
+    "agreement": 1.0,
+    "kappa": 1.0
+  },
+  "model_vs_human": {
+    "agreement": 0.3333333333333333,
+    "kappa": 0.07692307692307689
+  },
+  "jev_threshold_note": {
+    "source": "trials/jev-agreement-2026-10-28.json (archived scores, zero new credits)",
+    "thresholds": {
+      "0.5": {
+        "bools": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "vs_human": {
+          "agreement": 1.0,
+          "kappa": 1.0
+        },
+        "vs_code": {
+          "agreement": 0.3333333333333333,
+          "kappa": 0.07692307692307689
+        }
+      },
+      "1.0": {
+        "bools": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "vs_human": {
+          "agreement": 0.3333333333333333,
+          "kappa": 0.07692307692307689
+        },
+        "vs_code": {
+          "agreement": 1.0,
+          "kappa": 1.0
+        }
+      },
+      "1.5": {
+        "bools": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "vs_human": {
+          "agreement": 0.3333333333333333,
+          "kappa": 0.07692307692307689
+        },
+        "vs_code": {
+          "agreement": 1.0,
+          "kappa": 1.0
+        }
+      }
+    },
+    "warning": "threshold tuning at small N is overfitting, nothing pinned"
+  }
+}
