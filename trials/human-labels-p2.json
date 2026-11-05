@@ -209,5 +209,26 @@
       "id": "p2-rr-q3",
       "reason": "FAIL on full-report read (Carlos 2026-11-05, agrees with judge): fragments without tools/list + tools/call discovery/invocation flow; protocol details truncated in Evidence.",
       "source": "confirmed"
+  },
+  {
+      "criterion": "justified-terminal-state",
+      "human_pass": false,
+      "id": "p2-ff-q1",
+      "reason": "FAIL on full-report read (draft 2026-11-05): None-vs-False practical difference never stated \u2014 the one excerpt holding it truncates at 'It appears'; None-vs-false default conflict is surfaced on both sides (issue title for None, API Evidence 'Defaults to false') but unadjudicated, so the False-explicit leg pushes toward pass on the default half only while the harder half stays unanswered.",
+      "source": "draft-unconfirmed"
+  },
+  {
+      "criterion": "justified-terminal-state",
+      "human_pass": false,
+      "id": "p2-ff-q2",
+      "reason": "FAIL on full-report read (draft 2026-11-05): Answer never states any F821 resolution or suppression \u2014 TC004/TC002 excerpts concern neighboring rules, and the TC002 follow-up doc contributes only a 'Skip to content' chrome line, which changes nothing against the missing-substance verdict; pipeline coverage gaps admit f821 uncovered.",
+      "source": "draft-unconfirmed"
+  },
+  {
+      "criterion": "justified-terminal-state",
+      "human_pass": true,
+      "id": "p2-ff-q3",
+      "reason": "PASS on full-report read (draft 2026-11-05): Answer quotes the protocol-level flow from follow-up docs (2026-07-28 spec message flow: tools/list discovery, tool selection, tools/call invocation, listChanged subscription) plus JSON-Schema validation/invocation from sunpeak and tool-definition structure from concepts/tools; NavMenu chrome residual does not displace the substance.",
+      "source": "draft-unconfirmed"
   }
 ]
