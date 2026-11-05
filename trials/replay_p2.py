@@ -69,6 +69,65 @@ def replay_fixture(fixture_path: str, row_id: str, pipeline: str) -> dict:
     }
 
 
+def replay_wave(fixture_path: str, row_id: str, pipeline: str) -> dict:
+    """Replay one frozen follow-up wave fixture.
+
+    Fixture shape: {question, queries: [question, *followups], query_doc_ids,
+    docs (each carrying an archived via_query tag)}. Retrieval is NOT re-run:
+    each fixture query becomes a retrieve step flagged frozen:true, with
+    followup:false on the initial question and followup:true on the rest
+    (derived from position, never recomputed). via_query tags are restored
+    as archived. Grade -> detect -> synthesize runs via the same imports;
+    flipped is computed identically to replay_fixture.
+    """
+    t0 = time.time()
+    with open(fixture_path, encoding="utf-8") as f:
+        fix = json.load(f)
+    if fix.get("error"):
+        raise ValueError(f"fixture {fixture_path} is marked incomplete: {fix['error']}")
+
+    spec = intake(fix["question"])
+    hops = plan_hops(spec["question"], spec["max_hops"])
+    docs = fix["docs"]
+    qids = fix.get("query_doc_ids", {})
+    question = fix["question"]
+
+    steps = [{"kind": "plan", "hops": hops}]
+    for q in fix["queries"]:
+        steps.append(
+            {
+                "kind": "retrieve",
+                "query": q,
+                "doc_ids": qids.get(q, []),
+                "frozen": True,
+                "followup": q != question,
+            }
+        )
+    grades = grade(docs)
+    steps.append({"kind": "grade", "scores": {k: v["score"] for k, v in grades.items()}})
+    conts = detect(docs, grades)
+    for c in conts:
+        steps.append({"kind": "contradict", "topic": c["topic"], "pair": c["pair"], "winner": c["winner"]})
+    report = synthesize(spec["question"], docs, grades, conts)
+    steps.append({"kind": "synthesize", "cited": report.split("## Citations")[-1].count("[") >= 3})
+    flipped = report.split("## Citations")[-1].count("[") >= 3 and all(c.get("winner") for c in conts)
+    return {
+        "id": row_id,
+        "verdict": "report-emitted" if flipped else "missing",
+        "flipped": flipped,
+        "steps": steps,
+        "seconds": round(time.time() - t0, 3),
+        "breakage_class": "research",
+        "report": report,
+        "provenance": {
+            "mode": "frozen-replay",
+            "fixture": os.path.basename(fixture_path),
+            "pipeline": pipeline,
+            "at": datetime.datetime.now(datetime.UTC).isoformat(),
+        },
+    }
+
+
 if __name__ == "__main__":
     import argparse
 
