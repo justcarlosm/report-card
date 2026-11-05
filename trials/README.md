@@ -267,3 +267,91 @@
 - Labels: 6 round-3 rows CONFIRMED PASS per Carlos 2026-11-04
   ruling (as drafted, reasons unchanged); 18 older labels
   byte-untouched.
+
+## Synthesis round — frozen fixtures + replay determinism (2026-11-05)
+
+- `fixtures/frozen-docs-q1.json`, `-q2.json`, `-q3.json`: 12 full
+  doc dicts each (as retrieved, byte-archived with query lists +
+  capture timestamps). Queries per fixture are `[question] +
+  hops[:max_hops-1]` built via the public p2 `intake` → `plan_hops`
+  → `retrieve(q, live=True)` path (never a reimplementation):
+  q1 `[question]+in+playwright-python`, q2 `[question]+ruff+rule`,
+  q3 `[question]+model+context`. Capture ran from p2-research with
+  `P2_SEARCH_PRIMARY=exa`; 9 retrieval sequences total (cap 12).
+- `trials/replay_p2.py` (durable harness, committed): loads a
+  fixture, runs grade→detect→synthesize over the archived docs,
+  emits a trial row with retrieve steps flagged `frozen: true`,
+  full report, and provenance `{mode: frozen-replay, fixture,
+  pipeline: template|synth-v1}`. Imports p2 from
+  `/home/cmr/dev/ai-eng/p2-research/src` via documented `sys.path`
+  insert (absolute path — banked hardening item: move to
+  env-var-with-fallback, owner p12, not done here). Grading lives
+  in tests/consumers, not the harness.
+- `tests/test_frozen_replay.py`: determinism proof — replays the
+  q1 fixture twice in-process, rows identical ignoring
+  seconds/at. q1-only coverage is a known gap (banked hardening
+  item: parametrize over q2/q3, owner p12, not done here).
+
+## Synthesis round — A/B replay + grading + drafts (2026-11-05)
+
+- `p2-frozen-baseline.jsonl` (n=3, ids `p2-fb-<qid>`, provenance
+  pipeline `template`): replayed BEFORE the p2 v1 change landed,
+  so baseline rows are genuine template code. Per-row seconds
+  0.005/0.002/0.002; all 9 retrieve steps `frozen: true`;
+  zero live calls. `grade_round` P2 spec n=3, by_verdict
+  `{report-emitted: 3}`, attribution `{}` (all rubric-pass).
+- `p2-frozen-v1.jsonl` (n=3, ids `p2-v1-<qid>`, pipeline
+  `synth-v1`, p2 v1 code `3a84512`): same fixtures, Answer
+  present. Per-row seconds 0.006/0.002/0.002. `grade_round` n=3,
+  by_verdict `{report-emitted: 3}`, attribution `{}` (all
+  rubric-pass). Baseline file untouched.
+- A/B comparison (baseline vs v1, identical frozen docs, computed
+  from archives): junk-cited 0 both corpora (q1 11 cited / 1
+  zero-score kept in Evidence; q2 9 cited / 3 zero-score excluded;
+  q3 12 cited / 0 zeros); Answer absent baseline, present v1 (3
+  bullets each, excerpts q1 495/477/496, q2 499/411/494, q3
+  496/496/490, all <=500); Open conflicts `none detected` all 3
+  v1 rows (`detect()` fired zero contradict steps); flipped True
+  all 6 rows (verdict `report-emitted`); report-length deltas
+  q1 +1799 (4685->6484), q2 +1741 (4241->5982), q3 +1888
+  (4667->6555).
+- Drafts (strict first human read of the v1 Answers,
+  `draft-unconfirmed`): `p2-v1-q1` PASS (excerpts cover both
+  halves — issue 2273 None-vs-default, API Defaults to false,
+  Docker root-user guidance); `p2-v1-q2` FAIL (Answer never states
+  what F821 detects nor any resolution; F821+TC004 excerpts are
+  page-chrome boilerplate, third is marketing copy);
+  `p2-v1-q3` PASS borderline (MCP definition, server-capabilities
+  sentence, tools-exposed-to-models line land within cap).
+
+## Synthesis round — ruling + Luna re-read (2026-11-05)
+
+- Final ruling (Carlos 2026-11-05, authoritative): all 3 v1 drafts
+  CONFIRMED as drafted (q1 PASS, q2 FAIL, q3 PASS borderline).
+  `human-labels-p2.json` now 27 total; the 3 v1 rows went
+  `draft-unconfirmed` → `confirmed` with human_pass/reasons
+  byte-identical, 24 older labels byte-untouched.
+- `judge_luna_v1_2026-11-05.json` (first wave, retained
+  unmodified): N=3, 3 live calls + 1 retry each, 0 judged / 3
+  judge-errors — a transient provider-side burst (auth, routing,
+  credits, and model all verified healthy post-wave; live probe
+  OK). Pairs n/a; moved-needle unobservable; explicit
+  non-conclusion.
+- `judge_luna_v1_2026-11-05b.json` (rerun, 3 live calls, 0
+  retries): Luna false on all 3 v1 rows. Pairs: vs-code 0.0,
+  vs-human 0.333 (agreement on q2 only). Moved-needle vs round-2
+  Luna 0/6 on the same 3 questions: no per-question across the
+  board. Explicit non-conclusion at N=3; nothing pinned.
+- Correction recorded at closeout: the rerun JSON's "both q1 runs"
+  phrasing is superseded — round-2 ran FOUR q1 Luna-false runs
+  (r1 + fresh1-3).
+- Adversarial audit (closeout read, not a new run): q2 full
+  agreement (real catch); q1 criterion mismatch — the report
+  juxtaposes issue-2273 None-confusion with the API-docs false and
+  declares `none detected`, a genuine grading-gap find, with the
+  human PASS defensible only under terminal-state, not
+  answer-completeness; q3 borderline — Luna overstates
+  (tools/list+tools/call tokens ARE in Evidence; truly absent =
+  request/response structure + how client learns definitions).
+  Spec ambiguity stays open, now sharper: terminal-state vs
+  answer-completeness, evidenced by q1.

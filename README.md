@@ -265,6 +265,69 @@ See `V1-GAPS.md` (all G1-G8 closed) and `docs/plans/2026-10-10-p12-v1.md`.
   without synthesis prose; Sonia's q3 complaint stands unaddressed
   by this round (citation fix only).
 
+## Synthesis round (2026-11-05): frozen replay + Answer section, A/B graded
+
+- Frozen fixtures `trials/fixtures/frozen-docs-q{1,2,3}.json` (12 docs
+  x3, Exa primary, 9 retrieval sequences, queries `[question] +
+  hops` via public `retrieve(q, live=True)`): determinism proven by
+  double-run identical replay; rows carry retrieve steps flagged
+  `frozen: true` (`f3e4ae4`).
+- Baseline `trials/p2-frozen-baseline.jsonl` (n=3, pipeline `template`,
+  per-row seconds 0.005/0.002/0.002, zero live calls) vs v1
+  `trials/p2-frozen-v1.jsonl` (n=3, pipeline `synth-v1`, p2 v1 code
+  `3a84512`, seconds 0.006/0.002/0.002) over identical frozen docs
+  (`36aecf3`, `5aa0275`).
+- A/B (computed from archives): junk-cited 0 both corpora (q1 11
+  cited / 1 zero-score kept in Evidence; q2 9 cited / 3 zero-score
+  excluded; q3 12 cited / 0 zeros). Answer absent baseline, present
+  v1 (3 bullets each, all 9 excerpts <=500 chars: q1 495/477/496, q2
+  499/411/494, q3 496/496/490). Open conflicts `none detected` all
+  3 v1 rows (`detect()` fired zero contradict steps). Flipped True
+  all 6 rows. Report-length deltas v1-base: q1 +1799 (4685->6484),
+  q2 +1741 (4241->5982), q3 +1888 (4667->6555). `grade_round` P2
+  spec n=3, by_verdict `{report-emitted: 3}`, attribution `{}` (all
+  rubric-pass).
+- Drafts (strict first read of v1 Answers): q1 PASS, q2 FAIL (Answer
+  never states what F821 detects; excerpts are page-chrome
+  boilerplate + marketing copy), q3 PASS borderline. Final ruling
+  (Carlos 2026-11-05, authoritative): all 3 v1 drafts CONFIRMED as
+  drafted (`human-labels-p2.json` now 27 total, 24 older
+  byte-untouched; reasons unchanged) (`4b0f270`).
+- Luna re-read (`openai/gpt-6-luna`, criterion via spec field, no
+  `src/` changes): first wave hit a transient provider burst (3
+  judge-errors, file retained unmodified); rerun spent 3 live calls,
+  0 retries (`9a2624e`). Luna false on all 3 v1 rows: vs-code 0.0,
+  vs-human 0.333 (agreement on q2 only). Moved-needle vs round-2
+  Luna on the same 3 questions: no on all 3 (v1 false everywhere;
+  round-2 false on all 4 q1 runs — r1 + fresh1-3 — and the q2/q3
+  runs). Explicit non-conclusion at N=3; nothing pinned.
+- Adversarial audit of the Luna verdicts: q2 is full agreement (a
+  real catch — the Answer genuinely fails). q1 is a criterion
+  mismatch, and a genuine grading-gap find: the report juxtaposes
+  the issue-2273 None-confusion with the API-docs false-default and
+  declares `none detected`; the human PASS is defensible only under
+  the terminal-state criterion, not answer-completeness. q3 is
+  genuinely borderline: Luna overstates — "`tools/list` and
+  `tools/call` tokens ARE in Evidence; truly absent = request/response
+  structure + how client learns definitions" — so the fail rests on
+  the absent half, not the claimed omission. The spec ambiguity
+  stays open, now sharper: terminal-state vs answer-completeness,
+  evidenced by q1.
+- Supersessions and corrections recorded at closeout: the committed
+  rerun JSON's "both q1 runs" phrasing is superseded — round-2 ran
+  FOUR q1 Luna-false runs (r1 + fresh1-3); label counts are 27
+  total / 24 older untouched; q3 stands borderline per the
+  overstatement correction above.
+- Provisional list after the synthesis round: judge uncalibrated at
+  credible N; spec-field ambiguity open (terminal-state vs
+  answer-completeness); broader floors await agent capability (only
+  selfref pinned at 0.95); P5 feed blocked. Banked hardening items
+  (named, owned, NOT implemented — docs only): harness absolute p2
+  `sys.path` → env-var-with-fallback (p12); determinism test is
+  q1-only → parametrize over q2/q3 (p12); empty-Answer
+  no-qualifying-sources fallback line (p2); Evidence None-grade
+  alignment with the Answer filter (p2).
+
 ## Harness notes
 
 - Run tests via `uv run --group dev pytest` (bare `pytest` lacks the module).
