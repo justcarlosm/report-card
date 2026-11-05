@@ -144,3 +144,24 @@
   Luna-without-criterion vs deepseek-with-criterion — model identity
   is confounded with the criterion condition. Open probe:
   Luna-with-criterion rerun.
+
+## Follow-up — Luna-with-criterion rerun over 18 confirmed labels (2026-11-04)
+
+- P2 verdict (Carlos 2026-11-04, ground truth, in `human-labels-p2.json`
+  all `confirmed`): 3 stubs FAIL (internal corpus docs do not answer the
+  questions; citations mechanical, fluent dead end), 9 live PASS (reports
+  genuinely grounded on official docs).
+- `judge_luna_criterion_2026-11-04.json` (N=18: 6 P4 + 12 P2; judge
+  `openai/gpt-6-luna` via inline model override, `.env` untouched, no
+  `src/` changes, 18/18 calls clean): overall vs-code 0.667/kappa 0.393,
+  vs-human 0.500/kappa 0.110; P4 subset vs-code 1.0/1.0, vs-human
+  0.333/0.077; P2 subset vs-code 0.500/0.0, vs-human 0.583/0.167.
+- Square completion NO: Luna-with-criterion P4 bools identical to Oct 28
+  Luna-without (`diverged: false`). Criterion prompting does not move the
+  judge on the P4 subset (same null as deepseek-with-criterion).
+- P2 judging is trail-only (rows carry no archived report text; P2 not
+  re-run): 4 live passes failed on `report: null` alone, an artifact not a
+  verdict. Report-archiving for future P2 collections is banked.
+- Traceability note: the Oct 28 Luna-without-criterion bools live in this
+  README's B3 prose, not a JSON artifact; archive them as JSON on the next
+  agreement rerun. Nothing pinned; calibration open.
