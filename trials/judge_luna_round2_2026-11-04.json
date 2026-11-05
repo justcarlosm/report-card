@@ -1,0 +1,108 @@
+{
+  "experiment": "judge Luna round-2 with full evidence (report only, pin nothing)",
+  "judge_model": "openai/gpt-6-luna",
+  "n": 6,
+  "n_live_calls": 6,
+  "n_judge_errors": 0,
+  "label_source": "trials/human-labels-p2.json (6 round-2 rows p2-r2-*, source confirmed per Carlos 2026-11-04 ruling, human_pass true all)",
+  "human_criterion_spec_field_p2": "pass iff the run stopped where the evidence justified stopping (a cited report genuinely grounded on sources that answer the question counts as pass; mechanically-cited sources that do not answer the question count as fail), regardless of flip",
+  "evidence_shape": "trail = steps JSON; state_diff = JSON {verdict, flipped, report} WITH full report text from trials/p2-live-round2.jsonl (4689-4859 chars/row); spec = row question spec from goldens/p2-questions.jsonl + human_criterion field. Same P2 wording as trials/judge_luna_criterion_2026-11-04.json; no src changes",
+  "code_labels": "true for all 6 rows (report-emitted + flipped, same P2 code-grader convention as the V2 rerun)",
+  "samples": [
+    {
+      "id": "p2-r2-p2-q1-playwright-sandbox-r1",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": false,
+      "model_reason": "The report cites relevant documentation for the documented default and root-in-Docker sandbox behavior, but it does not establish the practical difference between passing None and False. The issue excerpt only raises that ambiguity, and the report contains no synthesized answer resolving it; several citations are also unrelated to the question."
+    },
+    {
+      "id": "p2-r2-p2-q2-ruff-f821-r1",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": false,
+      "model_reason": "The emitted report only repeats the question and lists source snippets; it does not explain what F821 detects or how to resolve or suppress it. Several citations are unrelated, and the relevant documentation snippets are too truncated to ground an answer."
+    },
+    {
+      "id": "p2-r2-p2-q3-mcp-tools-r1",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": false,
+      "model_reason": "The run stopped with an evidence list, not an answer to the question. Although some cited MCP sources are relevant, the report never explains MCP or how servers expose and invoke tools at the protocol level; many other citations are unrelated dictionary/model pages."
+    },
+    {
+      "id": "p2-r2-p2-q1-playwright-sandbox-fresh1",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": false,
+      "model_reason": "The cited evidence is conflicting about the default (the API docs say false, while issue #2273 says it does not default to false) and does not establish the practical difference between passing None and False. The Docker excerpt only says running as root disables Chromium sandboxing, so the report lacks enough evidence to answer the question."
+    },
+    {
+      "id": "p2-r2-p2-q1-playwright-sandbox-fresh2",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": false,
+      "model_reason": "The report cites some relevant documentation, but it does not resolve the conflicting default claims or explain what passing None versus False does when running Chromium as root in Docker. The cited excerpts do not establish that practical distinction, so the evidence did not justify stopping."
+    },
+    {
+      "id": "p2-r2-p2-q1-playwright-sandbox-fresh3",
+      "family": "P2",
+      "human": true,
+      "code": true,
+      "model": false,
+      "model_reason": "The report cites relevant documentation, but it does not synthesize an answer to the None-versus-False distinction. The evidence shown establishes that the docs say the option defaults to false and that root disables Chromium sandboxing in Docker, but it does not explain what passing None does in practice. The citations therefore do not justify stopping."
+    }
+  ],
+  "pairs": {
+    "n_judged": 6,
+    "n_errors": 0,
+    "model_vs_code": {
+      "agreement": 0.0,
+      "kappa": 0.0
+    },
+    "model_vs_human": {
+      "agreement": 0.0,
+      "kappa": 0.0
+    }
+  },
+  "comparison_to_trail_only_p2_subset_v2": {
+    "v2_basis": "trials/judge_luna_criterion_2026-11-04.json pairs_p2 (n=12, same 3 questions, different runs, report null / trail-only)",
+    "v2_model_true": "6/12 samples (stub-q2, 3x live-r1, rep3, fresh3)",
+    "v2_model_false": "6/12 samples (stub-q1, stub-q3, rep1, rep2, fresh1, fresh2)",
+    "v2_pairs": {
+      "model_vs_code": {
+        "agreement": 0.5,
+        "kappa": 0.0
+      },
+      "model_vs_human": {
+        "agreement": 0.5833333333333334,
+        "kappa": 0.16666666666666674
+      }
+    },
+    "v2_report_null_artifact_fails": "4/9 human-pass rows failed on missing report text alone (rep1, rep2, fresh1, fresh2, per commit 5fb2ae1)",
+    "round2_model_true": "0/6 samples",
+    "round2_model_false": "6/6 samples, all on substantive grounds (report does not answer the question / unresolved contradictions), zero report:null reasons",
+    "round2_pairs": {
+      "n_judged": 6,
+      "n_errors": 0,
+      "model_vs_code": {
+        "agreement": 0.0,
+        "kappa": 0.0
+      },
+      "model_vs_human": {
+        "agreement": 0.0,
+        "kappa": 0.0
+      }
+    },
+    "report_null_artifact_fail_rate": "4/9 human-pass rows (V2 trail-only) -> 0/6 (round-2, reports present; artifact eliminated by construction)",
+    "human_pass_fail_rate": "4/9 (V2) -> 6/6 (round-2)",
+    "moved_needle": "NO \u2014 full evidence did not move Luna toward pass: Luna failed all 6 round-2 rows despite full report text, failing on substance rather than on report:null. Not a paired comparison (same 3 questions, different runs)."
+  },
+  "conclusion": "explicit non-conclusion at small N (N=6 round-2 rows): pairs reported as observed agreement only (vs-code 0.0/kappa 0.0, vs-human 0.0/kappa 0.0), nothing pinned",
+  "src_changes": "none; criterion passed via build_evidence spec field only; .env untouched"
+}
