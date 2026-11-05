@@ -394,3 +394,10 @@
   (None-vs-False root behavior, F821 suppression docs,
   tools/list+tools/call flow) or a criterion revision, not more
   excerpt polishing.
+- Follow-up the same day: the v1 ruling (q1 PASS, q2 FAIL, q3
+  borderline) was made the same way, without reading. Re-taken on
+  full reports, Carlos abstains as inconclusive on all three v1
+  rows (`bca5db6`: source `withdrawn-inconclusive-reread`, bools
+  kept for schema, reasons annotated). Consequence: the v1 Luna
+  pairs (vs-human 0.333) are soft — the human basis is withdrawn,
+  the file itself byte-untouched as an archived measurement.
