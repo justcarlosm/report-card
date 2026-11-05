@@ -194,20 +194,20 @@
       "human_pass": true,
       "id": "p2-rr-q1",
       "reason": "draft: Answer carried by issue 2273 (None-vs-False confusion raised), API class-browsertype (chromium_sandbox Defaults to false), docker docs (root user disables sandbox); coverage-gap line states the uncovered playwright-python facet openly, conflicts none detected; stop at synthesize justified",
-      "source": "confirmed"
+      "source": "draft-unconfirmed"
   },
   {
       "criterion": "justified-terminal-state",
       "human_pass": true,
       "id": "p2-rr-q2",
       "reason": "draft (flips v1 FAIL): Answer head now content-anchored '# undefined-name (F821)' stating checks-for-undefined-names plus NameError why-bad, TC004 excerpt giving the TYPE_CHECKING resolution (move import out, quote-annotations option, PEP 563 ref); gaps none, conflicts none; the v1 chrome-boilerplate failure mode is repaired",
-      "source": "confirmed"
+      "source": "draft-unconfirmed"
   },
   {
       "criterion": "justified-terminal-state",
       "human_pass": true,
       "id": "p2-rr-q3",
       "reason": "draft (borderline, side: pass): tools.mdx expose-tools-invoked-by-models sentence lands despite Navigation Menu residual, architecture excerpt (client-host-server, JSON-RPC) plus architecture-overview tools/list + tools/call discovery/execution line; gaps none, conflicts none; residual confined to Evidence/lower lines per record",
-      "source": "confirmed"
+      "source": "draft-unconfirmed"
   }
 ]
