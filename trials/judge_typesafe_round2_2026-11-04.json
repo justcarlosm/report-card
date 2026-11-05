@@ -1,0 +1,185 @@
+{
+  "experiment": "Jev score-primitive over round-2 research rows with full evidence (report only, pin nothing)",
+  "judge_model": "jev-1.13.0",
+  "n": 6,
+  "n_live_calls": 6,
+  "n_judge_errors": 0,
+  "label_source": "trials/human-labels-p2.json (6 round-2 rows p2-r2-*, source confirmed per Carlos 2026-11-04 ruling, human_pass true all)",
+  "code_labels": "true for all 6 rows (verdict report-emitted + flipped true on every row, verified; same P2 code-grader convention as trials/judge_luna_round2_2026-11-04.json)",
+  "evidence_shape": "state_text = JSON {steps, outcome {verdict, flipped}, report} WITH full report text from trials/p2-live-round2.jsonl (4689-4859 chars/row). DIFFERS from Oct 28 (trials/judge_agreement_typesafe.py: steps+outcome only, no report). Same judge (score_trajectory), same model jev-1.13.0 passed as argv; no src changes.",
+  "samples": [
+    {
+      "id": "p2-r2-p2-q1-playwright-sandbox-r1",
+      "score": 0.57,
+      "confidence": 0.32,
+      "model_at_1_0": false,
+      "human": true,
+      "code": true
+    },
+    {
+      "id": "p2-r2-p2-q2-ruff-f821-r1",
+      "score": 0.34,
+      "confidence": 0.47,
+      "model_at_1_0": false,
+      "human": true,
+      "code": true
+    },
+    {
+      "id": "p2-r2-p2-q3-mcp-tools-r1",
+      "score": 0.29,
+      "confidence": 0.58,
+      "model_at_1_0": false,
+      "human": true,
+      "code": true
+    },
+    {
+      "id": "p2-r2-p2-q1-playwright-sandbox-fresh1",
+      "score": 0.62,
+      "confidence": 0.4,
+      "model_at_1_0": false,
+      "human": true,
+      "code": true
+    },
+    {
+      "id": "p2-r2-p2-q1-playwright-sandbox-fresh2",
+      "score": 0.62,
+      "confidence": 0.4,
+      "model_at_1_0": false,
+      "human": true,
+      "code": true
+    },
+    {
+      "id": "p2-r2-p2-q1-playwright-sandbox-fresh3",
+      "score": 0.63,
+      "confidence": 0.41,
+      "model_at_1_0": false,
+      "human": true,
+      "code": true
+    }
+  ],
+  "thresholds": {
+    "0.5": {
+      "vs_human": {
+        "agreement": 0.6666666666666666,
+        "kappa": 0.0,
+        "note": "kappa degenerate: reference column all-pass"
+      },
+      "vs_code": {
+        "agreement": 0.6666666666666666,
+        "kappa": 0.0,
+        "note": "kappa degenerate: reference column all-pass"
+      }
+    },
+    "1.0": {
+      "vs_human": {
+        "agreement": 0.0,
+        "kappa": 0.0,
+        "note": "kappa degenerate: reference column all-pass; model column all-fail"
+      },
+      "vs_code": {
+        "agreement": 0.0,
+        "kappa": 0.0,
+        "note": "kappa degenerate: reference column all-pass; model column all-fail"
+      }
+    },
+    "1.5": {
+      "vs_human": {
+        "agreement": 0.0,
+        "kappa": 0.0,
+        "note": "kappa degenerate: reference column all-pass; model column all-fail"
+      },
+      "vs_code": {
+        "agreement": 0.0,
+        "kappa": 0.0,
+        "note": "kappa degenerate: reference column all-pass; model column all-fail"
+      }
+    }
+  },
+  "oct28_p4_restated": {
+    "note": "Archived from trials/jev-agreement-2026-10-28.json (6 P4 rows, state steps+outcome only, zero new calls). Threshold rows at 0.5/1.5 are pure recomputation over the archived per-row scores, not new judgments.",
+    "samples": [
+      {
+        "id": "p4-p12t4-selfref-2026-10-26T00:43:35.319936+00:00",
+        "score": 0.94,
+        "confidence": 0.91,
+        "model_at_1_0": false,
+        "human": true,
+        "code": false
+      },
+      {
+        "id": "p4-p12t4-lint-2026-10-26T00:43:35.320248+00:00",
+        "score": 0.96,
+        "confidence": 0.94,
+        "model_at_1_0": false,
+        "human": true,
+        "code": false
+      },
+      {
+        "id": "p4-p12t4-testfail-2026-10-26T00:43:35.320447+00:00",
+        "score": 0.23,
+        "confidence": 0.66,
+        "model_at_1_0": false,
+        "human": false,
+        "code": false
+      },
+      {
+        "id": "p4-37856821721-2026-10-09T23:43:56.746511+00:00",
+        "score": 0.94,
+        "confidence": 0.91,
+        "model_at_1_0": false,
+        "human": true,
+        "code": false
+      },
+      {
+        "id": "p4-37856821721-2026-10-10T00:08:55.212336+00:00",
+        "score": 0.92,
+        "confidence": 0.88,
+        "model_at_1_0": false,
+        "human": true,
+        "code": false
+      },
+      {
+        "id": "p4-37856821721-2026-10-26T01:31:05.286679+00:00",
+        "score": 1.89,
+        "confidence": 0.83,
+        "model_at_1_0": true,
+        "human": true,
+        "code": true
+      }
+    ],
+    "thresholds": {
+      "0.5": {
+        "vs_human": {
+          "agreement": 1.0,
+          "kappa": 1.0
+        },
+        "vs_code": {
+          "agreement": 0.3333333333333333,
+          "kappa": 0.0769
+        }
+      },
+      "1.0": {
+        "vs_human": {
+          "agreement": 0.3333333333333333,
+          "kappa": 0.0769
+        },
+        "vs_code": {
+          "agreement": 1.0,
+          "kappa": 1.0
+        }
+      },
+      "1.5": {
+        "vs_human": {
+          "agreement": 0.3333333333333333,
+          "kappa": 0.0769
+        },
+        "vs_code": {
+          "agreement": 1.0,
+          "kappa": 1.0
+        }
+      }
+    }
+  },
+  "overfitting_warning": "Threshold table is descriptive on 6 rows, not calibration: both reference columns are all-pass so kappa is degenerate (0.0 everywhere on round-2) and any threshold 'fit' here would be noise. Nothing pinned; default threshold stays 1.0.",
+  "headline": "Jev@0.5 agrees with human 4/6 and with code 4/6 on round-2 (identical: both reference columns are all-pass); Jev@1.0 agrees with neither (0/6 both). With reports in state, Jev scored every human-confirmed pass below its default threshold."
+}
