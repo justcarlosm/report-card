@@ -355,3 +355,42 @@
   request/response structure + how client learns definitions).
   Spec ambiguity stays open, now sharper: terminal-state vs
   answer-completeness, evidenced by q1.
+
+## Regrade round — retrieval-round replay + ruling + Luna re-read (2026-11-05)
+
+- `p2-retrieval-round.jsonl` (n=3, ids `p2-rr-<qid>`, pipeline
+  `retrieval-round`, P2 at `01fdd76`): replayed over identical frozen
+  docs through current P2 code (question-only retrieval, hop hygiene,
+  density excerpts, link-target strip, link-only line drop). Zero live
+  calls (9/9 retrieves `frozen:true`, seconds 0.008/0.004/0.005).
+  `grade_round` P2 spec n=3 `{report-emitted:3}`; re-graded baseline/v1
+  read-only for the table. A/B: flipped True all 9 rows all corpora;
+  junk-cited 0 everywhere; Answer chrome q1 0/0, q2 2 lines (v1) to 0
+  (rr, head `# undefined-name (F821)`), q3 residual confined to
+  Evidence; report deltas rr-vs-v1 +87/+82/+71. Recorded in
+  `eval-state.json`; baseline/v1/labels untouched.
+- Draft labels (3, `draft-unconfirmed`): all PASS (q2 flipping v1 FAIL).
+  Gate failure, controller-owned: the gate asked on summaries, Carlos
+  had not seen the full reports. Ruling voided the same session
+  (`0ecb222`, back to `draft-unconfirmed`, reasons untouched); full
+  reports delivered as reading packets before re-asking. Lesson
+  recorded: gate material goes out full, never summarized.
+- Final ruling (Carlos 2026-11-05, on full reports, authoritative):
+  all 3 FAIL, agreeing with Luna. `human-labels-p2.json` now 30
+  total; the 3 rr rows confirmed FAIL with ruling reasons; 27 older
+  labels byte-untouched.
+- `judge_luna_rr_2026-11-05.json` (3 calls, 0 retries, no burst):
+  Luna false on all 3 rr rows. Reasons are content-level: q1
+  None-vs-False half unanswered with gap admitted and false/None
+  conflict unadjudicated; q2 no F821-specific suppression guidance
+  for TYPE_CHECKING/platform-branch names; q3 fragments without
+  tools/list + tools/call flow. Corrected after the ruling to the
+  confirmed FAIL basis: vs-code 0.0, vs-human 1.0 (kappa 1.0 per
+  repo degenerate branch). Moved-needle vs v1 wave: no movement on
+  any question. Explicit non-conclusion at N=3; nothing pinned.
+- Round finding: the bar dispute resolved against terminal-state by
+  the human's own read — stated gaps do not rescue unanswered
+  halves. Next P2 work is retrieval depth for the missing halves
+  (None-vs-False root behavior, F821 suppression docs,
+  tools/list+tools/call flow) or a criterion revision, not more
+  excerpt polishing.
