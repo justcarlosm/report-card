@@ -166,5 +166,26 @@
   "criterion": "justified-terminal-state",
   "source": "confirmed",
   "reason": "draft: cache-off fresh repeat of q1 r1 in 6.531s, byte-identical report text (deterministic synthesis from same docs), recorded honestly; zero contradictions detected; stop at synthesize justified"
-}
+},
+  {
+      "criterion": "justified-terminal-state",
+      "human_pass": true,
+      "id": "p2-v1-q1",
+      "reason": "draft-unconfirmed: Answer excerpts cover both halves \u2014 issue 2273 on None-vs-default confusion, API docs Defaults to false, Docker root-user sandbox guidance; zero contradictions detected; stop at synthesize justified",
+      "source": "draft"
+  },
+  {
+      "criterion": "justified-terminal-state",
+      "human_pass": false,
+      "id": "p2-v1-q2",
+      "reason": "draft-unconfirmed: Answer never states what F821 detects nor any TYPE_CHECKING/platform-branch resolution \u2014 F821+TC004 excerpts are page-chrome boilerplate cut before substance, third is marketing copy; excerpt-from-doc-start fails nav-heavy pages",
+      "source": "draft"
+  },
+  {
+      "criterion": "justified-terminal-state",
+      "human_pass": true,
+      "id": "p2-v1-q3",
+      "reason": "draft-unconfirmed (borderline): excerpts land MCP definition (client-host-server, JSON-RPC), server-capabilities sentence, and tools.mdx expose-tools-invoked-by-models line within cap despite chrome lead-in; zero contradictions; stop justified",
+      "source": "draft"
+  }
 ]
