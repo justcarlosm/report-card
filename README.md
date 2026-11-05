@@ -134,6 +134,56 @@ See `V1-GAPS.md` (all G1-G8 closed) and `docs/plans/2026-10-10-p12-v1.md`.
 - No threshold/gate change: 1 flip in 1 class does not meet N>=3 per
   class; floors decision stays with Task 5.
 
+## V2 round (2026-11-04): second agent family graded, first floor pinned, judge calibration attempted
+
+- `_flipped` honors an explicit boolean (`bc84d2f`): P2 rows grade on
+  their own `flipped` signal; P4 verdict/world inference untouched.
+  Gate glob narrowed to `goldens/*-seed` plus allowlist
+  (`test_gate.py`): the gate assumed every goldens JSONL is a
+  Trajectory and failed on the question-spec schema.
+- P2 grading (`c2986e9`, `454dc94`, `15dcc45`):
+  - Stub baseline `trials/p2-stub-baseline.jsonl` (n=3, deterministic
+    run-twice identical): `grade_round` n=3, by_verdict
+    `{report-emitted: 3}`, cost_per 0.0s, attribution `{}`. All 3
+    rubric-pass; no contradict steps, adjudication vacuous; stub
+    untuned (contrary to the plan's report-missing guess, the stub
+    synthesizer always emits >=3 bracket citations — recorded as-is).
+  - Live round 1 `trials/p2-live-round1.jsonl` (n=6 = 3 capability +
+    3 q1 reliability repeats, Exa primary, cache on): n=6,
+    by_verdict `{report-emitted: 6}`, cost_per 4.19s, attribution
+    `{}`; all 6 rubric-pass. Cache-hit caveat: the 3 q1 reps ran at
+    ~0.01s (0.017/0.009/0.007s) — honestly recorded, not a real
+    reliability signal.
+  - Fresh repeats `trials/p2-live-round1-fresh.jsonl` (n=3, P2_CACHE=0,
+    3.771/3.226/3.480s all >1s proving freshness): n=3, all
+    report-emitted rubric-pass, cost_per 3.49s. 7-run q1 agreement
+    (r1 + 3 cache-hit reps + 3 fresh) unanimous flipped True.
+  - Labels `trials/human-labels-p2.json` are all `draft-unconfirmed`
+    (stub 3 + live 9, all human_pass=true) — awaiting Carlos
+    confirmation; excluded from the judge experiment until confirmed.
+- First floor (`99dda62`): `trials/p4-v2-selfref-round.jsonl` (6 rows
+  = 3 trials x 2 cycles, all fix-pr-drafted flips, seconds
+  0.146-0.263, frozen SHA `ca281b9`, read-only disposable checkouts).
+  Class pool N=8 cycle-rows from 4 trial-units (6 new + 2 pre-field
+  `p4-v2-flip.jsonl` rows, which lack `seconds`/`breakage_class` and
+  are attributed by golden id), flips=8, pass_pow_3=1.0, floor
+  1.0-0.05=0.95. `thresholds.json` now
+  `{"unclassified": 0.95, "ruff-F821-selfref": 0.95}`.
+  `tests/test_floors_live.py` wires `meets_floors` (True).
+- Judge experiment (`6557615`, `trials/judge_human_criterion_2026-11-04.json`,
+  N=6 confirmed labels, P2 drafts excluded): deepseek-flash
+  with-criterion stayed duplicate of code (model-vs-code 1.0/1.0,
+  model-vs-human 0.333/0.077 — identical to the Oct 28 Luna numbers,
+  so the criterion spec field did not move the judge on these 6).
+  Rule: no citing 0.077 or Jev@0.5 as calibration; N stated everywhere.
+  Open probe: gpt-6-luna-with-criterion rerun (model identity is
+  confounded with the criterion condition this round).
+- Provisional list after V2: floors — selfref pinned at 0.95, all
+  other classes unpinned; judge uncalibrated at credible N (second
+  column still a duplicate); P2 labels draft-unconfirmed awaiting
+  Carlos; reliability on P2 breadth still thin (only q1 repeated;
+  q2/q3 single runs).
+
 ## Harness notes
 
 - Run tests via `uv run --group dev pytest` (bare `pytest` lacks the module).

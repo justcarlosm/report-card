@@ -1,6 +1,7 @@
 {
   "experiment": "judge human-criterion calibration (report only, pin nothing)",
   "judge_model": "deepseek/deepseek-v4.1-flash-1017",
+  "judge_model_note": "baseline comparison is gpt-6-luna-without-criterion (Oct 28) vs deepseek-flash-with-criterion (this round); model identity is confounded with the criterion condition; a gpt-6-luna-with-criterion rerun is the open probe",
   "n": 6,
   "label_sources": [
     "human-labels-trial4.json",

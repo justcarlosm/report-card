@@ -79,3 +79,68 @@
   Rationale: Luna duplicates the code grader (zero information);
   Jev scores separate unsound / justified / verified with high
   confidence (signal worth calibrating).
+
+## V2 — P2 corpora provenance (2026-11-04)
+
+- `goldens/p2-questions.jsonl`: 3 fixed questions
+  (`p2-q1-playwright-sandbox`, `p2-q2-ruff-f821`, `p2-q3-mcp-tools`),
+  each `{id, question, spec, min_bar}` with P2 spec
+  `required_kinds=[plan, retrieve, grade, synthesize]`, budget 8.
+  `min_bar` is prose for the human labeler, not machine-checked.
+- `p2-stub-baseline.jsonl` (n=3): `research(q, live=False)` stub runs
+  archived as trial rows `{id: p2-stub-<qid>, verdict:
+  report-emitted, flipped, steps, seconds: cost_seconds,
+  breakage_class: research, provenance: {mode: stub}}`.
+  Deterministic: collected twice, identical ignoring
+  `cost_seconds`/`at`. Zero credits.
+- `p2-live-round1.jsonl` (n=6): `research(q, live=True)` with
+  `P2_SEARCH_PRIMARY=exa`, cache on. Ids `p2-live-<qid>-r1` (q1-q3
+  capability) + `p2-live-<q1>-rep1..3` (q1 reliability repeats).
+  Provenance mode `live` plus `search_primary` value. Cache-hit
+  caveat: the 3 q1 reps ran at 0.017/0.009/0.007s (retrieval served
+  from cache) — recorded honestly, not a real reliability signal.
+- `p2-live-round1-fresh.jsonl` (n=3): q1 repeats with `P2_CACHE=0`
+  (ids `p2-live-<q1>-fresh1..3`, 3.771/3.226/3.480s all >1s proving
+  freshness). Honest reliability signal: 7-run q1 agreement (r1 + 3
+  cache-hit reps + 3 fresh) unanimous flipped True.
+- `human-labels-p2.json`: 12 draft labels (stub 3 + live 9), all
+  `human_pass=true`, criterion `justified-terminal-state`, source
+  `draft-unconfirmed` — awaiting Carlos confirmation, excluded from
+  judge agreement until confirmed.
+
+## V2 — selfref round provenance (2026-11-04)
+
+- `p4-v2-selfref-round.jsonl` (6 rows = 3 trials x 2 cycles): P4 v2
+  `triage(live=False)` on fresh disposable shallow checkouts at frozen
+  SHA `ca281b9` (run 37856821721 golden tail c1, real ruff remainder
+  c2), read-only default, no P4 commits. All 6 rows
+  `fix-pr-drafted` flips, seconds 0.146-0.263, 6-line
+  annotation-quote diffs, `ruff --select F821` green per trial.
+- Floor math: class pool N=8 cycle-rows from 4 trial-units (6 new +
+  2 pre-field `p4-v2-flip.jsonl` rows, which lack
+  `seconds`/`breakage_class` and are attributed by golden id via
+  `_is_selfref` fallback). flips=8, `pass_pow_3=1.0` via
+  `repeat.summarize(k=3)` treating the selfref golden as one
+  repeat-trial task; floor = 1.0-0.05 = 0.95 pinned in
+  `thresholds.json` beside provisional `unclassified`.
+- `tests/test_floors_live.py` wires `meets_floors` (True); gate glob
+  narrowed to `goldens/*-seed` plus allowlist (`p2-questions.jsonl`)
+  so the question-spec schema no longer trips the Trajectory gate.
+
+## V2 — judge human-criterion experiment (2026-11-04, report only)
+
+- `judge_human_criterion_2026-11-04.json` (N=6 confirmed labels:
+  trial4x5 + v2x1; P2 drafts excluded). Criterion passed via
+  `build_evidence` spec field only, no `src/` changes. Judge model
+  `deepseek/deepseek-v4.1-flash-1017` (env; Luna not run this round).
+- Outcome: model-vs-code agreement 1.0, kappa 1.0 (judge stayed
+  duplicate of code); model-vs-human agreement 0.333, kappa 0.077
+  (identical to the Oct 28 Luna numbers — the criterion spec field
+  did not move the judge on these 6). Jev thresholds recomputed over
+  archived scores (zero new credits): vs-human 1.0/0.333/0.333 at
+  0.5/1.0/1.5 — Jev@0.5 matches human 6/6 but fitting a threshold on
+  N=6 is overfitting. Nothing pinned.
+- Confound note (`judge_model_note` field): baseline is
+  Luna-without-criterion vs deepseek-with-criterion — model identity
+  is confounded with the criterion condition. Open probe:
+  Luna-with-criterion rerun.
