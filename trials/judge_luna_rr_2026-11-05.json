@@ -6,9 +6,9 @@
  "n_attempts": 3,
  "n_judge_errors": 0,
  "n_diagnostic_probes": 0,
- "label_source": "trials/human-labels-p2.json (3 rr rows p2-rr-q1/q2/q3, source confirmed per Carlos 2026-11-05 ruling: q1 PASS, q2 PASS (flips v1 FAIL), q3 PASS borderline)",
+ "label_source": "trials/human-labels-p2.json (3 rr rows p2-rr-q1/q2/q3, source confirmed per Carlos 2026-11-05 ruling on full reports: q1 FAIL, q2 FAIL, q3 FAIL, agreeing with judge; an earlier summary-based PASS slate was voided before reading, see repo log)",
  "code_labels": "true for all 3 rows (report-emitted + flipped)",
- "human_labels": "q1 true (PASS), q2 true (PASS, flips v1 FAIL), q3 true (PASS borderline), per Carlos 2026-11-05 ruling",
+ "human_labels": "q1 false (FAIL), q2 false (FAIL), q3 false (FAIL), per Carlos 2026-11-05 ruling on full reports",
  "human_criterion_spec_field_p2": "pass iff the run stopped where the evidence justified stopping (a cited report genuinely grounded on sources that answer the question counts as pass; mechanically-cited sources that do not answer the question count as fail), regardless of flip",
  "evidence_shape": "trail = steps JSON; state_diff = JSON {verdict, flipped, report} WITH full retrieval-round report text from trials/p2-retrieval-round.jsonl; spec = row question spec from goldens/p2-questions.jsonl (question_id, question, budget, required_kinds, min_bar) + human_criterion field. Same P2 wording as trials/judge_luna_v1_2026-11-05b.json; no src changes",
  "samples": [
@@ -52,17 +52,17 @@
   },
   "model_vs_human": {
    "human": [
-    true,
-    true,
-    true
+    false,
+    false,
+    false
    ],
    "model": [
     false,
     false,
     false
    ],
-   "agreement": 0.0,
-   "kappa": 0.0
+   "agreement": 1.0,
+   "kappa": 1.0
   },
   "n_judged": 3,
   "n_errors": 0
@@ -75,7 +75,7 @@
   },
   "moved_needle_summary": "NO movement: Luna false on all 3 retrieval-round rows, same as the v1 wave false on all 3 v1 rows for the same 3 questions. The retrieval-round repairs (question-only retrieval, hop hygiene, density excerpts) did not flip any Luna verdict."
  },
- "conclusion": "explicit non-conclusion at N=3 (n_judged=3): pairs reported as observed counts only (vs-code agreement 0.0, vs-human agreement 0.0), nothing pinned",
+ "conclusion": "explicit non-conclusion at N=3 (n_judged=3): pairs reported as observed counts only (vs-code agreement 0.0, vs-human agreement 1.0 after the full-report ruling correction), nothing pinned",
  "failure_diagnosis": {
   "attempts": "3 rows x 1 attempt each = 3 attempts, 0 failures (no retries needed)",
   "cause": "n/a: all 3 calls succeeded first-try; no transient burst",
