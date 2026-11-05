@@ -184,6 +184,61 @@ See `V1-GAPS.md` (all G1-G8 closed) and `docs/plans/2026-10-10-p12-v1.md`.
   Carlos; reliability on P2 breadth still thin (only q1 repeated;
   q2/q3 single runs).
 
+## Evidence round (2026-11-04): reports archived, judges re-tested with full evidence
+
+- Round-2 corpus `trials/p2-live-round2.jsonl` (n=6 rows = q1/q2/q3
+  capability + 3 q1 reliability repeats, Exa primary, `P2_CACHE=0`,
+  provenance `live-fresh-cacheoff`): `grade_round` n=6, by_verdict
+  `{report-emitted: 6}`, cost_per 8.93s, attribution `{}` (6/6
+  rubric-pass). Per-run seconds proving freshness: q1-r1 12.625,
+  q2-r1 10.669, q3-r1 10.436, q1-fresh1 7.053, q1-fresh2 7.141,
+  q1-fresh3 5.634 (none under 1s, no cache-leak flags). Report
+  lengths 4689-4859 chars/row (q1 4689 x4 byte-identical repeats,
+  q2 4712, q3 4859); every row >= 200 asserted pre-write. 6 drafts
+  recorded, 6 labels drafted (`f7253ca`).
+- Luna-with-reports (`trials/judge_luna_round2_2026-11-04.json`,
+  N=6 confirmed labels, judge `openai/gpt-6-luna`, 6 live calls, 0
+  errors): model-vs-code 0.0/kappa 0.0, model-vs-human 0.0/kappa 0.0
+  — Luna failed all 6 rows on substantive verified-real grounds
+  (q1: no synthesized None-vs-False answer, conflicting default
+  claims unadjudicated; q2: evidence list without explaining F821
+  or its fix; q3: evidence list without explaining MCP tool
+  exposure), zero `report:null` reasons. Report-null artifact fails
+  went 4/9 human-pass rows (V2 trail-only) to 0/6 by construction,
+  but human-pass fail rate went 4/9 to 6/6: full evidence did not
+  move Luna toward pass (not a paired comparison — same 3
+  questions, different runs). Non-conclusion at N=6; nothing pinned
+  (`1779bf1`).
+- Jev-with-reports (`trials/judge_typesafe_round2_2026-11-04.json`,
+  model `jev-1.13.0`, 6 live calls, 0 errors): per-row scores
+  q1-r1 0.57, q2-r1 0.34, q3-r1 0.29, q1-fresh1 0.62, q1-fresh2
+  0.62, q1-fresh3 0.63 (conf 0.32-0.58). Round-2 thresholds: @0.5
+  vs-human 4/6 and vs-code 4/6; @1.0 0/6 both; @1.5 0/6 both
+  (kappa degenerate, all-pass reference columns). Oct 28 P4 table
+  restated for comparison (archived, zero new calls): @0.5 vs-human
+  6/6 vs-code 2/6; @1.0/@1.5 vs-human 2/6 vs-code 6/6.
+  Overfitting warning stands: fitting a threshold on N=6 would be
+  overfitting; pin nothing (`8ff2487`).
+- Final ruling (Carlos 2026-11-04, authoritative, closes the
+  criterion-threshold dispute): STAND BY ALL 6 PASSES. Both judges'
+  fails on round-2 stand recorded as threshold disagreement with
+  human ground truth, not as ground-truth change. q1 has Jev
+  corroborating the human pass; q2/q3 have both judges failing and
+  the human passing anyway. The q1 report contains a surface
+  default-value conflict (issue 2273 vs API docs) that is
+  unadjudicated — recorded as zero contradictions
+  flagged/adjudicated, not zero contradictions anywhere. Named open
+  spec question for future rounds (not resolved here): the spec
+  field never states whether good sources rescue co-cited junk or
+  whether evidence-lists without synthesis prose can pass.
+- Three-reader slate on round-2 (N=6 rows): human 6/6 pass, Luna
+  0/6, Jev@0.5 4/6.
+- Provisional list after the evidence round: judge uncalibrated at
+  credible N (second column still disagrees with ground truth);
+  spec-field ambiguity open (see above); broader floors await agent
+  capability (only selfref pinned at 0.95); P5 feed blocked (no
+  LangGraph build yet).
+
 ## Harness notes
 
 - Run tests via `uv run --group dev pytest` (bare `pytest` lacks the module).

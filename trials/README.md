@@ -145,7 +145,83 @@
   is confounded with the criterion condition. Open probe:
   Luna-with-criterion rerun.
 
-## Follow-up — Luna-with-criterion rerun over 18 confirmed labels (2026-11-04)
+## Evidence round — round-2 provenance (2026-11-04)
+
+- `p2-live-round2.jsonl` (n=6 rows): same 3 questions with exact
+  text/ids from `goldens/p2-questions.jsonl` (q1 capability +
+  q1x3 reliability repeats + q2/q3 capability), `research(q,
+  live=True)` with `P2_SEARCH_PRIMARY=exa`, `P2_CACHE=0`
+  throughout. Ids `p2-r2-<qid>-r1`, q1 extras
+  `p2-r2-<q1id>-fresh1..3`. Provenance
+  `{mode: live-fresh-cacheoff, search_primary: exa, at: iso}`.
+- Freshness timings (all >1s, none flagged): q1-r1 12.625s, q2-r1
+  10.669s, q3-r1 10.436s, q1-fresh1 7.053s, q1-fresh2 7.141s,
+  q1-fresh3 5.634s. Grade: n=6, by_verdict `{report-emitted: 6}`,
+  cost_per 8.93s, attribution `{}`, 6/6 rubric-pass. Report
+  lengths 4689-4859 chars/row, every row >= 200 asserted pre-write.
+- Byte-identical q1 repeats note: the 4 q1 reports are 4689 chars
+  each, byte-identical text (deterministic synthesis from the same
+  retrieved docs across fresh runs) — recorded honestly, not a
+  cache leak (seconds prove fresh retrieval each time).
+- Labels: 6 round-2 rows confirmed PASS per Carlos 2026-11-04
+  (criterion `justified-terminal-state`); 12 older labels
+  byte-untouched.
+
+## Evidence round — Luna-with-reports (2026-11-04, report only)
+
+- `judge_luna_round2_2026-11-04.json` (N=6 confirmed labels, judge
+  `openai/gpt-6-luna` via inline override, `.env` untouched, no
+  `src/` changes, 6 live calls, 0 judge-errors).
+- Evidence per row: trail (steps JSON) + state_diff (JSON of
+  `{verdict, flipped, report}` WITH full report text) + spec (row
+  question spec + human_criterion field, same P2 wording as the V2
+  rerun).
+- Outcome: model-vs-code 0.0/kappa 0.0, model-vs-human 0.0/kappa
+  0.0 — Luna failed all 6 rows on substantive verified-real
+  grounds: q1 rows (no synthesized None-vs-False answer,
+  conflicting default claims unadjudicated), q2 (evidence list
+  without explaining F821 or its fix), q3 (evidence list without
+  explaining MCP tool exposure). Zero `report:null` reasons.
+- Needle check vs V2 trail-only P2 subset (n=12, same 3 questions,
+  different runs): NO — report-null artifact fails 4/9 human-pass
+  rows -> 0/6 (eliminated by construction), but human-pass fail
+  rate went 4/9 -> 6/6. Explicit non-conclusion at N=6; pin
+  nothing.
+
+## Evidence round — Jev-with-reports (2026-11-04, report only)
+
+- `judge_typesafe_round2_2026-11-04.json` (model `jev-1.13.0`,
+  same as Oct 28 so scores comparable, 6 live calls, 0 errors).
+  state_text = JSON of `{steps, outcome-ish {verdict, flipped},
+  report}` WITH report text (differs from the Oct 28 steps+outcome
+  shape).
+- Per-row scores: q1-r1 0.57, q2-r1 0.34, q3-r1 0.29, q1-fresh1
+  0.62, q1-fresh2 0.62, q1-fresh3 0.63 (conf 0.32-0.58).
+- Round-2 thresholds: @0.5 vs-human 4/6, vs-code 4/6; @1.0 0/6
+  both; @1.5 0/6 both (kappa degenerate, all-pass reference
+  columns). Oct 28 P4 table restated (archived, zero new calls):
+  @0.5 vs-human 6/6 vs-code 2/6; @1.0/@1.5 vs-human 2/6 vs-code
+  6/6.
+- Overfitting warning: fitting a threshold on N=6 would be
+  overfitting; pin nothing.
+
+## Evidence round — final ruling (Carlos 2026-11-04)
+
+- STAND BY ALL 6 PASSES. Both judges' fails on round-2 stand
+  recorded as threshold disagreement with human ground truth, not
+  as ground-truth change. q1 has Jev corroborating the human pass;
+  q2/q3 have both judges failing and the human passing anyway.
+- Soften the V2-commit overclaim: write "zero contradictions
+  flagged/adjudicated" (the q1 report contains a surface
+  default-value conflict, issue 2273 vs API docs, unadjudicated),
+  not "zero contradictions anywhere".
+- Named open spec question for future rounds (not resolved here):
+  the spec field never states whether good sources rescue co-cited
+  junk or whether evidence-lists without synthesis prose can pass.
+- Three-reader slate on round-2 (N=6 rows): human 6/6 pass, Sonia
+  0/6, Jev@0.5 4/6.
+
+## Follow-up — Sonia-with-criterion rerun over 18 confirmed labels (2026-11-04)
 
 - P2 verdict (Carlos 2026-11-04, ground truth, in `human-labels-p2.json`
   all `confirmed`): 3 stubs FAIL (internal corpus docs do not answer the
