@@ -15,21 +15,21 @@
   {
    "family": "P2",
    "id": "p2-rr-q1",
-   "human": true,
+   "human": false,
    "model": false,
    "model_reason": "The report does not answer the practical difference between passing None and False, and its own coverage section acknowledges no source covers that facet. It also leaves the apparent contradiction between the API documentation's default of false and the issue/code evidence of a None default unresolved, so the evidence did not justify stopping."
   },
   {
    "family": "P2",
    "id": "p2-rr-q2",
-   "human": true,
+   "human": false,
    "model": false,
    "model_reason": "The report is cited, but it does not answer the question\u2019s key part: documented ways to resolve or suppress F821 for names available only under TYPE_CHECKING or a platform-specific branch. It mentions TC004\u2019s advice to move an import out of a type-checking block, but gives no F821-specific suppression guidance or platform-branch guidance. Several cited sources are generic Ruff pages that do not support those claims, so the evidence does not justify stopping."
   },
   {
    "family": "P2",
    "id": "p2-rr-q3",
-   "human": true,
+   "human": false,
    "model": false,
    "model_reason": "The report cites relevant MCP documentation but mostly reproduces fragments rather than answering how tools are exposed at the protocol level. It does not explain tool discovery and invocation (for example, tools/list and tools/call), and the protocol details appear only as a truncated excerpt in the evidence section. The report therefore does not justify stopping."
   }
