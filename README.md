@@ -328,6 +328,40 @@ See `V1-GAPS.md` (all G1-G8 closed) and `docs/plans/2026-10-10-p12-v1.md`.
   no-qualifying-sources fallback line (p2); Evidence None-grade
   alignment with the Answer filter (p2).
 
+## Wave-grade round (2026-11-05): follow-up-frozen rows graded, ruled, Luna re-read
+
+- Rows `trials/p2-followup-frozen.jsonl` (ids `p2-ff-q1/q2/q3`,
+  pipeline `followup-frozen`): `replay_wave` over the
+  follow-up fixtures (5/8/8 docs, P2 `bbfec23`), zero live
+  calls, recorded via `record_run` (passed=3) (`5d003d8`).
+- Pipeline-vs-pipeline vs rr rows — OVERLAPPING SETS, NOT
+  identical-docs (ff swaps in follow-up docs): flipped True
+  all 6 rows both sides, junk-cited 0 everywhere, follow-up
+  docs in Answer top-3 on 3/3 ff rows. q2's TC002 follow-up
+  doc contributes only a 'Skip to content' chrome line.
+  `grade_round` P2 spec: ff n=3, by_verdict
+  `{report-emitted: 3}`; rr re-graded read-only, same.
+- Drafts (full-report reads, `629f88d`): q1 FAIL (harder
+  None-vs-False half unanswered), q2 FAIL (F821
+  resolution/suppression never stated), q3 PASS
+  (needle-moving candidate — Answer quotes the tools/list +
+  tools/call flow from follow-up docs).
+- Final ruling (Carlos 2026-11-05, authoritative, on
+  full-report packets): FAIL / FAIL / PASS-barely — reasons
+  byte-identical to drafts, now `confirmed` (`419286a`).
+- Luna re-read (`openai/gpt-6-luna`, 3 live calls, 0 retries,
+  `47cf2aa`): false / false / false — vs-code 0.0, vs-human
+  2/3 (kappa ~0). Moved-needle vs the rr Luna wave: NO on all
+  three — q3 did not flip despite human PASS. Explicit
+  non-conclusion at N=3; nothing pinned.
+- Correction `1096811`: rr judge file per-sample human bools
+  fixed to the confirmed-FAIL basis (vs-human 1.0).
+- Round finding: surfacing moved the human on q3 (rr FAIL ->
+  ff PASS-barely) but did not move the judge — the season's
+  needle-moving event did not occur. Next P2 work is retrieval
+  depth for the missing halves or a criterion revision, not
+  more excerpt polishing.
+
 ## Harness notes
 
 - Run tests via `uv run --group dev pytest` (bare `pytest` lacks the module).

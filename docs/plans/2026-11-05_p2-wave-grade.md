@@ -12,7 +12,25 @@
 
 **Verify baseline first:** `uv run --group dev pytest -q` green before Task 1.
 
-**Execution status:** (appended at closeout with task → commit-hash record)
+**Execution status:**
+
+| Task | Commit | Note |
+|---|---|---|
+| Plan | `eebc1e9` | this file |
+| Task 1 (replay + grading + A/B) | `5d003d8` | 3 ff rows, `record_run` passed=3 |
+| Task 2 (draft labels) | `629f88d` | 3 drafts, labels 30→33 |
+| Task 3 (ruling, controller) | `419286a` | FAIL/FAIL/PASS, reasons byte-identical |
+| Task 4 (Luna re-read) | `47cf2aa` | false/false/false, 3 calls 0 retries |
+| rr sample-bool fix | `1096811` | rr humans true→false ×3 |
+| Task 5 (closeout, this commit) | — | docs only: trials/README, README, status |
+
+- Suite progression: 139 passed + 1 skipped at every commit
+  (`5d003d8`, `629f88d`, `419286a`, `47cf2aa`, `1096811`,
+  closeout verify).
+- Luna pairs (ff): vs-code 0.0, vs-human 2/3 (kappa ~0).
+- Moved-needle vs rr Luna wave: none — q1/q2/q3 all no-flip;
+  q3 non-flip is the result (human PASS, Luna false).
+- P2: `bbfec23`, master, clean/untouched throughout.
 
 ---
 

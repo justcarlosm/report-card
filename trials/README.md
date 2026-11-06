@@ -441,3 +441,55 @@
   archived, eval-state untouched. Grading, ruling, and Luna on
   the wave rows belong to the next round (ids `p2-ff-<qid>`,
   pipeline `followup-frozen`).
+
+## Wave grade — follow-up-frozen rows graded, ruled, re-read (2026-11-05)
+
+- Rows `trials/p2-followup-frozen.jsonl` (ids `p2-ff-q1/q2/q3`,
+  pipeline `followup-frozen`): `replay_wave` over
+  `fixtures/frozen-followup-q{1,2,3}.json` (5/8/8 docs, P2
+  `bbfec23`, `P2_EXTRACT=1`), zero live calls — 7/7 retrieves
+  `frozen: true` (2/3/2 queries, `followup: true` 1/2/1),
+  per-row seconds 0.004/0.002/0.002. Recorded via `record_run`
+  (passed=3). Old rows/labels byte-untouched (`5d003d8`).
+- Pipeline-vs-pipeline (rr `p2-rr-*` vs ff `p2-ff-*`) —
+  OVERLAPPING SETS, NOT identical-docs: ff swaps in follow-up
+  docs, so this is pipeline-vs-pipeline, never the
+  identical-bed A/B. Verdicts/flipped report-emitted + True
+  all 6 rows both sides; junk-cited 0 every row both sides
+  (all cited score 1); chrome in Answer — q1 zero both, q2
+  Skip-to-content 0 (rr) -> 1 line (ff, from the TC002
+  follow-up doc — changes nothing), q3 Navigation Menu 1 both
+  (ff drops Documentation Index, rr has both); Answer first
+  lines ff: q1 issue-2273 None-vs-default thread, q2 TC004
+  type-checking-block rule page, q3 2026-07-28 tools spec;
+  follow-up docs in Answer top-3 on 3/3 ff rows (q1 3/3, q2
+  3/3 led by TC004, q3 spec + sunpeak + deep-dive);
+  report-length deltas ff-vs-rr q1 -2192 / q2 -690 / q3 -1193;
+  `detect()` fired zero contradict steps all 6 rows.
+  `grade_round` P2 spec: ff n=3, by_verdict
+  `{report-emitted: 3}`, attribution `{}` (all rubric-pass);
+  rr re-graded read-only, same.
+- Drafts (full-report reads, source `draft-unconfirmed`,
+  `629f88d`): q1 FAIL — None-vs-False difference never stated,
+  decisive excerpt truncates at 'It appears'; False-explicit
+  via Evidence pushes toward pass on the default half only.
+  q2 FAIL — Answer never states F821 resolution/suppression;
+  TC002 follow-up doc adds only the 'Skip to content' chrome
+  line. q3 PASS (needle-moving candidate vs rr FAIL) — Answer
+  quotes tools/list discovery, tool selection, tools/call
+  invocation, listChanged subscription from follow-up docs.
+- Ruling (Carlos 2026-11-05, full-report packets, `419286a`):
+  FAIL / FAIL / PASS-barely. Reasons byte-identical to
+  drafts, now `confirmed`; 30 older labels untouched.
+- Luna re-read (`openai/gpt-6-luna`, same evidence shape,
+  `.env` untouched, 3 live calls, 0 retries, `47cf2aa`):
+  false / false / false. vs-code agreement 0.0; vs-human 2/3
+  (kappa ~0 — agrees q1+q2, splits q3). Moved-needle vs the rr
+  Luna wave (false/false/false): NO on all three — q3 did not
+  flip despite human PASS. Explicit non-conclusion at N=3;
+  nothing pinned.
+- Correction `1096811`: rr judge file per-sample human bools
+  true->false x3 — samples now consistent with the
+  confirmed-FAIL pairs (vs-human 1.0) and labels.
+- Suite 139 passed + 1 skipped at every commit of the round;
+  P2 untouched at `bbfec23` throughout.
