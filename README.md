@@ -1,48 +1,76 @@
 # Report Card (P12 Eval Platform)
 
-Project name adopted 2026-12-07, after the VORTEX WIRE brief-fidelity adaptation proved the pattern portable beyond CI trajectories. Code keeps the `p12_eval` module name; only the project name changed.
-Golden trajectories, objective replay, regression gate, judge second column,
-rubric grading, attribution counts, repeat-trial reliability, cost per flip,
-dev/test split, per-class gates.
+Report Card is an evaluation harness that grades AI agent runs against golden trajectories. It replays recorded runs, checks each run against a rubric for correct outcome, required steps, and step budget, and tracks reliability and cost over repeated trials.
 
 ## Why it exists
 
-Roadmap stage 10, the whole stage — the one real gap in the 2026-09-29
-diagnostic. Agent loops outside code stall without a cheap reward function;
-gbrain's 39k tests cover our code, not agent output quality. P12 is that
-reward function: golden *trajectories* (not just correct answers),
-LLM-as-judge calibration, prompt-diff regression gates. The build order is
-deliberate: P4's CI logs seed the corpus (input → trajectory → outcome
-triples with objective green/red), P2/P4/P5 trajectories are the graded
-subjects, and the judge column extends grading to fuzzy output once
-calibrated. Seed: ~30% (`testing` skill tiered runs, `test-state.json`
-trend history).
+Unit tests verify code, not agent behavior. An agent can pass every test and still fail the task: skipping steps, producing plausible but incomplete output, or succeeding once and failing the next run.
+
+Without recorded expectations, every prompt or model change risks a silent regression. There is no cheap, repeatable way to tell whether the agent got better or worse.
+
+Report Card solves this by recording golden trajectories (input, steps, outcome) and grading new runs against them. A deterministic rubric checks the outcome, the required steps, and the step budget. A model judge adds a second opinion for fuzzy output. Failures are attributed to the first wrong step, and reliability floors pin the expected pass rate per failure class, so regressions turn red before they ship.
 
 ## How to use
 
+Prerequisites: Python 3.12+, `uv`, and a clone of this repo. No `.env` file, API keys, or path configuration are needed for grading. Keys are only required for the optional live judge in step 5.
+
+1. Run the test suite to verify the install and the regression gate:
+
 ```bash
-uv run --group dev pytest -q        # full suite incl. the gate, must be green
+uv run --group dev pytest -q
 ```
+
+The suite must be green. This includes the gate that fails on regressions in the golden trajectories.
+
+2. Grade a single run against a rubric:
 
 ```python
 from p12_eval.grade import grade_run
 
-grade_run(steps, spec={"required_kinds": ["classify", "locate", "verify"], "budget": 8},
-          flipped=True)
+spec = {"required_kinds": ["classify", "locate", "verify"], "budget": 8}
+result = grade_run(steps, spec, flipped=True)
 # -> {"pass": True/False, "reason": ...}
-
-from p12_eval.trial import grade_round   # corpus-level: by_verdict, cost_per, attribution
-from p12_eval.repeat import meets_floors  # per-class floor check (provisional thresholds)
 ```
 
-Live judge calls are env-gated: set `P12_JUDGE_MODEL` to a model from a
-different family than the agent under test, then
-`uv run --group dev pytest tests/test_judge_live.py -q`. Without the key,
-judge tests skip and code-correctness grading still works.
+`steps` is the list of step dicts from the run, each with a `kind`. `flipped` is True when the run reached the desired end state. The rubric fails the run on a missing flip, an error step, a missing required stage, or an over-budget step count.
 
-Convention: never change `.env` for experiments — `P12_JUDGE_MODEL` stays
-`deepseek`, use inline env overrides per run. No `TYPESAFE_MODEL` in `.env`;
-pass `jev-1.13.0` as argv per `judge_agreement_typesafe.py`.
+3. Grade a trial round (multiple runs as one corpus):
+
+```python
+from p12_eval.trial import grade_round
+
+summary = grade_round(runs, spec)
+# -> {"n": ..., "by_verdict": {...}, "cost_per": {...}, "attribution": {...}}
+```
+
+Each run needs `steps`, `verdict`, and either an explicit `flipped` bool or a `world` before/after block. The summary counts outcomes, averages cost per outcome, and attributes each failure to its first wrong step.
+
+4. Check reliability floors for repeated trials:
+
+```python
+from p12_eval.repeat import summarize, meets_floors
+
+summary = summarize(trials, classes, k=3)
+passes = meets_floors(summary, floors, k=3)
+```
+
+`trials` maps each task to its list of pass bools across repeats. `floors` comes from `goldens/thresholds.json`. New goldens land in dev by default and are promoted to test only when the gate is frozen for that class.
+
+5. Optional: enable the live model judge for fuzzy output:
+
+```bash
+cp .env.example .env  # then fill in keys, never commit .env
+```
+
+```bash
+P12_JUDGE_MODEL=<model-from-another-family> \
+P12_JUDGE_API_KEY=<key> \
+uv run --group dev pytest tests/test_judge_live.py -q
+```
+
+Without these variables the judge tests skip, and deterministic grading still works. Pass credentials inline per run, never commit them to `.env`.
+
+The TypeSafe score variant uses the same pattern with `TYPESAFE_API_KEY` and `TYPESAFE_MODEL`.
 
 ## Layout
 
