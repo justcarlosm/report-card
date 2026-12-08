@@ -1,4 +1,6 @@
-# P12 Eval Platform (v1)
+# Report Card (P12 Eval Platform)
+
+Project name adopted 2026-12-07, after the VORTEX WIRE brief-fidelity adaptation proved the pattern portable beyond CI trajectories. Code keeps the `p12_eval` module name; only the project name changed.
 Golden trajectories, objective replay, regression gate, judge second column,
 rubric grading, attribution counts, repeat-trial reliability, cost per flip,
 dev/test split, per-class gates.
@@ -37,6 +39,10 @@ Live judge calls are env-gated: set `P12_JUDGE_MODEL` to a model from a
 different family than the agent under test, then
 `uv run --group dev pytest tests/test_judge_live.py -q`. Without the key,
 judge tests skip and code-correctness grading still works.
+
+Convention: never change `.env` for experiments — `P12_JUDGE_MODEL` stays
+`deepseek`, use inline env overrides per run. No `TYPESAFE_MODEL` in `.env`;
+pass `jev-1.13.0` as argv per `judge_agreement_typesafe.py`.
 
 ## Layout
 

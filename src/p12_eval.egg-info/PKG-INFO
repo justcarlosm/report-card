@@ -1,5 +1,0 @@
-Metadata-Version: 2.4
-Name: p12-eval
-Version: 0.1.0
-Summary: Agent eval and regression platform (v0): golden trajectories, objective replay, CI gate
-Requires-Python: >=3.12
