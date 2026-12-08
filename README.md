@@ -78,7 +78,7 @@ The TypeSafe score variant uses the same pattern with `TYPESAFE_API_KEY` and `TY
 - `goldens/` — append-only golden trajectories, plus `sets.json` for the dev/test split and `thresholds.json` for per-class reliability floors
 - `trials/` — trial corpora (JSONL run records), human labels, and agreement scripts
 - `eval-state.json` — recorded run history (git-tracked)
-- `docs/plans/` — the build plan; `HARVEST.md` explains how golden trajectories are collected
+- `HARVEST.md` — explains how golden trajectories are collected
 
 ## Features
 - Model judge as a second opinion, with agreement rate and Cohen's kappa against the deterministic grader (`judge`); live calls are env-gated via `P12_JUDGE_MODEL`
